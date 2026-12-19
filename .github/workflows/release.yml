@@ -1,0 +1,59 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run language intelligence tests (all 20 languages)
+        run: node test/intel_test.mjs
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lyn-vscode-vsix
+          path: '*.vsix'
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test-and-package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package
+      - name: Attach VSIX to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Lyn VS Code $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" lyn-vscode-*.vsix --clobber
+      - name: Publish to VS Code Marketplace (if VSCE_PAT secret is set)
+        if: ${{ secrets.VSCE_PAT != '' }}
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce publish --packagePath lyn-vscode-*.vsix
+      - name: Publish to Open VSX (if OVSX_PAT secret is set)
+        if: ${{ secrets.OVSX_PAT != '' }}
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx --yes ovsx publish lyn-vscode-*.vsix

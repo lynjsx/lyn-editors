@@ -1,0 +1,488 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn Rust",
+  "scopeName": "source.lynrs",
+  "fileTypes": [
+    "lynrs"
+  ],
+  "patterns": [
+    {
+      "include": "#rust-body"
+    }
+  ],
+  "repository": {
+    "rust-body": {
+      "patterns": [
+        {
+          "include": "#lyn-directives"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#component-declaration"
+        },
+        {
+          "include": "#function-declaration"
+        },
+        {
+          "include": "#lyn-hooks"
+        },
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#rust-strings"
+        },
+        {
+          "include": "#rust-attributes"
+        },
+        {
+          "include": "#rust-macros"
+        },
+        {
+          "include": "#rust-keywords"
+        },
+        {
+          "include": "#rust-types"
+        },
+        {
+          "include": "#rust-constants"
+        },
+        {
+          "include": "#rust-numbers"
+        },
+        {
+          "include": "#rust-operators"
+        },
+        {
+          "include": "#rust-calls"
+        }
+      ]
+    },
+    "lyn-directives": {
+      "patterns": [
+        {
+          "name": "meta.attribute.directive.lynrs",
+          "match": "(#\\[)((?:lyn::)?(?:route|auth|permission|admin|rate_limit|ratelimit|middleware|service|server|scheduled))\\b([^\\]]*)(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.attribute.begin.rust"
+            },
+            "2": {
+              "name": "storage.modifier.directive.lynrs"
+            },
+            "3": {
+              "name": "string.unquoted.directive.lynrs"
+            },
+            "4": {
+              "name": "punctuation.definition.attribute.end.rust"
+            }
+          }
+        },
+        {
+          "match": "(//)(lyn:(?:route|service|auth|ratelimit|rate_limit|middleware|admin|permission|server))\\b(.*)$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.rust"
+            },
+            "2": {
+              "name": "storage.modifier.directive.lynrs"
+            },
+            "3": {
+              "name": "string.unquoted.directive.lynrs"
+            }
+          }
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.rust",
+          "match": "//[!/].*$"
+        },
+        {
+          "name": "comment.line.double-slash.rust",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.rust",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "component-declaration": {
+      "match": "\\b(?:(pub)(?:\\([^)]*\\))?\\s+)?(?:(async)\\s+)?(fn)\\s+([A-Z][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.rust"
+        },
+        "2": {
+          "name": "storage.modifier.rust"
+        },
+        "3": {
+          "name": "keyword.function.rust"
+        },
+        "4": {
+          "name": "entity.name.type.class.component.lynrs"
+        }
+      }
+    },
+    "function-declaration": {
+      "match": "\\b(?:(pub)(?:\\([^)]*\\))?\\s+)?(?:(async)\\s+)?(fn)\\s+([a-z_][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.rust"
+        },
+        "2": {
+          "name": "storage.modifier.rust"
+        },
+        "3": {
+          "name": "keyword.function.rust"
+        },
+        "4": {
+          "name": "entity.name.function.rust"
+        }
+      }
+    },
+    "lyn-hooks": {
+      "patterns": [
+        {
+          "match": "\\b(state|context|live|live_channel|live_notify|call|navigate|dispatch|job_progress|is_allowed|isAllowed|z_index|z_index_next|z_index_current|z_index_release|raw_html)(?=\\s*\\()",
+          "name": "support.function.builtin.lynrs"
+        },
+        {
+          "match": "\\b(Page|Auth|Session|Permissions|Db|Storage|Cache|Mail|Queue|Schedule|Mesh)::(title|head|status|redirect|user|check|can|query|table|dispatch|push)\\b",
+          "captures": {
+            "1": {
+              "name": "support.class.lynrs"
+            },
+            "2": {
+              "name": "support.function.builtin.lynrs"
+            }
+          }
+        }
+      ]
+    },
+    "rust-attributes": {
+      "name": "meta.attribute.rust",
+      "match": "#!?\\[[^\\]]*\\]"
+    },
+    "rust-macros": {
+      "name": "support.function.macro.rust",
+      "match": "\\b[a-z_][a-zA-Z0-9_]*!"
+    },
+    "rust-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.rust",
+          "match": "\\b(if|else|match|for|while|loop|in|break|continue|return|async|await|yield)\\b"
+        },
+        {
+          "name": "keyword.other.rust",
+          "match": "\\b(pub|fn|let|mut|const|static|ref|move|use|mod|crate|super|self|Self|struct|enum|trait|impl|type|where|as|dyn|unsafe|extern|box)\\b"
+        }
+      ]
+    },
+    "rust-types": {
+      "patterns": [
+        {
+          "name": "support.type.lynrs",
+          "match": "\\b(Node|Request|Response|Event|Page|Auth|Session|Permissions|Db|UploadedFile|Result|Option|Vec|String|HashMap|BTreeMap|Box|Arc|Rc|Cow)\\b"
+        },
+        {
+          "name": "storage.type.rust",
+          "match": "\\b(i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64|bool|char|str)\\b"
+        }
+      ]
+    },
+    "rust-constants": {
+      "name": "constant.language.rust",
+      "match": "\\b(true|false|Some|None|Ok|Err)\\b"
+    },
+    "rust-strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.raw.rust",
+          "begin": "r#\"",
+          "end": "\"#"
+        },
+        {
+          "name": "string.quoted.double.rust",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.rust",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.char.rust",
+          "match": "'(?:\\\\.|[^'\\\\])'"
+        }
+      ]
+    },
+    "rust-numbers": {
+      "name": "constant.numeric.rust",
+      "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][+-]?\\d[\\d_]*)?(?:[iu](?:8|16|32|64|128|size)|f(?:32|64))?)\\b"
+    },
+    "rust-operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.lynrs",
+          "match": "=>|->|::"
+        },
+        {
+          "name": "keyword.operator.comparison.rust",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.logical.rust",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.arithmetic.rust",
+          "match": "\\+=|-=|\\*=|/=|\\+|-|\\*|/|%"
+        }
+      ]
+    },
+    "rust-calls": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.rust"
+        }
+      }
+    },
+    "jsx": {
+      "patterns": [
+        {
+          "include": "#jsx-fragment"
+        },
+        {
+          "include": "#jsx-component"
+        },
+        {
+          "include": "#jsx-void"
+        },
+        {
+          "include": "#jsx-html"
+        }
+      ]
+    },
+    "jsx-fragment": {
+      "name": "meta.jsx.fragment.lynrs",
+      "begin": "<>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.begin.lynrs"
+        }
+      },
+      "end": "</>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lynrs"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-children"
+        }
+      ]
+    },
+    "jsx-component": {
+      "name": "meta.tag.component.lynrs",
+      "begin": "(?<![a-zA-Z0-9_)\\]:])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynrs"
+        },
+        "2": {
+          "name": "support.class.component.lynrs"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lynrs"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lynrs"
+        },
+        "3": {
+          "name": "support.class.component.lynrs"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lynrs"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lynrs"
+            }
+          },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-html": {
+      "name": "meta.tag.html.lynrs",
+      "begin": "(?<![a-zA-Z0-9_)\\]:])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynrs"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lynrs"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lynrs"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lynrs"
+        },
+        "3": {
+          "name": "entity.name.tag.html.lynrs"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lynrs"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lynrs"
+            }
+          },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-attributes": {
+      "patterns": [
+        {
+          "match": "\\b(on[A-Z][a-zA-Z0-9_]*)\\b",
+          "name": "entity.other.attribute-name.event.lynrs"
+        },
+        {
+          "match": "\\b(permission)\\b(?=\\s*=)",
+          "name": "entity.other.attribute-name.permission.lynrs"
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_:-]*)\\b(?=\\s*=|\\s|/?>)",
+          "name": "entity.other.attribute-name.lynrs"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.lynrs"
+        },
+        {
+          "include": "#rust-strings"
+        },
+        {
+          "include": "#jsx-expression"
+        }
+      ]
+    },
+    "jsx-children": {
+      "patterns": [
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#jsx-expression"
+        },
+        {
+          "name": "constant.character.entity.html.lynrs",
+          "match": "&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#x[0-9a-fA-F]+);"
+        }
+      ]
+    },
+    "jsx-expression": {
+      "name": "meta.embedded.expression.lynrs",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.lynrs"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.lynrs"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#rust-body"
+        }
+      ]
+    },
+    "brace-balance": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#rust-body"
+        }
+      ]
+    },
+    "jsx-void": {
+      "name": "meta.tag.void.html.lynrs",
+      "begin": "(?<![a-zA-Z0-9_)\\]:])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynrs"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lynrs"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lynrs"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    }
+  }
+}

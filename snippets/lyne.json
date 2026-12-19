@@ -1,0 +1,88 @@
+{
+  "Lyn-Erlang Component": {
+    "prefix": "ecomp",
+    "body": [
+      "-module(${1:my_component}).",
+      "-component.",
+      "",
+      "${1:my_component}(Props) ->",
+      "    Title = maps:get(<<\"title\">>, Props, <<>>),",
+      "    <div class=\"${2:card}\">",
+      "        ${0:<h2>{Title}</h2>}",
+      "    </div>."
+    ],
+    "description": "Create a Lyn-Erlang (.lyne) component"
+  },
+  "Lyn-Erlang Stateful Component": {
+    "prefix": "escomp",
+    "body": [
+      "-module(${1:counter}).",
+      "-component.",
+      "",
+      "${1:counter}() ->",
+      "    ${2:Count} = state(${3:0}),",
+      "    <div class=\"${4:counter}\">",
+      "        <p>{${2:Count}}</p>",
+      "        <button type=\"button\" onClick={fun() -> ${2:Count} := ${2:Count} + 1 end}>${0:+1}</button>",
+      "    </div>."
+    ],
+    "description": "Create a stateful reactive Lyn-Erlang island component"
+  },
+  "Lyn-Erlang Page": {
+    "prefix": "epage",
+    "body": [
+      "-module(${1:home_page}).",
+      "-page(\"/${2}\").",
+      "",
+      "${3:index}() ->",
+      "    lyn_page:title(<<\"${4:Home}\">>),",
+      "    <main>",
+      "        <h1>${0:Welcome to Lyn-Erlang}</h1>",
+      "    </main>."
+    ],
+    "description": "Create a Lyn-Erlang page with -page(...)"
+  },
+  "Lyn-Erlang State": {
+    "prefix": "estate",
+    "body": ["${1:Value} = state(${0:0}),"],
+    "description": "Declare reactive state in .lyne"
+  },
+  "Lyn-Erlang Context": {
+    "prefix": "ectx",
+    "body": ["${1:Shared} = context(<<\"${2:key}\">>, ${0:<<>>}),"],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-Erlang Live": {
+    "prefix": "elive",
+    "body": ["${1:Items} = live(<<\"${2:channel}\">>, ${0:load_items()}),"],
+    "description": "Subscribe component state to realtime live() updates"
+  },
+  "Lyn-Erlang Call": {
+    "prefix": "ecall",
+    "body": ["${1:Action} = call(<<\"${2:/api/items}\">>, <<\"${3|POST,GET,PUT,DELETE|}\">>),"],
+    "description": "Reactive call() fetch/RPC wrapper"
+  },
+  "Lyn-Erlang Route Endpoint": {
+    "prefix": "eroute",
+    "body": [
+      "-route({<<\"${1|GET,POST,PUT,PATCH,DELETE|}\">>, <<\"/api/${2:items}\">>}).",
+      "${3:list_items}(_Req) ->",
+      "    ${0:#{<<\"ok\">> => true}}."
+    ],
+    "description": "Create a JSON endpoint with -route"
+  },
+  "Lyn-Erlang Admin Panel": {
+    "prefix": "eadmin",
+    "body": [
+      "-admin(#{group => <<\"${1:Dashboard}\">>, type => <<\"${2|table,stats,chart,log,detail,form,action,import,toggle|}\">>, title => <<\"${3:Overview}\">>}).",
+      "${4:admin_overview}(_Req) ->",
+      "    ${0:#{<<\"ok\">> => true}}."
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin with -admin"
+  },
+  "Lyn-Erlang Permission": {
+    "prefix": "eperm",
+    "body": ["-permission(#{key => <<\"${1:items.manage}\">>, label => <<\"${2:Manage Items}\">>, group => <<\"${3:Items}\">>})."],
+    "description": "Declare a granular RBAC permission attribute"
+  }
+}
