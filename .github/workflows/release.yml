@@ -48,12 +48,20 @@ jobs:
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Lyn VS Code $GITHUB_REF_NAME" --generate-notes
           gh release upload "$GITHUB_REF_NAME" lyn-vscode-*.vsix --clobber
       - name: Publish to VS Code Marketplace (if VSCE_PAT secret is set)
-        if: ${{ secrets.VSCE_PAT != '' }}
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx --yes @vscode/vsce publish --packagePath lyn-vscode-*.vsix
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            npx --yes @vscode/vsce publish --packagePath lyn-vscode-*.vsix
+          else
+            echo "VSCE_PAT secret not set; skipping VS Code Marketplace publish."
+          fi
       - name: Publish to Open VSX (if OVSX_PAT secret is set)
-        if: ${{ secrets.OVSX_PAT != '' }}
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx --yes ovsx publish lyn-vscode-*.vsix
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx --yes ovsx publish lyn-vscode-*.vsix
+          else
+            echo "OVSX_PAT secret not set; skipping Open VSX publish."
+          fi
