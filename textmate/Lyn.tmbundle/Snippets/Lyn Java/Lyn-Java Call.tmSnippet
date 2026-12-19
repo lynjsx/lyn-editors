@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Java Call</string>
+  <key>scope</key>
+  <string>source.lynj</string>
+  <key>tabTrigger</key>
+  <string>jcall</string>
+  <key>content</key>
+  <string>LynCall ${1:uploader} = call(&quot;${2:/api/upload}&quot;, mapOf(&quot;method&quot;, &quot;${3:POST}&quot;, &quot;lazy&quot;, true));</string>
+  <key>uuid</key>
+  <string>D2251265-52D9-4219-AAD1-9E4D12C996B1</string>
+</dict>
+</plist>

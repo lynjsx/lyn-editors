@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL Page</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cbpage</string>
+  <key>content</key>
+  <string>*&gt; @Route(&quot;/${1:path}&quot;)
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ${2:PageName}.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-ITEMS           PIC X(8192) VALUE &quot;[]&quot; IS JSON.
+
+       PROCEDURE DIVISION.
+       RENDER-COMPONENT.
+           CALL &quot;LYN-PAGE-TITLE&quot; USING &quot;${2:PageName}&quot;
+           RETURN (
+               &lt;main&gt;
+                   &lt;h1&gt;${0:Welcome to Lyn-COBOL}&lt;/h1&gt;
+               &lt;/main&gt;
+           ).
+       END PROGRAM ${2:PageName}.</string>
+  <key>uuid</key>
+  <string>009D48DD-088B-4C87-A80B-8013C0DB002F</string>
+</dict>
+</plist>

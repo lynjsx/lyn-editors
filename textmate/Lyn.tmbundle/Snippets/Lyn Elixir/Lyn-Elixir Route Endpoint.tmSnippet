@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Elixir Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lynx</string>
+  <key>tabTrigger</key>
+  <string>xroute</string>
+  <key>content</key>
+  <string>@route &quot;/api/${1:items}&quot;, method: &quot;${2:GET}&quot;
+def ${3:list_items}() do
+  ${0:%{&quot;ok&quot; =&gt; true}}
+end</string>
+  <key>uuid</key>
+  <string>683964BD-60AF-4C2B-A8A7-60B7207F680B</string>
+</dict>
+</plist>

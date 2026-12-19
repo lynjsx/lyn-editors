@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Live Auto-Tracked State</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>llive</string>
+  <key>content</key>
+  <string>${1:items} := lyn.Live(${2:ListItems()})${0}</string>
+  <key>uuid</key>
+  <string>3AAD7AED-32DB-465F-A25B-D0E7DC63D891</string>
+</dict>
+</plist>

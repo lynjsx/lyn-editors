@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Reactive Upload Call</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pupload</string>
+  <key>content</key>
+  <string>[\$${1:uploaded}, \$${2:status}, \$${3:error}, \$${4:loading}, \$${5:upload}, \$${6:progress}] = call('${7:/api/upload}', method: 'POST', lazy: true);</string>
+  <key>uuid</key>
+  <string>E0796475-60E3-40AB-A8EB-E87FE473E0C3</string>
+</dict>
+</plist>

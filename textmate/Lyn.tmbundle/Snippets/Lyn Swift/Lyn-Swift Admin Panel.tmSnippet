@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Swift Admin Panel</string>
+  <key>scope</key>
+  <string>source.lyns</string>
+  <key>tabTrigger</key>
+  <string>sadmin</string>
+  <key>content</key>
+  <string>@Route(&quot;${1:GET}&quot;, &quot;/api/admin/${2:items}&quot;)
+@Admin(group: &quot;${3:Dashboard}&quot;, type: &quot;${4:table}&quot;, title: &quot;${5:Overview}&quot;)
+func ${6:adminItems}() throws -&gt; [String: Any] {
+    ${0:return [&quot;ok&quot;: true]}
+}</string>
+  <key>uuid</key>
+  <string>E8396CBD-E0AF-4CA3-A8A7-E0B7A8FFE80B</string>
+</dict>
+</plist>

@@ -1,0 +1,22 @@
+{
+  "grammars": [
+    {
+      "name": "lyne",
+      "scope": "source.lyne",
+      "path": ".",
+      "file-types": [
+        "lyne"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Lyn Erlang grammar",
+    "links": {
+      "repository": "https://github.com/lynjsx/lyn-editors"
+    }
+  },
+  "bindings": {}
+}

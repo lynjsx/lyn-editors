@@ -1,0 +1,22 @@
+{
+  "lyn":    { "line": ["//", "#"], "block": [["/*", "*/"]], "strings": ["\"", "'"], "define": ["function", "class", "interface", "trait", "enum"], "markers": ["composer.json"], "var": "$" },
+  "lyng":   { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\"", "`"], "char": true, "define": ["func", "type"], "markers": ["go.mod"] },
+  "lynr":   { "line": ["#"], "block": [], "strings": ["\"", "'"], "define": ["def", "class", "module"], "markers": ["Gemfile"], "var": "@" },
+  "lynp":   { "line": ["#"], "block": [], "strings": ["\"", "'"], "define": ["sub", "package"], "markers": ["cpanfile", "Makefile.PL"], "var": "$@%" },
+  "lynpy":  { "line": ["#"], "block": [], "strings": ["\"\"\"", "'''", "\"", "'"], "define": ["def", "class"], "markers": ["pyproject.toml"] },
+  "lynj":   { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\"\"\"", "\""], "char": true, "define": ["class", "interface", "enum", "record"], "markers": ["pom.xml", "build.gradle"] },
+  "lyncs":  { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\"\"\"", "\""], "char": true, "define": ["class", "interface", "enum", "record", "struct"], "markers": [] },
+  "lynl":   { "line": ["--"], "block": [["--[[", "]]"]], "strings": ["\"", "'"], "long": [["[[", "]]"]], "define": ["function"], "markers": [] },
+  "lynz":   { "line": ["//"], "block": [], "strings": ["\""], "char": true, "define": ["fn"], "markers": ["build.zig"] },
+  "lynrs":  { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\""], "long": [["r#\"", "\"#"]], "char": true, "define": ["fn", "struct", "enum", "trait", "mod"], "markers": ["Cargo.toml"] },
+  "lynd":   { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\"\"\"", "'''", "\"", "'"], "define": ["class", "enum", "mixin", "extension"], "markers": ["pubspec.yaml"] },
+  "lynx":   { "line": ["#"], "block": [], "strings": ["\"\"\"", "\""], "define": ["def", "defp", "defcomponent", "defmodule"], "markers": ["mix.exs"], "var": "@" },
+  "lyne":   { "line": ["%"], "block": [], "strings": ["\"", "'"], "define": [], "markers": ["rebar.config"] },
+  "lyno":   { "line": [], "block": [["(*", "*)"]], "strings": ["\""], "long": [["{|", "|}"]], "char": true, "define": ["let", "module", "type"], "markers": ["dune-project"] },
+  "lyncb":  { "line": ["*>"], "block": [], "strings": ["\"", "'"], "rawStrings": true, "define": ["PROGRAM-ID."], "markers": [], "ident": "-", "ignoreCase": true },
+  "lyns":   { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\"\"\"", "\""], "define": ["func", "struct", "class", "enum", "protocol", "extension"], "markers": ["Package.swift"] },
+  "lynt":   { "line": ["#"], "block": [], "strings": ["\""], "define": ["proc", "component"], "markers": [], "var": "$" },
+  "lyngl":  { "line": ["//"], "block": [], "strings": ["\""], "define": ["fn", "type", "const"], "markers": ["gleam.toml"] },
+  "lync":   { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\""], "char": true, "define": ["struct", "enum", "union"], "markers": ["Makefile", "CMakeLists.txt"] },
+  "lyncpp": { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\""], "long": [["R\"(", ")\""]], "char": true, "define": ["struct", "class", "enum", "namespace"], "markers": ["Makefile", "CMakeLists.txt"] }
+}

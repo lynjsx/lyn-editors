@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Microservice Function</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pservice</string>
+  <key>content</key>
+  <string>#[Service('${1:billing}')]
+function ${2:charge}(${3:int \$amount}): array
+{
+	${0:return ['charged' =&gt; \$amount];}
+}</string>
+  <key>uuid</key>
+  <string>1AC5D28D-127B-42BB-AA73-70C3B003F0B9</string>
+</dict>
+</plist>

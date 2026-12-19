@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C# Route</string>
+  <key>scope</key>
+  <string>source.lyncs</string>
+  <key>tabTrigger</key>
+  <string>csroute</string>
+  <key>content</key>
+  <string>[Route(&quot;/api/${1:items}&quot;, Method = &quot;${2:GET}&quot;)]
+public Dict ${3:listItems}(${4}) {
+    ${0:return dict(&quot;ok&quot;, true);}
+}</string>
+  <key>uuid</key>
+  <string>841544D5-048F-4CCF-A40F-849B881F04AF</string>
+</dict>
+</plist>

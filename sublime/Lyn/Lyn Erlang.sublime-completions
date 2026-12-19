@@ -1,0 +1,65 @@
+{
+  "scope": "source.lyne",
+  "completions": [
+    {
+      "trigger": "ecomp",
+      "contents": "-module(${1:my_component}).\n-component.\n\n${1:my_component}(Props) ->\n    Title = maps:get(<<\"title\">>, Props, <<>>),\n    <div class=\"${2:card}\">\n        ${0:<h2>{Title}</h2>}\n    </div>.",
+      "details": "Create a Lyn-Erlang (.lyne) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "escomp",
+      "contents": "-module(${1:counter}).\n-component.\n\n${1:counter}() ->\n    ${2:Count} = state(${3:0}),\n    <div class=\"${4:counter}\">\n        <p>{${2:Count}}</p>\n        <button type=\"button\" onClick={fun() -> ${2:Count} := ${2:Count} + 1 end}>${0:+1}</button>\n    </div>.",
+      "details": "Create a stateful reactive Lyn-Erlang island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "epage",
+      "contents": "-module(${1:home_page}).\n-page(\"/${2}\").\n\n${3:index}() ->\n    lyn_page:title(<<\"${4:Home}\">>),\n    <main>\n        <h1>${0:Welcome to Lyn-Erlang}</h1>\n    </main>.",
+      "details": "Create a Lyn-Erlang page with -page(...)",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "estate",
+      "contents": "${1:Value} = state(${0:0}),",
+      "details": "Declare reactive state in .lyne",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ectx",
+      "contents": "${1:Shared} = context(<<\"${2:key}\">>, ${0:<<>>}),",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "elive",
+      "contents": "${1:Items} = live(<<\"${2:channel}\">>, ${0:load_items()}),",
+      "details": "Subscribe component state to realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ecall",
+      "contents": "${1:Action} = call(<<\"${2:/api/items}\">>, <<\"${3:POST}\">>),",
+      "details": "Reactive call() fetch/RPC wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "eroute",
+      "contents": "-route({<<\"${1:GET}\">>, <<\"/api/${2:items}\">>}).\n${3:list_items}(_Req) ->\n    ${0:#{<<\"ok\">> => true}}.",
+      "details": "Create a JSON endpoint with -route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "eadmin",
+      "contents": "-admin(#{group => <<\"${1:Dashboard}\">>, type => <<\"${2:table}\">>, title => <<\"${3:Overview}\">>}).\n${4:admin_overview}(_Req) ->\n    ${0:#{<<\"ok\">> => true}}.",
+      "details": "Expose a typed endpoint in /_lyn/admin with -admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "eperm",
+      "contents": "-permission(#{key => <<\"${1:items.manage}\">>, label => <<\"${2:Manage Items}\">>, group => <<\"${3:Items}\">>}).",
+      "details": "Declare a granular RBAC permission attribute",
+      "kind": "snippet"
+    }
+  ]
+}

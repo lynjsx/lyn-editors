@@ -1,0 +1,30 @@
+*lyn.txt*  Lyn's JSX in 20 backend languages
+
+Colors, comments, % between tags, and each language's own server.
+
+SERVERS                                                        *lyn-servers*
+
+Neovim starts a server by itself when its command is on the PATH. Vim does the
+same when the vim-lsp plugin is installed. |:checkhealth| lyn shows what was
+found.
+
+                                                      *g:lyn_project_tools*
+let g:lyn_project_tools = 1
+    Also runs the command in the project, such as vendor/bin/lyn or bin/lynpy.
+    It is off, because opening a file would then run a program from the folder
+    it is in. Turn it on when you trust the projects you open. Lyn PHP needs
+    it, or a command named in |g:lyn_commands|.
+
+                                                           *g:lyn_commands*
+let g:lyn_commands = {'lynpy': ['/path/to/lynpy', 'lsp']}
+    Names the command of a language. The keys are the file types.
+    For Elixir that is lynelixir, because lynx is the Lynx browser's.
+
+In Neovim the same can be set in Lua: >
+
+    require('lyn').setup({
+      project_tools = true,
+      servers = { lynpy = { cmd = { '/path/to/lynpy', 'lsp' } }, lynz = false },
+    })
+<
+ vim:tw=78:ft=help:norl:

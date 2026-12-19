@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Elixir State</string>
+  <key>scope</key>
+  <string>source.lynx</string>
+  <key>tabTrigger</key>
+  <string>xstate</string>
+  <key>content</key>
+  <string>${1:value} = state(${0:0})</string>
+  <key>uuid</key>
+  <string>7E217A2D-765F-4A53-AE57-106B94EF181D</string>
+</dict>
+</plist>

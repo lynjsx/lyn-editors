@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Lua Context</string>
+  <key>scope</key>
+  <string>source.lynl</string>
+  <key>tabTrigger</key>
+  <string>luactx</string>
+  <key>content</key>
+  <string>local ${1:shared} = context(&quot;${2:key}&quot;, ${0:{}})</string>
+  <key>uuid</key>
+  <string>0095C8DD-088B-4487-A80B-801B40DB002F</string>
+</dict>
+</plist>

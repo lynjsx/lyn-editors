@@ -1,0 +1,53 @@
+{
+  "scope": "source.lynr",
+  "completions": [
+    {
+      "trigger": "rcomp",
+      "contents": "def ${1:MyComponent}(${2:title = \"Hello\"})\n  <div class=\"${3:card}\">\n    ${0:<h2>{title}</h2>}\n  </div>\nend",
+      "details": "Create a capitalized Lyn-Rails (.lynr) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rscomp",
+      "contents": "def ${1:Counter}(${2:initial = 0})\n  ${3:count} = state(${4:initial})\n\n  <div class=\"${5:counter}\">\n    <p>{${3:count}}</p>\n    <button type=\"button\" onClick={-> { ${3:count} += 1 }}>${0:+1}</button>\n  </div>\nend",
+      "details": "Create a stateful reactive Lyn-Rails component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rstate",
+      "contents": "${1:value} = state(${0:nil})",
+      "details": "Declare reactive state in .lynr",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rlive",
+      "contents": "${1:items} = live(\"${2:items}\", ${0:list_items()})",
+      "details": "Subscribe component state to realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rcall",
+      "contents": "${1:data}, ${2:status}, ${3:err}, ${4:loading}, ${5:run}, ${6:progress} = call(\"${7:/api/upload}\", method: \"${8:POST}\")",
+      "details": "Reactive call() wrapper with loading, error, and upload progress",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rroute",
+      "contents": "route \"/api/${1:items}\", method: \"${2:GET}\"\ndef ${3:list_items}(${4})\n  ${0:{ ok: true }}\nend",
+      "details": "Create a JSON endpoint with route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "radmin",
+      "contents": "route \"/api/admin/${1:items}\", method: \"${2:GET}\"\nadmin group: \"${3:Dashboard}\", type: Lyn::Admin::${4:TABLE}, title: \"${5:Overview}\", order: ${6:10}\ndef ${7:admin_items}\n  ${0:{ items: [] }}\nend",
+      "details": "Expose a typed endpoint in /_lyn/admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rperm",
+      "contents": "permission \"${1:items.manage}\", label: \"${2:Manage Items}\", group: \"${3:Items}\"\ndef ${4:manage_item}(${5})\n  ${0:{ ok: true }}\nend",
+      "details": "Declare a granular RBAC permission object",
+      "kind": "snippet"
+    }
+  ]
+}

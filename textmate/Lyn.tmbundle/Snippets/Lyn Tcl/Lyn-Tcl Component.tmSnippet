@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Tcl Component</string>
+  <key>scope</key>
+  <string>source.lynt</string>
+  <key>tabTrigger</key>
+  <string>tcomp</string>
+  <key>content</key>
+  <string>proc ${1:MyComponent} {${2:title}} {
+    return (
+        &lt;div class=&quot;${3:card}&quot;&gt;
+            ${0:&lt;h2&gt;{$title}&lt;/h2&gt;}
+        &lt;/div&gt;
+    )
+}</string>
+  <key>uuid</key>
+  <string>7A09F68D-723D-4E31-AA35-72ED3A2D7A95</string>
+</dict>
+</plist>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Microservice RPC</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lservice</string>
+  <key>content</key>
+  <string>//lyn:service ${1:billing}
+func ${2:Charge}(ctx context.Context, ${3:amount int}) (${4:any}, error) {
+	${0:return map[string]any{&quot;charged&quot;: amount}, nil}
+}</string>
+  <key>uuid</key>
+  <string>6C31E8B5-EC23-402F-ACA3-A07B60B3204B</string>
+</dict>
+</plist>

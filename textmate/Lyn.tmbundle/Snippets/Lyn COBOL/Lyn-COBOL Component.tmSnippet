@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL Component</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cbcomp</string>
+  <key>content</key>
+  <string>       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ${1:MyComponent}.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-TITLE           PIC X(128) VALUE &quot;${2:Hello}&quot;.
+
+       PROCEDURE DIVISION.
+       RENDER-COMPONENT.
+           RETURN (
+               &lt;div class=&quot;${3:card}&quot;&gt;
+                   ${0:&lt;h2&gt;{WS-TITLE}&lt;/h2&gt;}
+               &lt;/div&gt;
+           ).
+       END PROGRAM ${1:MyComponent}.</string>
+  <key>uuid</key>
+  <string>2671AA7D-2E61-4E29-AEE1-881140510823</string>
+</dict>
+</plist>

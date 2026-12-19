@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C# Live</string>
+  <key>scope</key>
+  <string>source.lyncs</string>
+  <key>tabTrigger</key>
+  <string>cslive</string>
+  <key>content</key>
+  <string>var ${1:items} = live(&quot;${2:items}&quot;, ${0:listItems()});</string>
+  <key>uuid</key>
+  <string>B2A572ED-BAD3-4EDF-AA53-50E75CEB5891</string>
+</dict>
+</plist>

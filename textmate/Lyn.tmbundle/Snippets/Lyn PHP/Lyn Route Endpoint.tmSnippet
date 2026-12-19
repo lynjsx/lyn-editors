@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>proute</string>
+  <key>content</key>
+  <string>#[Route('/api/${1:items}', method: '${2:GET}')]
+function ${3:listItems}(${4}): array
+{
+	${0:return ['ok' =&gt; true];}
+}</string>
+  <key>uuid</key>
+  <string>C4550495-4447-48C3-AC4F-8817C8D780A7</string>
+</dict>
+</plist>

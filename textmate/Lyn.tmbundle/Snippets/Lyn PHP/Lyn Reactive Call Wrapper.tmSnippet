@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Reactive Call Wrapper</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pcall</string>
+  <key>content</key>
+  <string>[\$${1:data}, \$${2:status}, \$${3:error}, \$${4:loading}, \$${5:run}] = call('${6:/api/items}', initial: ${0:[]});</string>
+  <key>uuid</key>
+  <string>465D0E1D-4ECD-4A49-A6C5-E431E8B5640F</string>
+</dict>
+</plist>

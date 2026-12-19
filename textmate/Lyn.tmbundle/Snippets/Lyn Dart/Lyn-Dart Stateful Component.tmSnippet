@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Dart Stateful Component</string>
+  <key>scope</key>
+  <string>source.lynd</string>
+  <key>tabTrigger</key>
+  <string>dscomp</string>
+  <key>content</key>
+  <string>LynNode ${1:Counter}() {
+  var ${2:count} = state(${3:0});
+
+  return (
+    &lt;div class=&quot;${4:counter}&quot;&gt;
+      &lt;p&gt;{${2:count}}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; ${2:count} += 1}&gt;${0:+1}&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</string>
+  <key>uuid</key>
+  <string>3A41B64D-32FD-4E79-AAF5-BA2DFA6DB2DD</string>
+</dict>
+</plist>

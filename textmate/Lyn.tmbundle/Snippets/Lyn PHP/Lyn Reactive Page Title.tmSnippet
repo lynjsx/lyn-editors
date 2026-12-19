@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Reactive Page Title</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>ptitle</string>
+  <key>content</key>
+  <string>Page::title(${0:'Dashboard — My App'});</string>
+  <key>uuid</key>
+  <string>E6BD267D-EE29-4E61-AEA9-C4518C11CCE3</string>
+</dict>
+</plist>

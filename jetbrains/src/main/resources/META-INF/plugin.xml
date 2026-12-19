@@ -1,0 +1,104 @@
+<!-- Made by scripts/build.mjs -->
+<idea-plugin>
+    <id>com.lynjsx.editor</id>
+    <name>Lyn</name>
+    <vendor url="https://lynjsx.com">Lyn</vendor>
+    <description><![CDATA[
+        <p>Support for <a href="https://lynjsx.com">Lyn</a>, server-first JSX in 20 backend languages: PHP, Go, Ruby, Perl, Python, Java, C#, Lua, Zig, Rust, Dart, Elixir, Erlang, OCaml, COBOL, Swift, Tcl, Gleam, C, C++.</p>
+        <ul>
+            <li>Colors for the language and for the markup in it</li>
+            <li>Errors, hover, completion, definitions and outline from each language's own server, as far as that server has them</li>
+            <li>Snippets, and an icon for each kind of file</li>
+        </ul>
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
+    <depends>com.redhat.devtools.lsp4ij</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <textmate.bundleProvider implementation="com.lynjsx.editor.LynBundle"/>
+        <fileIconProvider implementation="com.lynjsx.editor.LynIcons" order="first"/>
+        <applicationConfigurable parentId="tools" id="com.lynjsx.editor" displayName="Lyn" instance="com.lynjsx.editor.LynConfigurable"/>
+    </extensions>
+    <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+        <server id="lyn.lyn" name="Lyn PHP" factoryClass="com.lynjsx.editor.LynServers$LynPHP">
+            <description>The lyn command's own server for .lyn files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyn" serverId="lyn.lyn" languageId="lyn"/>
+        <server id="lyn.lyng" name="Lyn Go" factoryClass="com.lynjsx.editor.LynServers$LynGo">
+            <description>The lyn command's own server for .lyng files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyng" serverId="lyn.lyng" languageId="lyng"/>
+        <server id="lyn.lynr" name="Lyn Ruby" factoryClass="com.lynjsx.editor.LynServers$LynRuby">
+            <description>The lynr command's own server for .lynr files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynr" serverId="lyn.lynr" languageId="lynr"/>
+        <server id="lyn.lynp" name="Lyn Perl" factoryClass="com.lynjsx.editor.LynServers$LynPerl">
+            <description>The lynp command's own server for .lynp files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynp" serverId="lyn.lynp" languageId="lynp"/>
+        <server id="lyn.lynpy" name="Lyn Python" factoryClass="com.lynjsx.editor.LynServers$LynPython">
+            <description>The lynpy command's own server for .lynpy files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynpy" serverId="lyn.lynpy" languageId="lynpy"/>
+        <server id="lyn.lynj" name="Lyn Java" factoryClass="com.lynjsx.editor.LynServers$LynJava">
+            <description>The lynj command's own server for .lynj files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynj" serverId="lyn.lynj" languageId="lynj"/>
+        <server id="lyn.lyncs" name="Lyn C#" factoryClass="com.lynjsx.editor.LynServers$LynCSharp">
+            <description>The lyncs command's own server for .lyncs files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyncs" serverId="lyn.lyncs" languageId="lyncs"/>
+        <server id="lyn.lynl" name="Lyn Lua" factoryClass="com.lynjsx.editor.LynServers$LynLua">
+            <description>The lynlua command's own server for .lynl files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynl" serverId="lyn.lynl" languageId="lynl"/>
+        <server id="lyn.lynz" name="Lyn Zig" factoryClass="com.lynjsx.editor.LynServers$LynZig">
+            <description>The lynz command's own server for .lynz files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynz" serverId="lyn.lynz" languageId="lynz"/>
+        <server id="lyn.lynrs" name="Lyn Rust" factoryClass="com.lynjsx.editor.LynServers$LynRust">
+            <description>The lynrs command's own server for .lynrs files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynrs" serverId="lyn.lynrs" languageId="lynrs"/>
+        <server id="lyn.lynd" name="Lyn Dart" factoryClass="com.lynjsx.editor.LynServers$LynDart">
+            <description>The lynd command's own server for .lynd files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynd" serverId="lyn.lynd" languageId="lynd"/>
+        <server id="lyn.lynx" name="Lyn Elixir" factoryClass="com.lynjsx.editor.LynServers$LynElixir">
+            <description>The lynx command's own server for .lynx files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynx" serverId="lyn.lynx" languageId="lynx"/>
+        <server id="lyn.lyne" name="Lyn Erlang" factoryClass="com.lynjsx.editor.LynServers$LynErlang">
+            <description>The lyne command's own server for .lyne files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyne" serverId="lyn.lyne" languageId="lyne"/>
+        <server id="lyn.lyno" name="Lyn OCaml" factoryClass="com.lynjsx.editor.LynServers$LynOCaml">
+            <description>The lyno command's own server for .lyno files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyno" serverId="lyn.lyno" languageId="lyno"/>
+        <server id="lyn.lyncb" name="Lyn COBOL" factoryClass="com.lynjsx.editor.LynServers$LynCOBOL">
+            <description>The lyncb command's own server for .lyncb files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyncb" serverId="lyn.lyncb" languageId="lyncb"/>
+        <server id="lyn.lyns" name="Lyn Swift" factoryClass="com.lynjsx.editor.LynServers$LynSwift">
+            <description>The lyns command's own server for .lyns files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyns" serverId="lyn.lyns" languageId="lyns"/>
+        <server id="lyn.lynt" name="Lyn Tcl" factoryClass="com.lynjsx.editor.LynServers$LynTcl">
+            <description>The lynt command's own server for .lynt files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynt" serverId="lyn.lynt" languageId="lynt"/>
+        <server id="lyn.lyngl" name="Lyn Gleam" factoryClass="com.lynjsx.editor.LynServers$LynGleam">
+            <description>The lyngl command's own server for .lyngl files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyngl" serverId="lyn.lyngl" languageId="lyngl"/>
+        <server id="lyn.lync" name="Lyn C" factoryClass="com.lynjsx.editor.LynServers$LynC">
+            <description>The lync command's own server for .lync files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lync" serverId="lyn.lync" languageId="lync"/>
+        <server id="lyn.lyncpp" name="Lyn C++" factoryClass="com.lynjsx.editor.LynServers$LynCpp">
+            <description>The lyncpp command's own server for .lyncpp files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lyncpp" serverId="lyn.lyncpp" languageId="lyncpp"/>
+    </extensions>
+</idea-plugin>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Microservice RPC</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zservice</string>
+  <key>content</key>
+  <string>//lyn:service ${1:analytics}
+pub fn ${2:compute}(${3:id: i64}) !${4:i64} {
+    ${0:return id;}
+}</string>
+  <key>uuid</key>
+  <string>9ACDDA0D-927B-42BB-AA73-7043B083F031</string>
+</dict>
+</plist>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Elixir Component</string>
+  <key>scope</key>
+  <string>source.lynx</string>
+  <key>tabTrigger</key>
+  <string>xcomp</string>
+  <key>content</key>
+  <string>def ${1:MyComponent}(${2:title}) do
+  &lt;div class=&quot;${3:card}&quot;&gt;
+    ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+  &lt;/div&gt;
+end</string>
+  <key>uuid</key>
+  <string>520D12CD-5A33-427B-A23B-380BF8CBB8F1</string>
+</dict>
+</plist>

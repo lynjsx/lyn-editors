@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Tcl Page</string>
+  <key>scope</key>
+  <string>source.lynt</string>
+  <key>tabTrigger</key>
+  <string>tpage</string>
+  <key>content</key>
+  <string># @Route(&quot;/${1:path}&quot;)
+proc ${2:PageName} {} {
+    Page::title &quot;${2:PageName}&quot;
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;${0:Welcome to Lyn-Tcl}&lt;/h1&gt;
+        &lt;/main&gt;
+    )
+}</string>
+  <key>uuid</key>
+  <string>F6E97AE5-7613-421F-A693-D4EF50E35415</string>
+</dict>
+</plist>

@@ -1,0 +1,23 @@
+" Made by scripts/build.mjs
+let lyn#servers#all = {
+\ 'lyn': {'id': 'lyn', 'name': 'Lyn PHP', 'cli': 'lyn', 'project': ['vendor/bin/lyn', 'bin/lyn'], 'markers': ['composer.json']},
+\ 'lyng': {'id': 'lyng', 'name': 'Lyn Go', 'cli': 'lyn', 'project': ['bin/lyn'], 'markers': ['go.mod']},
+\ 'lynr': {'id': 'lynr', 'name': 'Lyn Ruby', 'cli': 'lynr', 'project': ['exe/lynr', 'bin/lynr'], 'markers': ['Gemfile']},
+\ 'lynp': {'id': 'lynp', 'name': 'Lyn Perl', 'cli': 'lynp', 'project': ['bin/lynp'], 'markers': ['cpanfile', 'Makefile.PL']},
+\ 'lynpy': {'id': 'lynpy', 'name': 'Lyn Python', 'cli': 'lynpy', 'project': ['bin/lynpy', '.venv/bin/lynpy', 'venv/bin/lynpy'], 'markers': ['pyproject.toml']},
+\ 'lynj': {'id': 'lynj', 'name': 'Lyn Java', 'cli': 'lynj', 'project': ['bin/lynj'], 'markers': ['pom.xml', 'build.gradle']},
+\ 'lyncs': {'id': 'lyncs', 'name': 'Lyn C#', 'cli': 'lyncs', 'project': ['bin/lyncs'], 'markers': []},
+\ 'lynl': {'id': 'lynl', 'name': 'Lyn Lua', 'cli': 'lynlua', 'project': ['bin/lynlua'], 'markers': []},
+\ 'lynz': {'id': 'lynz', 'name': 'Lyn Zig', 'cli': 'lynz', 'project': ['bin/lynz', 'zig-out/bin/lynz'], 'markers': ['build.zig']},
+\ 'lynrs': {'id': 'lynrs', 'name': 'Lyn Rust', 'cli': 'lynrs', 'project': ['target/release/lynrs', 'target/debug/lynrs', 'bin/lynrs'], 'markers': ['Cargo.toml']},
+\ 'lynd': {'id': 'lynd', 'name': 'Lyn Dart', 'cli': 'lynd', 'project': ['bin/lynd'], 'markers': ['pubspec.yaml']},
+\ 'lynelixir': {'id': 'lynx', 'name': 'Lyn Elixir', 'cli': 'lynx', 'project': ['bin/lynx'], 'markers': ['mix.exs']},
+\ 'lyne': {'id': 'lyne', 'name': 'Lyn Erlang', 'cli': 'lyne', 'project': ['bin/lyne'], 'markers': ['rebar.config']},
+\ 'lyno': {'id': 'lyno', 'name': 'Lyn OCaml', 'cli': 'lyno', 'project': ['_build/default/bin/main.exe', 'bin/lyno'], 'markers': ['dune-project']},
+\ 'lyncb': {'id': 'lyncb', 'name': 'Lyn COBOL', 'cli': 'lyncb', 'project': ['bin/lyncb'], 'markers': []},
+\ 'lyns': {'id': 'lyns', 'name': 'Lyn Swift', 'cli': 'lyns', 'project': ['bin/lyns'], 'markers': ['Package.swift']},
+\ 'lynt': {'id': 'lynt', 'name': 'Lyn Tcl', 'cli': 'lynt', 'project': ['bin/lynt'], 'markers': []},
+\ 'lyngl': {'id': 'lyngl', 'name': 'Lyn Gleam', 'cli': 'lyngl', 'project': ['bin/lyngl'], 'markers': ['gleam.toml']},
+\ 'lync': {'id': 'lync', 'name': 'Lyn C', 'cli': 'lync', 'project': ['bin/lync'], 'markers': ['Makefile', 'CMakeLists.txt']},
+\ 'lyncpp': {'id': 'lyncpp', 'name': 'Lyn C++', 'cli': 'lyncpp', 'project': ['bin/lyncpp'], 'markers': ['Makefile', 'CMakeLists.txt']},
+\ }

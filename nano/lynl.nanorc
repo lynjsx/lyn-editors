@@ -1,0 +1,16 @@
+## Made by scripts/build.mjs
+syntax "lynl" "\.lynl$"
+comment "--"
+
+color brightmagenta "\<[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\>"
+color brightblue "\<(admin|and|auth|break|do|else|elseif|end|for|function|goto|if|in|local|middleware|not|or|param|permission|rate_limit|repeat|return|route|service|then|until|while)\>"
+color magenta "\<(false|nil|true)\>"
+color cyan "\<(assert|call|context|db|dispatch|error|ipairs|isAllowed|is_allowed|job_progress|live|live_notify|navigate|next|pairs|pcall|raw_html|require|select|state|table_filter|table_map|table_merge|tonumber|tostring|trim|type|unpack|validate|xpcall|z_index|z_index_configure|z_index_css_vars|z_index_current|z_index_next|z_index_release)\>"
+color brightyellow "@+[A-Za-z_][A-Za-z0-9_.]*"
+color brightcyan "[[:space:]][A-Za-z][A-Za-z0-9_:-]*="
+color blue "</?[a-z][A-Za-z0-9_-]*|/?>"
+color brightgreen "</?[A-Z][A-Za-z0-9_.:-]*"
+color yellow ""([^"\]|\\.)*""
+color yellow "(^|[[:space:](=,:?>|&{]|\[)'([^'\]|\\.)*'"
+color brightblack "--.*"
+color brightblack start="--\[\[" end="\]\]"

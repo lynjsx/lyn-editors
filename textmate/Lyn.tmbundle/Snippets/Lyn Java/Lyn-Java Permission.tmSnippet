@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Java Permission</string>
+  <key>scope</key>
+  <string>source.lynj</string>
+  <key>tabTrigger</key>
+  <string>jperm</string>
+  <key>content</key>
+  <string>@Permission(value = &quot;${1:items.manage}&quot;, label = &quot;${2:Manage Items}&quot;, group = &quot;${3:Items}&quot;)
+public Map&lt;String, Object&gt; ${4:manageItem}(${5}) {
+    ${0:return mapOf(&quot;ok&quot;, true);}
+}</string>
+  <key>uuid</key>
+  <string>089D40DD-0083-48C3-A88B-4CD740534467</string>
+</dict>
+</plist>

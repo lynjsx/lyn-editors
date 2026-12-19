@@ -1,0 +1,17 @@
+## Made by scripts/build.mjs
+syntax "lynt" "\.lynt$"
+comment "#"
+
+color brightmagenta "\<[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\>"
+color brightblue "\<(Admin|Auth|Middleware|NoLayout|Permission|Public|RateLimit|Route|Scheduled|Server|Service|apply|break|catch|const|continue|else|elseif|error|eval|expr|finally|fn|for|foreach|global|if|let|namespace|on|package|proc|provide|require|return|set|source|switch|then|throw)\>"
+color brightblue "\<(trap|try|unset|uplevel|upvar|var|variable|while|component)\>"
+color magenta "\<(false|nil|null|true|undefined)\>"
+color cyan "\<(Cache|Db|Mail|Page|Permissions|Queue|Schedule|Session|Storage|after|append|array|binary|call|can|chan|check|clock|close|concat|context|dict|dispatch|encoding|exec|file|flush|format|gets|glob|head|incr|info|isAllowed|is_allowed|jarr|jbool|jnum|job_progress|jobj)\>"
+color cyan "\<(join|jstr|lappend|lassign|lindex|linsert|list|live|live_channel|llength|lmap|lrange|lrepeat|lreplace|lsearch|lset|lsort|navigate|open|prop|puts|query|raw_html|read|redirect|regexp|regsub|scan|socket|split|state|status|string|subst|title|user|vwait|z_index|z_index_next|z_index_release)\>"
+color brightred "[$][A-Za-z_][A-Za-z0-9_]*"
+color brightyellow "@+[A-Za-z_][A-Za-z0-9_.]*"
+color brightcyan "[[:space:]][A-Za-z][A-Za-z0-9_:-]*="
+color blue "</?[a-z][A-Za-z0-9_-]*|/?>"
+color brightgreen "</?[A-Z][A-Za-z0-9_.:-]*"
+color yellow ""([^"\]|\\.)*""
+color brightblack "(^|;)[[:space:]]*#.*"

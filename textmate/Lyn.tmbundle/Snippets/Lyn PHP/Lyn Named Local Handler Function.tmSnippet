@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Named Local Handler Function</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pfhandler</string>
+  <key>content</key>
+  <string>function ${1:handle_click}(${2}): ${3:void}
+{
+	${0:// update state or call a server function directly}
+}</string>
+  <key>uuid</key>
+  <string>0C95CC55-8C07-4CCF-AC87-0C1B88178C27</string>
+</dict>
+</plist>

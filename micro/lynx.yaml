@@ -1,0 +1,33 @@
+# Made by scripts/build.mjs
+filetype: lynx
+
+detect:
+    filename: '\.lynx$'
+
+rules:
+    - statement: '\b(admin|after|alias|and|auth|case|catch|component|cond|def|defcomponent|defimpl|defmodule|defp|defprotocol|defstruct|do|else|end|fn|for|if|import|in|middleware|not|or|permission|raise|rate_limit|receive|require|rescue|route|scheduled|server|service|throw|try|unless|use|when|with)\b'
+    - constant: '\b(false|nil|true)\b'
+    - identifier: '\b(Auth|Cache|Mailer|Page|Permissions|Query|Queue|Repo|Schedule|Session|Storage|all|call|can|check|context|db|dispatch|get|head|isAllowed|is_allowed|job_progress|live|live_channel|navigate|order_by|raw_html|redirect|state|status|title|use_state|user|where|z_index|z_index_current|z_index_next|z_index_release)\b'
+    - preproc: '[@]+[A-Za-z_][A-Za-z0-9_]*'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string:
+        start: '"""'
+        end: '"""'
+        rules: []
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '#'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Reactive Call</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lcall</string>
+  <key>content</key>
+  <string>${1:data}, ${2:status}, ${3:errMsg}, ${4:loading}, ${5:run}, ${6:progress} := lyn.Call[${7:any}](
+	&quot;${8:/api/upload}&quot;,
+	lyn.CallMethod(&quot;${9:POST}&quot;),
+	lyn.CallLazy(${10:true}),
+)
+${0}</string>
+  <key>uuid</key>
+  <string>12091605-92BB-4AF3-AAB3-B0CBF88BB835</string>
+</dict>
+</plist>

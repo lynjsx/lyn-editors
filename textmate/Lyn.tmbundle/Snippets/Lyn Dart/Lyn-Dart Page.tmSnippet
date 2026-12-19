@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Dart Page</string>
+  <key>scope</key>
+  <string>source.lynd</string>
+  <key>tabTrigger</key>
+  <string>dpage</string>
+  <key>content</key>
+  <string>@Route('/${1:path}')
+LynNode ${2:PageName}() {
+  Page.title('${2:PageName}');
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;${0:Welcome to Lyn-Dart}&lt;/h1&gt;
+    &lt;/main&gt;
+  );
+}</string>
+  <key>uuid</key>
+  <string>F2C9F6C5-72F9-4EF5-A279-BEE1FEA93E1D</string>
+</dict>
+</plist>

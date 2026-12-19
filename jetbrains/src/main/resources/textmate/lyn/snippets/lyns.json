@@ -1,0 +1,104 @@
+{
+  "Lyn-Swift Component": {
+    "prefix": "scomp",
+    "body": [
+      "func ${1:MyComponent}(${2:title: String}) -> LynNode {",
+      "    return (",
+      "        <div class=\"${3:card}\">",
+      "            ${0:<h2>{title}</h2>}",
+      "        </div>",
+      "    )",
+      "}"
+    ],
+    "description": "Create a capitalized Lyn-Swift (.lyns) component returning LynNode"
+  },
+  "Lyn-Swift Stateful Component": {
+    "prefix": "sscomp",
+    "body": [
+      "func ${1:Counter}() -> LynNode {",
+      "    var ${2:count} = state(${3:0})",
+      "",
+      "    return (",
+      "        <div class=\"${4:counter}\">",
+      "            <p>{${2:count}}</p>",
+      "            <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>",
+      "        </div>",
+      "    )",
+      "}"
+    ],
+    "description": "Create a stateful reactive Lyn-Swift island component"
+  },
+  "Lyn-Swift Page": {
+    "prefix": "spage",
+    "body": [
+      "import LynSwift",
+      "",
+      "@Route(\"/${1:path}\")",
+      "func ${2:PageName}() -> LynNode {",
+      "    Page.title(\"${2:PageName}\")",
+      "    return (",
+      "        <main>",
+      "            <h1>${0:Welcome to Lyn-Swift}</h1>",
+      "        </main>",
+      "    )",
+      "}"
+    ],
+    "description": "Create a Lyn-Swift page with @Route"
+  },
+  "Lyn-Swift State": {
+    "prefix": "sstate",
+    "body": [
+      "var ${1:value} = state(${0:0})"
+    ],
+    "description": "Declare reactive state in .lyns"
+  },
+  "Lyn-Swift Context": {
+    "prefix": "sctx",
+    "body": [
+      "var ${1:shared} = context(\"${2:key}\", ${0:\"\"})"
+    ],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-Swift Live": {
+    "prefix": "slive",
+    "body": [
+      "var ${1:items} = live(\"${2:channel}\", ${0:loadItems()})"
+    ],
+    "description": "Subscribe component state to realtime live() updates"
+  },
+  "Lyn-Swift Call": {
+    "prefix": "scall",
+    "body": [
+      "let ${1:action} = call(\"${2:/api/items}\", method: \"${3:POST}\")"
+    ],
+    "description": "Reactive call() fetch/RPC wrapper"
+  },
+  "Lyn-Swift Route Endpoint": {
+    "prefix": "sroute",
+    "body": [
+      "@Route(\"${1:GET}\", \"/api/${2:items}\")",
+      "func ${3:listItems}() throws -> [String: Any] {",
+      "    ${0:return [\"ok\": true]}",
+      "}"
+    ],
+    "description": "Create a JSON endpoint with @Route"
+  },
+  "Lyn-Swift Admin Panel": {
+    "prefix": "sadmin",
+    "body": [
+      "@Route(\"${1:GET}\", \"/api/admin/${2:items}\")",
+      "@Admin(group: \"${3:Dashboard}\", type: \"${4:table}\", title: \"${5:Overview}\")",
+      "func ${6:adminItems}() throws -> [String: Any] {",
+      "    ${0:return [\"ok\": true]}",
+      "}"
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin with @Admin"
+  },
+  "Lyn-Swift Permission": {
+    "prefix": "sperm",
+    "body": [
+      "@Permission(\"${1:items.manage}\", label: \"${2:Manage Items}\", group: \"${3:Items}\")"
+    ],
+    "description": "Declare a granular RBAC permission attribute"
+  }
+}

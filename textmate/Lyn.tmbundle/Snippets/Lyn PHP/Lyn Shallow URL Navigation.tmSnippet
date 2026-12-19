@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Shallow URL Navigation</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pshallow</string>
+  <key>content</key>
+  <string>navigate(${1:'/?tab=' . urlencode(\$tab)}, shallow: true, replace: true);</string>
+  <key>uuid</key>
+  <string>9AADDAED-92DD-4ED1-A25D-1A8552CD9A7D</string>
+</dict>
+</plist>

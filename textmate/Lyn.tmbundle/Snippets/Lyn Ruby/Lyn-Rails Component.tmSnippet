@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rails Component</string>
+  <key>scope</key>
+  <string>source.lynr</string>
+  <key>tabTrigger</key>
+  <string>rcomp</string>
+  <key>content</key>
+  <string>def ${1:MyComponent}(${2:title = &quot;Hello&quot;})
+  &lt;div class=&quot;${3:card}&quot;&gt;
+    ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+  &lt;/div&gt;
+end</string>
+  <key>uuid</key>
+  <string>32093605-B2B1-4EBD-A231-7E293E61FE55</string>
+</dict>
+</plist>

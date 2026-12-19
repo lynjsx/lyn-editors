@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Local Event Handler</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>llocal</string>
+  <key>content</key>
+  <string>${1:inc} := func(${2}) {
+	${0:// update reactive state or call a server RPC directly}
+}</string>
+  <key>uuid</key>
+  <string>FA2DBA65-7ADF-4ED3-A2D7-D42BD8275459</string>
+</dict>
+</plist>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Page Route</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lroute</string>
+  <key>content</key>
+  <string>//lyn:route /${1:products}/{${2:sku}}
+func ${3:Product}(${2:sku} string) lyn.Node {
+	lyn.PageTitle(${2:sku})
+	return (
+		&lt;article&gt;
+			&lt;h1&gt;{${2:sku}}&lt;/h1&gt;
+			${0}
+		&lt;/article&gt;
+	)
+}</string>
+  <key>uuid</key>
+  <string>009D48DD-088B-4843-A083-44D7C0DB4C6F</string>
+</dict>
+</plist>

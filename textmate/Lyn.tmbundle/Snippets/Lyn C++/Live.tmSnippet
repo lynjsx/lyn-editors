@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Live</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>llive</string>
+  <key>content</key>
+  <string>    auto ${1:score} = lyn::live(&quot;${2:score}&quot;, ${0:0});</string>
+  <key>uuid</key>
+  <string>425D0A15-C249-46CD-A2C9-A475A8F1ACCF</string>
+</dict>
+</plist>

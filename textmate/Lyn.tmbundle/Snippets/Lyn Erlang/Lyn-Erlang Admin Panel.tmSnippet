@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Admin Panel</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>eadmin</string>
+  <key>content</key>
+  <string>-admin(#{group =&gt; &lt;&lt;&quot;${1:Dashboard}&quot;&gt;&gt;, type =&gt; &lt;&lt;&quot;${2:table}&quot;&gt;&gt;, title =&gt; &lt;&lt;&quot;${3:Overview}&quot;&gt;&gt;}).
+${4:admin_overview}(_Req) -&gt;
+    ${0:#{&lt;&lt;&quot;ok&quot;&gt;&gt; =&gt; true}}.</string>
+  <key>uuid</key>
+  <string>0295C255-8209-4E05-A289-6C3560B1648F</string>
+</dict>
+</plist>

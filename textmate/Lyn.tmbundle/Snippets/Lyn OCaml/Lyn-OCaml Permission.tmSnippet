@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-OCaml Permission</string>
+  <key>scope</key>
+  <string>source.lyno</string>
+  <key>tabTrigger</key>
+  <string>operm</string>
+  <key>content</key>
+  <string>[@@permission &quot;${1:resource.action}&quot;, &quot;${2:Label}&quot;, &quot;${3:Group}&quot;]</string>
+  <key>uuid</key>
+  <string>520592CD-5A33-4AFB-A23B-388BF0CBB871</string>
+</dict>
+</plist>

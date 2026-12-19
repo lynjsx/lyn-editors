@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Dart Live</string>
+  <key>scope</key>
+  <string>source.lynd</string>
+  <key>tabTrigger</key>
+  <string>dlive</string>
+  <key>content</key>
+  <string>var ${1:items} = live('${2:channel}', ${0:loadItems()});</string>
+  <key>uuid</key>
+  <string>40D5801D-4843-4003-A04B-041708930CA7</string>
+</dict>
+</plist>

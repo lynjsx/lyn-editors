@@ -1,0 +1,137 @@
+{
+  "scope": "source.lyng",
+  "completions": [
+    {
+      "trigger": "lcomp",
+      "contents": "func ${1:MyComponent}(${2:title string}) lyn.Node {\n\treturn (\n\t\t<div class=\"${3:card}\">\n\t\t\t${0:<h2>{title}</h2>}\n\t\t</div>\n\t)\n}",
+      "details": "Create a Lyn-Go component returning lyn.Node",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lscomp",
+      "contents": "func ${1:Counter}(${2:initial int}) lyn.Node {\n\t${3:count} := lyn.State(${4:initial})\n\n\treturn (\n\t\t<div class=\"${5:counter}\">\n\t\t\t<p>{${3:count}}</p>\n\t\t\t<button type=\"button\" onClick={() => ${3:count}++}>${0:+1}</button>\n\t\t</div>\n\t)\n}",
+      "details": "Create a stateful reactive Lyn-Go island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lpage",
+      "contents": "package ${1:pages}\n\nimport \"github.com/lynjsx/lyn-go/lyn\"\n\nfunc ${2:Index}() lyn.Node {\n\tlyn.PageTitle(\"${3:Home}\")\n\n\treturn (\n\t\t<section>\n\t\t\t<h1>${0:Welcome}</h1>\n\t\t</section>\n\t)\n}",
+      "details": "Create a Lyn-Go page file",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "llayout",
+      "contents": "package pages\n\nimport \"github.com/lynjsx/lyn-go/lyn\"\n\nfunc Layout(children lyn.Node) lyn.Node {\n\tlyn.PageTitle(\"${1:My App}\")\n\tlyn.PageHead(`<link rel=\"stylesheet\" href=\"/site.css\">`)\n\n\treturn (\n\t\t<div class=\"site\">\n\t\t\t<nav>\n\t\t\t\t<a href=\"/\">Home</a>\n\t\t\t</nav>\n\t\t\t<main>{children}</main>\n\t\t</div>\n\t)\n}",
+      "details": "Create a Lyn-Go SPA Layout component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lstate",
+      "contents": "${1:value} := lyn.State(${0:0})",
+      "details": "Declare a reactive lyn.State variable",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lctx",
+      "contents": "${1:cart} := lyn.Context(\"${2:cart}\", ${0:map[string]int{}})",
+      "details": "Read or subscribe to a shared lyn.Context value",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lmap",
+      "contents": "{lyn.Map(${1:items}, func(${2:item} ${3:Item}) lyn.Node {\n\treturn (\n\t\t<li key={${2:item}.${4:ID}}>${0:{${2:item}.Name}}</li>\n\t)\n})}",
+      "details": "Render a typed slice in JSX with lyn.Map",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lroute",
+      "contents": "//lyn:route /${1:products}/{${2:sku}}\nfunc ${3:Product}(${2:sku} string) lyn.Node {\n\tlyn.PageTitle(${2:sku})\n\treturn (\n\t\t<article>\n\t\t\t<h1>{${2:sku}}</h1>\n\t\t\t${0}\n\t\t</article>\n\t)\n}",
+      "details": "Create a custom-routed page with //lyn:route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lapi",
+      "contents": "//lyn:route ${1:GET} /api/${2:items}\nfunc ${3:ListItems}(${4}) (${5:any}, error) {\n\t${0:return map[string]any{\"ok\": true}, nil}\n}",
+      "details": "Create a JSON API endpoint with //lyn:route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lauth",
+      "contents": "//lyn:route ${1:GET} /api/${2:admin/stats}\n//lyn:auth ${3:admin}\n//lyn:ratelimit ${4:60} ${5:60s}\nfunc ${6:Handler}(${7}) (${8:any}, error) {\n\t${0:return map[string]any{\"ok\": true}, nil}\n}",
+      "details": "Create an authenticated, rate-limited Lyn-Go endpoint",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lserver",
+      "contents": "func ${1:SaveItem}(${2:name string}) (${3:string}, error) {\n\t${0:return name, nil}\n}",
+      "details": "Create a Go function called from event handlers (auto-exposed via /_lyn/rpc)",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lfilter",
+      "contents": "${1:filtered} := lyn.Filter(${2:items}, func(${3:x} ${4:Item}) bool {\n\treturn ${0:${3:x}.Active}\n})",
+      "details": "Filter a slice in Go + browser JS using lyn.Filter",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lmodal",
+      "contents": "${1:modalZ} := lyn.State(0)\n\n{${1:modalZ} > 0 ? (\n\t<div style={\"position:fixed; inset:0; background:rgba(15,23,42,0.55); display:flex; align-items:center; justify-content:center; z-index:\" + lyn.Str(lyn.ZIndex(\"overlay\"))}>\n\t\t<div class=\"card\" style={\"max-width:480px; width:100%; z-index:\" + lyn.Str(${1:modalZ})}>\n\t\t\t${0:<h3>Modal Title</h3>}\n\t\t\t<button type=\"button\" onClick={() => { lyn.ZIndexRelease(\"modal\", ${1:modalZ}); ${1:modalZ} = 0 }}>Close</button>\n\t\t</div>\n\t</div>\n) : nil}",
+      "details": "Create a Z-Index-managed modal using lyn.ZIndex(&quot;overlay&quot;) and lyn.ZIndexNext(&quot;modal&quot;)",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lcall",
+      "contents": "${1:data}, ${2:status}, ${3:errMsg}, ${4:loading}, ${5:run}, ${6:progress} := lyn.Call[${7:any}](\n\t\"${8:/api/upload}\",\n\tlyn.CallMethod(\"${9:POST}\"),\n\tlyn.CallLazy(${10:true}),\n)\n${0}",
+      "details": "Declare a reactive lyn.Call(...) with loading, error, manual run trigger, and live 0-100 upload progress",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "llive",
+      "contents": "${1:items} := lyn.Live(${2:ListItems()})${0}",
+      "details": "Subscribe component state to automatic realtime DB read-tracking via 1-arg lyn.Live(...)",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "llivech",
+      "contents": "${1:status} := lyn.LiveChannel(\"${2:job:}\" + ${3:id}, ${4:initVal})${0}",
+      "details": "Subscribe component state to an explicit realtime channel via 2-arg lyn.LiveChannel(channel, initVal)",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lservice",
+      "contents": "//lyn:service ${1:billing}\nfunc ${2:Charge}(ctx context.Context, ${3:amount int}) (${4:any}, error) {\n\t${0:return map[string]any{\"charged\": amount}, nil}\n}",
+      "details": "Create a microservice RPC function annotated with //lyn:service",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lupload",
+      "contents": "//lyn:route POST /api/${1:upload}\nfunc ${2:UploadFile}(ctx context.Context, ${3:file} *lyn.UploadedFile) (any, error) {\n\tif err := ${3:file}.Validate(lyn.UploadRules{\n\t\tMaxBytes:          ${4:5 << 20},\n\t\tAllowedMIMEs:      []string{\"${5:image/*}\", \"${6:application/pdf}\"},\n\t\tAllowedExtensions: []string{\"${7:png}\", \"${8:jpg}\", \"${9:pdf}\"},\n\t}); err != nil {\n\t\treturn nil, err\n\t}\n\t${0:return map[string]any{\"name\": file.Name, \"size\": file.Size, \"hash\": file.Hash()}, nil}\n}",
+      "details": "Create a multipart/form-data upload endpoint accepting *lyn.UploadedFile with validation",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lshallow",
+      "contents": "lyn.Navigate(\"?${1:tab}=\" + ${2:tab}, lyn.WithShallow(), lyn.WithTitle(\"${3:Dashboard — }\" + ${2:tab}))${0}",
+      "details": "Update browser URL and document.title without refetching HTML using lyn.WithShallow()",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "llocal",
+      "contents": "${1:inc} := func(${2}) {\n\t${0:// update reactive state or call a server RPC directly}\n}",
+      "details": "Declare a reusable local event handler closure inside a .lyng component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ladmin",
+      "contents": "//lyn:route ${1:GET} /api/admin/${2:items}\n//lyn:admin group=${3:Dashboard} type=${4:table} title=\"${5:Overview}\" order=${6:10}\nfunc ${7:AdminItems}(${8}) (any, error) {\n\t${0:return map[string]any{\"items\": []any{}}, nil}\n}",
+      "details": "Expose a typed endpoint or RPC in /_lyn/admin with //lyn:admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lperm",
+      "contents": "//lyn:permission ${1:items.manage} label=\"${2:Manage Items}\" group=\"${3:Items}\"\nfunc ${4:ManageItem}(${5}) (any, error) {\n\t${0:return map[string]any{\"ok\": true}, nil}\n}",
+      "details": "Declare a granular RBAC permission object with //lyn:permission",
+      "kind": "snippet"
+    }
+  ]
+}

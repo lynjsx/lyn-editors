@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Job</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>ljob</string>
+  <key>content</key>
+  <string>// @Job(&quot;${1:export_csv}&quot;)
+void ${2:export_csv}(const lyn::Job&amp; job) {
+    ${0:job.progress(100, job.payload.str(&quot;name&quot;, &quot;Done&quot;));}
+}</string>
+  <key>uuid</key>
+  <string>3681BA8D-3EBD-4E75-A6B5-BE61BA6DB611</string>
+</dict>
+</plist>

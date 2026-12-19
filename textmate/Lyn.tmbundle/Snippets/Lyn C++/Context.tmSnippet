@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Context</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>lctx</string>
+  <key>content</key>
+  <string>    auto ${1:cart} = lyn::context(&quot;${2:cart}&quot;, ${0:0});</string>
+  <key>uuid</key>
+  <string>BE09BA8D-B635-4E75-AE3D-BE6132E5B619</string>
+</dict>
+</plist>

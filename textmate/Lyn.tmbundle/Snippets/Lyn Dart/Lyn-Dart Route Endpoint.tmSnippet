@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Dart Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lynd</string>
+  <key>tabTrigger</key>
+  <string>droute</string>
+  <key>content</key>
+  <string>@Route('/api/${1:items}', method: '${2:GET}')
+Map&lt;String, dynamic&gt; ${3:listItems}() {
+  ${0:return {'ok': true};}
+}</string>
+  <key>uuid</key>
+  <string>405D009D-48CB-480B-A0C3-0C97009B042F</string>
+</dict>
+</plist>

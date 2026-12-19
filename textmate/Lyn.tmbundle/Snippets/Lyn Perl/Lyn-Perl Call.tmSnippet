@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Perl Call</string>
+  <key>scope</key>
+  <string>source.lynp</string>
+  <key>tabTrigger</key>
+  <string>plcall</string>
+  <key>content</key>
+  <string>my (\$${1:data}, \$${2:status}, \$${3:err}, \$${4:loading}, \$${5:run}, \$${6:progress}) = call('${7:/api/upload}', method =&gt; '${8:POST}', lazy =&gt; 1);</string>
+  <key>uuid</key>
+  <string>2C7120F5-ACE3-48EF-AC63-603320F3E003</string>
+</dict>
+</plist>

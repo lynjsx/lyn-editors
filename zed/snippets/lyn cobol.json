@@ -1,0 +1,105 @@
+{
+  "Lyn-COBOL Component": {
+    "prefix": "cbcomp",
+    "body": [
+      "       IDENTIFICATION DIVISION.",
+      "       PROGRAM-ID. ${1:MyComponent}.",
+      "",
+      "       DATA DIVISION.",
+      "       WORKING-STORAGE SECTION.",
+      "       01 WS-TITLE           PIC X(128) VALUE \"${2:Hello}\".",
+      "",
+      "       PROCEDURE DIVISION.",
+      "       RENDER-COMPONENT.",
+      "           RETURN (",
+      "               <div class=\"${3:card}\">",
+      "                   ${0:<h2>{WS-TITLE}</h2>}",
+      "               </div>",
+      "           ).",
+      "       END PROGRAM ${1:MyComponent}."
+    ],
+    "description": "Create a Lyn-COBOL (.lyncb) component"
+  },
+  "Lyn-COBOL Stateful Component": {
+    "prefix": "cbscomp",
+    "body": [
+      "       IDENTIFICATION DIVISION.",
+      "       PROGRAM-ID. ${1:Counter}.",
+      "",
+      "       DATA DIVISION.",
+      "       WORKING-STORAGE SECTION.",
+      "       01 WS-COUNT           BINARY-LONG VALUE ${2:0} IS STATE.",
+      "",
+      "       PROCEDURE DIVISION.",
+      "       RENDER-COMPONENT.",
+      "           RETURN (",
+      "               <div class=\"${3:counter}\">",
+      "                   <p>{WS-COUNT}</p>",
+      "                   <button type=\"button\" onClick={() => WS-COUNT += 1}>${0:+1}</button>",
+      "               </div>",
+      "           ).",
+      "       END PROGRAM ${1:Counter}."
+    ],
+    "description": "Create a stateful reactive Lyn-COBOL island component"
+  },
+  "Lyn-COBOL Page": {
+    "prefix": "cbpage",
+    "body": [
+      "*> @Route(\"/${1:path}\")",
+      "       IDENTIFICATION DIVISION.",
+      "       PROGRAM-ID. ${2:PageName}.",
+      "",
+      "       DATA DIVISION.",
+      "       WORKING-STORAGE SECTION.",
+      "       01 WS-ITEMS           PIC X(8192) VALUE \"[]\" IS JSON.",
+      "",
+      "       PROCEDURE DIVISION.",
+      "       RENDER-COMPONENT.",
+      "           CALL \"LYN-PAGE-TITLE\" USING \"${2:PageName}\"",
+      "           RETURN (",
+      "               <main>",
+      "                   <h1>${0:Welcome to Lyn-COBOL}</h1>",
+      "               </main>",
+      "           ).",
+      "       END PROGRAM ${2:PageName}."
+    ],
+    "description": "Create a Lyn-COBOL page with *> @Route"
+  },
+  "Lyn-COBOL State Variable": {
+    "prefix": "cbstate",
+    "body": ["       01 WS-${1:VALUE}           PIC X(${2:256}) VALUE \"${0}\" IS STATE."],
+    "description": "Declare reactive IS STATE variable in WORKING-STORAGE"
+  },
+  "Lyn-COBOL Context Variable": {
+    "prefix": "cbctx",
+    "body": ["       01 WS-${1:SHARED}          PIC X(${2:256}) VALUE \"${0}\" IS CONTEXT."],
+    "description": "Declare shared cross-island IS CONTEXT variable"
+  },
+  "Lyn-COBOL Live Variable": {
+    "prefix": "cblive",
+    "body": ["       01 WS-${1:ITEMS}           PIC X(8192) VALUE \"[]\" IS LIVE."],
+    "description": "Declare realtime IS LIVE variable"
+  },
+  "Lyn-COBOL Route Endpoint": {
+    "prefix": "cbroute",
+    "body": [
+      "*> @Endpoint(\"${1|GET,POST,PUT,PATCH,DELETE|}\", \"/api/${2:items}\")",
+      "       IDENTIFICATION DIVISION.",
+      "       PROGRAM-ID. ${3:ListItems}.",
+      "       PROCEDURE DIVISION.",
+      "           ${0:GOBACK.}",
+      "       END PROGRAM ${3:ListItems}."
+    ],
+    "description": "Create a JSON endpoint with *> @Endpoint"
+  },
+  "Lyn-COBOL Admin Panel": {
+    "prefix": "cbadmin",
+    "body": ["*> @Admin(group=\"${1:Dashboard}\", type=\"${2|table,stats,chart,log,detail,form,action,import,toggle|}\", title=\"${3:Overview}\")"],
+    "description": "Expose a typed panel in /_lyn/admin"
+  },
+  "Lyn-COBOL Permission": {
+    "prefix": "cbperm",
+    "body": ["*> @Permission(\"${1:items.manage}\", label=\"${2:Manage Items}\", group=\"${3:Items}\")"],
+    "description": "Declare a granular RBAC permission annotation"
+  }
+}

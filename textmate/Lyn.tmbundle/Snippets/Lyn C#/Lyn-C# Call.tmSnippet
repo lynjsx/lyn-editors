@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C# Call</string>
+  <key>scope</key>
+  <string>source.lyncs</string>
+  <key>tabTrigger</key>
+  <string>cscall</string>
+  <key>content</key>
+  <string>var ${1:upload} = call(&quot;${2:/api/upload}&quot;, dict(&quot;method&quot;, &quot;${3:POST}&quot;, &quot;lazy&quot;, true));</string>
+  <key>uuid</key>
+  <string>1A899685-9A3B-4AF3-A233-3043F80B38B5</string>
+</dict>
+</plist>

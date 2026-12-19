@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-OCaml Context</string>
+  <key>scope</key>
+  <string>source.lyno</string>
+  <key>tabTrigger</key>
+  <string>octx</string>
+  <key>content</key>
+  <string>let ${1:shared} = context(&quot;${2:key}&quot;, ${0:&quot;&quot;}) in</string>
+  <key>uuid</key>
+  <string>9A2DDA6D-9255-4A15-A2D5-928996851279</string>
+</dict>
+</plist>

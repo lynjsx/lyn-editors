@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Struct</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>ljson</string>
+  <key>content</key>
+  <string>struct ${1:Item} { int64_t id = 0; std::string ${2:name}; };
+LYN_JSON(${1:Item}, id, ${2:name});$0</string>
+  <key>uuid</key>
+  <string>1AC9964D-1277-42BF-A2F7-F4473C07743D</string>
+</dict>
+</plist>

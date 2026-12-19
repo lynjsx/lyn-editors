@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Lua Route</string>
+  <key>scope</key>
+  <string>source.lynl</string>
+  <key>tabTrigger</key>
+  <string>luaroute</string>
+  <key>content</key>
+  <string>-- @route('${1:GET}', '/api/${2:items}')
+function ${3:list_items}(${4})
+  ${0:return { ok = true }}
+end</string>
+  <key>uuid</key>
+  <string>EC31E0B5-6C23-40A7-ACA3-A0FB68B320C3</string>
+</dict>
+</plist>

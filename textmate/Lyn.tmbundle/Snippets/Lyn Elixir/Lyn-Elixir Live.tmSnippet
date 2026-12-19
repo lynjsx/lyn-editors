@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Elixir Live</string>
+  <key>scope</key>
+  <string>source.lynx</string>
+  <key>tabTrigger</key>
+  <string>xlive</string>
+  <key>content</key>
+  <string>${1:items} = live(&quot;${2:channel}&quot;, ${0:load_items()})</string>
+  <key>uuid</key>
+  <string>E031EC3D-E8A7-44AB-A0AF-E8BFA0F7E003</string>
+</dict>
+</plist>

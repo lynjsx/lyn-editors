@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL Permission</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cbperm</string>
+  <key>content</key>
+  <string>*&gt; @Permission(&quot;${1:items.manage}&quot;, label=&quot;${2:Manage Items}&quot;, group=&quot;${3:Items}&quot;)</string>
+  <key>uuid</key>
+  <string>485D089D-40C3-4447-A043-C85B80134867</string>
+</dict>
+</plist>

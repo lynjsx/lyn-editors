@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Permission</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zperm</string>
+  <key>content</key>
+  <string>//lyn:permission ${1:items.manage} label=&quot;${2:Manage Items}&quot; group=&quot;${3:Items}&quot;</string>
+  <key>uuid</key>
+  <string>C291C69D-CA85-4689-A28D-E4F9E8F5EC4F</string>
+</dict>
+</plist>

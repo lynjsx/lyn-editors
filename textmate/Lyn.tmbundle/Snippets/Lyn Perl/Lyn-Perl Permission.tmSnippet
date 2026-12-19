@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Perl Permission</string>
+  <key>scope</key>
+  <string>source.lynp</string>
+  <key>tabTrigger</key>
+  <string>plperm</string>
+  <key>content</key>
+  <string>permission('${1:items.manage}', label =&gt; '${2:Manage Items}', category =&gt; '${3:Items}');
+sub ${4:manage_item}(${5}) {
+    ${0:return { ok =&gt; 1 };}
+}</string>
+  <key>uuid</key>
+  <string>F241F6C5-7271-4EF5-A2F1-B669FEA1369D</string>
+</dict>
+</plist>

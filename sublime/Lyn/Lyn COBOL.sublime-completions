@@ -1,0 +1,59 @@
+{
+  "scope": "source.lyncb",
+  "completions": [
+    {
+      "trigger": "cbcomp",
+      "contents": "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. ${1:MyComponent}.\n\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01 WS-TITLE           PIC X(128) VALUE \"${2:Hello}\".\n\n       PROCEDURE DIVISION.\n       RENDER-COMPONENT.\n           RETURN (\n               <div class=\"${3:card}\">\n                   ${0:<h2>{WS-TITLE}</h2>}\n               </div>\n           ).\n       END PROGRAM ${1:MyComponent}.",
+      "details": "Create a Lyn-COBOL (.lyncb) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cbscomp",
+      "contents": "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. ${1:Counter}.\n\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01 WS-COUNT           BINARY-LONG VALUE ${2:0} IS STATE.\n\n       PROCEDURE DIVISION.\n       RENDER-COMPONENT.\n           RETURN (\n               <div class=\"${3:counter}\">\n                   <p>{WS-COUNT}</p>\n                   <button type=\"button\" onClick={() => WS-COUNT += 1}>${0:+1}</button>\n               </div>\n           ).\n       END PROGRAM ${1:Counter}.",
+      "details": "Create a stateful reactive Lyn-COBOL island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cbpage",
+      "contents": "*> @Route(\"/${1:path}\")\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. ${2:PageName}.\n\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01 WS-ITEMS           PIC X(8192) VALUE \"[]\" IS JSON.\n\n       PROCEDURE DIVISION.\n       RENDER-COMPONENT.\n           CALL \"LYN-PAGE-TITLE\" USING \"${2:PageName}\"\n           RETURN (\n               <main>\n                   <h1>${0:Welcome to Lyn-COBOL}</h1>\n               </main>\n           ).\n       END PROGRAM ${2:PageName}.",
+      "details": "Create a Lyn-COBOL page with *&gt; @Route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cbstate",
+      "contents": "       01 WS-${1:VALUE}           PIC X(${2:256}) VALUE \"${0}\" IS STATE.",
+      "details": "Declare reactive IS STATE variable in WORKING-STORAGE",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cbctx",
+      "contents": "       01 WS-${1:SHARED}          PIC X(${2:256}) VALUE \"${0}\" IS CONTEXT.",
+      "details": "Declare shared cross-island IS CONTEXT variable",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cblive",
+      "contents": "       01 WS-${1:ITEMS}           PIC X(8192) VALUE \"[]\" IS LIVE.",
+      "details": "Declare realtime IS LIVE variable",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cbroute",
+      "contents": "*> @Endpoint(\"${1:GET}\", \"/api/${2:items}\")\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. ${3:ListItems}.\n       PROCEDURE DIVISION.\n           ${0:GOBACK.}\n       END PROGRAM ${3:ListItems}.",
+      "details": "Create a JSON endpoint with *&gt; @Endpoint",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cbadmin",
+      "contents": "*> @Admin(group=\"${1:Dashboard}\", type=\"${2:table}\", title=\"${3:Overview}\")",
+      "details": "Expose a typed panel in /_lyn/admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cbperm",
+      "contents": "*> @Permission(\"${1:items.manage}\", label=\"${2:Manage Items}\", group=\"${3:Items}\")",
+      "details": "Declare a granular RBAC permission annotation",
+      "kind": "snippet"
+    }
+  ]
+}

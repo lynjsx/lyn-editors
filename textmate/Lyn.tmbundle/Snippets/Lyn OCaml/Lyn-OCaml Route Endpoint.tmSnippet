@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-OCaml Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lyno</string>
+  <key>tabTrigger</key>
+  <string>oroute</string>
+  <key>content</key>
+  <string>let[@route &quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;] ${3:list_items} req =
+  ${0:json_ok ()}</string>
+  <key>uuid</key>
+  <string>E6B5A67D-EE21-4E61-AEA1-CC510419C4E3</string>
+</dict>
+</plist>

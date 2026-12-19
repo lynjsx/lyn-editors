@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Permission</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>lperm</string>
+  <key>content</key>
+  <string>// @Permission(&quot;${1:items.manage}&quot;)
+void ${2:remove_item}(int64_t id) {
+    lyn::Db::exec(&quot;DELETE FROM items WHERE id = ?&quot;, {id});$0
+}</string>
+  <key>uuid</key>
+  <string>3265F225-B297-4613-AA9F-9C63186F1C99</string>
+</dict>
+</plist>

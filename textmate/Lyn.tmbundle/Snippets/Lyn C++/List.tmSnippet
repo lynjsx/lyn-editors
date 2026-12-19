@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>List</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>lmap</string>
+  <key>content</key>
+  <string>{${1:items}.map([&amp;](const ${2:Item}&amp; ${3:item}) { return &lt;li key={${3:item}.id}&gt;{${3:item}.${0:name}}&lt;/li&gt;; })}</string>
+  <key>uuid</key>
+  <string>E6B9E23D-EE29-4E61-AEA9-C8D9009948E3</string>
+</dict>
+</plist>

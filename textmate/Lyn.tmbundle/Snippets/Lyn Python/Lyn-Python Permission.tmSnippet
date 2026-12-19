@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Python Permission</string>
+  <key>scope</key>
+  <string>source.lynpy</string>
+  <key>tabTrigger</key>
+  <string>pyperm</string>
+  <key>content</key>
+  <string>@permission(&quot;${1:items.manage}&quot;, label=&quot;${2:Manage Items}&quot;, group=&quot;${3:Items}&quot;)
+def ${4:manage_item}(${5}):
+    ${0:return {&quot;ok&quot;: True}}</string>
+  <key>uuid</key>
+  <string>72A5BA65-F25F-4653-AA57-DC2BD0275C51</string>
+</dict>
+</plist>

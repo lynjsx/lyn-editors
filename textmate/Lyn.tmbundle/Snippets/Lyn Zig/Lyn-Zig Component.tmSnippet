@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Component</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zcomp</string>
+  <key>content</key>
+  <string>pub fn ${1:MyComponent}(${2:title: []const u8}) lyn.Node {
+    return (
+        &lt;div class=&quot;${3:card}&quot;&gt;
+            ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+        &lt;/div&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>AC71A0F5-2CEB-406F-AC6B-E033287B6003</string>
+</dict>
+</plist>

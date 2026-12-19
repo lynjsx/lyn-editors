@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Z-Index Layer</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pzindex</string>
+  <key>content</key>
+  <string>\$${1:modalZ} = state(z_index('${2:modal}'));</string>
+  <key>uuid</key>
+  <string>4ED58E1D-464D-42C9-AE45-E4B1E835648F</string>
+</dict>
+</plist>

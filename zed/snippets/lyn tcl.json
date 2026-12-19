@@ -1,0 +1,96 @@
+{
+  "Lyn-Tcl Component": {
+    "prefix": "tcomp",
+    "body": [
+      "proc ${1:MyComponent} {${2:title}} {",
+      "    return (",
+      "        <div class=\"${3:card}\">",
+      "            ${0:<h2>{$title}</h2>}",
+      "        </div>",
+      "    )",
+      "}"
+    ],
+    "description": "Create a capitalized Lyn-Tcl (.lynt) component"
+  },
+  "Lyn-Tcl Stateful Component": {
+    "prefix": "tscomp",
+    "body": [
+      "proc ${1:Counter} {} {",
+      "    set ${2:count} [state ${3:0}]",
+      "",
+      "    return (",
+      "        <div class=\"${4:counter}\">",
+      "            <p>{$${2:count}}</p>",
+      "            <button type=\"button\" onClick={() => $${2:count} += 1}>${0:+1}</button>",
+      "        </div>",
+      "    )",
+      "}"
+    ],
+    "description": "Create a stateful reactive Lyn-Tcl island component"
+  },
+  "Lyn-Tcl Page": {
+    "prefix": "tpage",
+    "body": [
+      "# @Route(\"/${1:path}\")",
+      "proc ${2:PageName} {} {",
+      "    Page::title \"${2:PageName}\"",
+      "    return (",
+      "        <main>",
+      "            <h1>${0:Welcome to Lyn-Tcl}</h1>",
+      "        </main>",
+      "    )",
+      "}"
+    ],
+    "description": "Create a Lyn-Tcl page with # @Route"
+  },
+  "Lyn-Tcl State": {
+    "prefix": "tstate",
+    "body": ["set ${1:value} [state ${0:0}]"],
+    "description": "Declare reactive state in .lynt"
+  },
+  "Lyn-Tcl Context": {
+    "prefix": "tctx",
+    "body": ["set ${1:shared} [context \"${2:key}\" ${0:\"\"}]"],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-Tcl Live": {
+    "prefix": "tlive",
+    "body": ["set ${1:items} [live \"${2:channel}\" ${0:[load_items]}]"],
+    "description": "Subscribe component state to realtime live updates"
+  },
+  "Lyn-Tcl Client Handler": {
+    "prefix": "tfn",
+    "body": [
+      "fn ${1:handleAction} {${2:arg}} {",
+      "    ${0:}",
+      "}"
+    ],
+    "description": "Declare a browser-side reactive handler with fn"
+  },
+  "Lyn-Tcl Route Endpoint": {
+    "prefix": "troute",
+    "body": [
+      "# @Route(\"${1|GET,POST,PUT,PATCH,DELETE|}\", \"/api/${2:items}\")",
+      "proc ${3:list_items} {} {",
+      "    ${0:return [jobj ok [jbool 1]]}",
+      "}"
+    ],
+    "description": "Create a JSON endpoint with # @Route"
+  },
+  "Lyn-Tcl Admin Panel": {
+    "prefix": "tadmin",
+    "body": [
+      "# @Route(\"${1|GET,POST|}\", \"/api/admin/${2:items}\")",
+      "# @Admin(group=\"${3:Dashboard}\", type=\"${4|table,stats,chart,log,detail,form,action,import,toggle|}\", title=\"${5:Overview}\")",
+      "proc ${6:admin_items} {} {",
+      "    ${0:return [jobj ok [jbool 1]]}",
+      "}"
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin"
+  },
+  "Lyn-Tcl Permission": {
+    "prefix": "tperm",
+    "body": ["# @Permission(\"${1:items.manage}\")"],
+    "description": "Declare a granular RBAC permission directive"
+  }
+}

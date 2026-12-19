@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Lua Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynl</string>
+  <key>tabTrigger</key>
+  <string>luaadmin</string>
+  <key>content</key>
+  <string>-- @admin(group=&quot;${1:Dashboard}&quot;, type=&quot;${2:stats}&quot;, title=&quot;${3:Overview}&quot;, order=${4:10})
+function ${5:admin_overview}(${6})
+  ${0:return { items = {} }}
+end</string>
+  <key>uuid</key>
+  <string>2871AC7D-2067-446B-A86F-2077E83728CB</string>
+</dict>
+</plist>

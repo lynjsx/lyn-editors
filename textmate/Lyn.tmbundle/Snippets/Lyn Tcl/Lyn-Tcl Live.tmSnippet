@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Tcl Live</string>
+  <key>scope</key>
+  <string>source.lynt</string>
+  <key>tabTrigger</key>
+  <string>tlive</string>
+  <key>content</key>
+  <string>set ${1:items} [live &quot;${2:channel}&quot; ${0:[load_items]}]</string>
+  <key>uuid</key>
+  <string>4E194A15-CE89-4A0D-AE09-A4B5A8B92487</string>
+</dict>
+</plist>

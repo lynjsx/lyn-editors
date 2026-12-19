@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Python Call</string>
+  <key>scope</key>
+  <string>source.lynpy</string>
+  <key>tabTrigger</key>
+  <string>pycall</string>
+  <key>content</key>
+  <string>${1:data}, ${2:status}, ${3:err}, ${4:loading}, ${5:run}, ${6:progress} = call(&quot;${7:/api/upload}&quot;, method=&quot;${8:POST}&quot;)</string>
+  <key>uuid</key>
+  <string>A6792AFD-AE61-4E21-AEE1-881148D1082B</string>
+</dict>
+</plist>

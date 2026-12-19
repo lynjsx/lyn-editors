@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rails Route</string>
+  <key>scope</key>
+  <string>source.lynr</string>
+  <key>tabTrigger</key>
+  <string>rroute</string>
+  <key>content</key>
+  <string>route &quot;/api/${1:items}&quot;, method: &quot;${2:GET}&quot;
+def ${3:list_items}(${4})
+  ${0:{ ok: true }}
+end</string>
+  <key>uuid</key>
+  <string>9A2DDA6D-9255-4E59-A2D5-928DDAC51275</string>
+</dict>
+</plist>

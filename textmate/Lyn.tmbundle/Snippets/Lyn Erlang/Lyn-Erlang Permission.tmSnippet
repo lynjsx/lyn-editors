@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Permission</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>eperm</string>
+  <key>content</key>
+  <string>-permission(#{key =&gt; &lt;&lt;&quot;${1:items.manage}&quot;&gt;&gt;, label =&gt; &lt;&lt;&quot;${2:Manage Items}&quot;&gt;&gt;, group =&gt; &lt;&lt;&quot;${3:Items}&quot;&gt;&gt;}).</string>
+  <key>uuid</key>
+  <string>801DC85D-880B-48C3-A003-C457405BCCEF</string>
+</dict>
+</plist>

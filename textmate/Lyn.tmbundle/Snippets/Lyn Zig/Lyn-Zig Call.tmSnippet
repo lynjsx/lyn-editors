@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Call</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zcall</string>
+  <key>content</key>
+  <string>var ${1:upload} = lyn.call(&quot;${2:/api/upload}&quot;, .{ .method = &quot;${3:POST}&quot;, .lazy = ${4:true} });</string>
+  <key>uuid</key>
+  <string>920552C5-12B7-427F-A237-BCCFFC0FB431</string>
+</dict>
+</plist>

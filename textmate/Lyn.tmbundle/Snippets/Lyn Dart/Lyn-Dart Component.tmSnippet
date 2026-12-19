@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Dart Component</string>
+  <key>scope</key>
+  <string>source.lynd</string>
+  <key>tabTrigger</key>
+  <string>dcomp</string>
+  <key>content</key>
+  <string>LynNode ${1:MyComponent}({String ${2:title} = ''}) {
+  return (
+    &lt;div class=&quot;${3:card}&quot;&gt;
+      ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+    &lt;/div&gt;
+  );
+}</string>
+  <key>uuid</key>
+  <string>76A1FAAD-7ED7-4253-A6DF-18E31467109D</string>
+</dict>
+</plist>

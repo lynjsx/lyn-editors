@@ -1,0 +1,77 @@
+{
+  "scope": "source.lync",
+  "completions": [
+    {
+      "trigger": "ccomp",
+      "contents": "LynNode ${1:MyComponent}(const LynVal *props) {\n    const char *title = lyn_obj_get_str(props, \"title\", \"${2:Hello}\");\n    return (\n        <div class=\"${3:card}\">\n            ${0:<h2>{title}</h2>}\n        </div>\n    );\n}",
+      "details": "Create a capitalized Lyn-C (.lync) component returning LynNode",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cscomp",
+      "contents": "LynNode ${1:Counter}(void) {\n    LynVal *${2:count} = state(${3:0});\n\n    return (\n        <div class=\"${4:counter}\">\n            <p>{${2:count}}</p>\n            <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>\n        </div>\n    );\n}",
+      "details": "Create a stateful reactive Lyn-C island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cpage",
+      "contents": "#include \"lyn.h\"\n\n// @Route(\"/${1}\")\nLynNode ${2:Index}(void) {\n    Page_title(\"${3:Home}\");\n    return (\n        <main class=\"wrap\">\n            <h1>${0:Welcome to Lyn-C}</h1>\n        </main>\n    );\n}",
+      "details": "Create a Lyn-C page with // @Route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cstate",
+      "contents": "LynVal *${1:value} = state(${0:0});",
+      "details": "Declare reactive state in .lync",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cctx",
+      "contents": "LynVal *${1:shared} = context(\"${2:key}\", ${0:lyn_arr()});",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "clive",
+      "contents": "LynVal *${1:items} = live(\"${2:channel}\", ${0:db_query(\"SELECT * FROM items\", NULL)});",
+      "details": "Subscribe component state to realtime live() channel updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ccall",
+      "contents": "LynVal *${1:req} = call(\"${2:/api/items}\", \"${3:POST}\");",
+      "details": "Reactive call() fetch/upload wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "crpc",
+      "contents": "// @Server\nLynVal *${1:save_item}(const LynVal *args) {\n    const char *name = lyn_as_str(lyn_arr_get(args, 0), \"\");\n    ${0:return lyn_p(lyn_obj());}\n}",
+      "details": "Create a server-side RPC function callable from browser event handlers",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cendpoint",
+      "contents": "// @Endpoint(\"${1:GET}\", \"/api/${2:items}\")\nLynVal *${3:api_items}(void) {\n    ${0:return lyn_p(lyn_obj());}\n}",
+      "details": "Create a JSON REST endpoint with // @Endpoint",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cadmin",
+      "contents": "// @Endpoint(\"GET\", \"/api/admin/${1:metrics}\")\n// @Admin(group=\"${2:Dashboard}\", type=\"${3:stats}\", title=\"${4:Overview}\", order=${5:1})\nLynVal *${6:admin_metrics}(void) {\n    ${0:return lyn_p(lyn_obj());}\n}",
+      "details": "Expose a typed endpoint in /_lyn/admin with // @Admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cperm",
+      "contents": "// @Permission(\"${1:items.manage}\", group=\"${2:Items}\", label=\"${3:Manage Items}\")",
+      "details": "Declare a granular RBAC permission object",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cjob",
+      "contents": "// @Job(\"${1:export_csv}\")\nLynVal *job_${1:export_csv}(LynReqCtx *rc, const LynVal *payload, int64_t job_id, const char *lease) {\n    (void)rc;\n    queue_progress(job_id, lease, 100, \"Done\");\n    ${0:return lyn_obj();}\n}",
+      "details": "Create a durable SQLite background queue job handler",
+      "kind": "snippet"
+    }
+  ]
+}

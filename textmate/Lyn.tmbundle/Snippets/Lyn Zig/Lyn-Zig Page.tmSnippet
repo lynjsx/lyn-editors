@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Page</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zpage</string>
+  <key>content</key>
+  <string>const lyn = @import(&quot;lyn&quot;);
+
+//lyn:route GET /${1}
+pub fn ${2:Index}() lyn.Node {
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;${0:Welcome to Lyn-Zig}&lt;/h1&gt;
+        &lt;/main&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>82510E5D-8ACD-4649-A2C5-A431203DAC87</string>
+</dict>
+</plist>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Swift Call</string>
+  <key>scope</key>
+  <string>source.lyns</string>
+  <key>tabTrigger</key>
+  <string>scall</string>
+  <key>content</key>
+  <string>let ${1:action} = call(&quot;${2:/api/items}&quot;, method: &quot;${3:POST}&quot;)</string>
+  <key>uuid</key>
+  <string>BAEDF225-3A17-461B-A21F-94EB986F1419</string>
+</dict>
+</plist>

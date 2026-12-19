@@ -1,0 +1,128 @@
+{
+  "Lyn-C Component": {
+    "prefix": "ccomp",
+    "body": [
+      "LynNode ${1:MyComponent}(const LynVal *props) {",
+      "    const char *title = lyn_obj_get_str(props, \"title\", \"${2:Hello}\");",
+      "    return (",
+      "        <div class=\"${3:card}\">",
+      "            ${0:<h2>{title}</h2>}",
+      "        </div>",
+      "    );",
+      "}"
+    ],
+    "description": "Create a capitalized Lyn-C (.lync) component returning LynNode"
+  },
+  "Lyn-C Stateful Island": {
+    "prefix": "cscomp",
+    "body": [
+      "LynNode ${1:Counter}(void) {",
+      "    LynVal *${2:count} = state(${3:0});",
+      "",
+      "    return (",
+      "        <div class=\"${4:counter}\">",
+      "            <p>{${2:count}}</p>",
+      "            <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>",
+      "        </div>",
+      "    );",
+      "}"
+    ],
+    "description": "Create a stateful reactive Lyn-C island component"
+  },
+  "Lyn-C Page": {
+    "prefix": "cpage",
+    "body": [
+      "#include \"lyn.h\"",
+      "",
+      "// @Route(\"/${1}\")",
+      "LynNode ${2:Index}(void) {",
+      "    Page_title(\"${3:Home}\");",
+      "    return (",
+      "        <main class=\"wrap\">",
+      "            <h1>${0:Welcome to Lyn-C}</h1>",
+      "        </main>",
+      "    );",
+      "}"
+    ],
+    "description": "Create a Lyn-C page with // @Route"
+  },
+  "Lyn-C State": {
+    "prefix": "cstate",
+    "body": [
+      "LynVal *${1:value} = state(${0:0});"
+    ],
+    "description": "Declare reactive state in .lync"
+  },
+  "Lyn-C Context": {
+    "prefix": "cctx",
+    "body": [
+      "LynVal *${1:shared} = context(\"${2:key}\", ${0:lyn_arr()});"
+    ],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-C Live": {
+    "prefix": "clive",
+    "body": [
+      "LynVal *${1:items} = live(\"${2:channel}\", ${0:db_query(\"SELECT * FROM items\", NULL)});"
+    ],
+    "description": "Subscribe component state to realtime live() channel updates"
+  },
+  "Lyn-C Call": {
+    "prefix": "ccall",
+    "body": [
+      "LynVal *${1:req} = call(\"${2:/api/items}\", \"${3:POST}\");"
+    ],
+    "description": "Reactive call() fetch/upload wrapper"
+  },
+  "Lyn-C Server RPC": {
+    "prefix": "crpc",
+    "body": [
+      "// @Server",
+      "LynVal *${1:save_item}(const LynVal *args) {",
+      "    const char *name = lyn_as_str(lyn_arr_get(args, 0), \"\");",
+      "    ${0:return lyn_p(lyn_obj());}",
+      "}"
+    ],
+    "description": "Create a server-side RPC function callable from browser event handlers"
+  },
+  "Lyn-C REST Endpoint": {
+    "prefix": "cendpoint",
+    "body": [
+      "// @Endpoint(\"${1:GET}\", \"/api/${2:items}\")",
+      "LynVal *${3:api_items}(void) {",
+      "    ${0:return lyn_p(lyn_obj());}",
+      "}"
+    ],
+    "description": "Create a JSON REST endpoint with // @Endpoint"
+  },
+  "Lyn-C Admin Panel": {
+    "prefix": "cadmin",
+    "body": [
+      "// @Endpoint(\"GET\", \"/api/admin/${1:metrics}\")",
+      "// @Admin(group=\"${2:Dashboard}\", type=\"${3:stats}\", title=\"${4:Overview}\", order=${5:1})",
+      "LynVal *${6:admin_metrics}(void) {",
+      "    ${0:return lyn_p(lyn_obj());}",
+      "}"
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin with // @Admin"
+  },
+  "Lyn-C Permission": {
+    "prefix": "cperm",
+    "body": [
+      "// @Permission(\"${1:items.manage}\", group=\"${2:Items}\", label=\"${3:Manage Items}\")"
+    ],
+    "description": "Declare a granular RBAC permission object"
+  },
+  "Lyn-C Background Job": {
+    "prefix": "cjob",
+    "body": [
+      "// @Job(\"${1:export_csv}\")",
+      "LynVal *job_${1:export_csv}(LynReqCtx *rc, const LynVal *payload, int64_t job_id, const char *lease) {",
+      "    (void)rc;",
+      "    queue_progress(job_id, lease, 100, \"Done\");",
+      "    ${0:return lyn_obj();}",
+      "}"
+    ],
+    "description": "Create a durable SQLite background queue job handler"
+  }
+}

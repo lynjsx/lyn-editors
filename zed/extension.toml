@@ -1,0 +1,210 @@
+# Made by scripts/build.mjs
+id = "lyn"
+name = "Lyn"
+version = "0.1.0"
+schema_version = 1
+authors = ["Lyn <https://lynjsx.com>"]
+description = "Lyn's JSX in 20 backend languages: highlighting, outline, snippets and the languages' own servers."
+repository = "https://github.com/lynjsx/lyn-editors"
+snippets = [
+  "./snippets/lyn php.json",
+  "./snippets/lyn go.json",
+  "./snippets/lyn ruby.json",
+  "./snippets/lyn perl.json",
+  "./snippets/lyn python.json",
+  "./snippets/lyn java.json",
+  "./snippets/lyn c#.json",
+  "./snippets/lyn lua.json",
+  "./snippets/lyn zig.json",
+  "./snippets/lyn rust.json",
+  "./snippets/lyn dart.json",
+  "./snippets/lyn elixir.json",
+  "./snippets/lyn erlang.json",
+  "./snippets/lyn ocaml.json",
+  "./snippets/lyn cobol.json",
+  "./snippets/lyn swift.json",
+  "./snippets/lyn tcl.json",
+  "./snippets/lyn gleam.json",
+  "./snippets/lyn c.json",
+  "./snippets/lyn c++.json",
+]
+
+[grammars.lyn]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyn"
+
+[language_servers.lyn-lsp]
+name = "Lyn PHP"
+languages = ["Lyn PHP"]
+
+[grammars.lyng]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyng"
+
+[language_servers.lyng-lsp]
+name = "Lyn Go"
+languages = ["Lyn Go"]
+
+[grammars.lynr]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynr"
+
+[language_servers.lynr-lsp]
+name = "Lyn Ruby"
+languages = ["Lyn Ruby"]
+
+[grammars.lynp]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynp"
+
+[language_servers.lynp-lsp]
+name = "Lyn Perl"
+languages = ["Lyn Perl"]
+
+[grammars.lynpy]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynpy"
+
+[language_servers.lynpy-lsp]
+name = "Lyn Python"
+languages = ["Lyn Python"]
+
+[grammars.lynj]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynj"
+
+[language_servers.lynj-lsp]
+name = "Lyn Java"
+languages = ["Lyn Java"]
+
+[grammars.lyncs]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyncs"
+
+[language_servers.lyncs-lsp]
+name = "Lyn C#"
+languages = ["Lyn C#"]
+
+[grammars.lynl]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynl"
+
+[language_servers.lynl-lsp]
+name = "Lyn Lua"
+languages = ["Lyn Lua"]
+
+[grammars.lynz]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynz"
+
+[language_servers.lynz-lsp]
+name = "Lyn Zig"
+languages = ["Lyn Zig"]
+
+[grammars.lynrs]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynrs"
+
+[language_servers.lynrs-lsp]
+name = "Lyn Rust"
+languages = ["Lyn Rust"]
+
+[grammars.lynd]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynd"
+
+[language_servers.lynd-lsp]
+name = "Lyn Dart"
+languages = ["Lyn Dart"]
+
+[grammars.lynx]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynx"
+
+[language_servers.lynx-lsp]
+name = "Lyn Elixir"
+languages = ["Lyn Elixir"]
+
+[grammars.lyne]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyne"
+
+[language_servers.lyne-lsp]
+name = "Lyn Erlang"
+languages = ["Lyn Erlang"]
+
+[grammars.lyno]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyno"
+
+[language_servers.lyno-lsp]
+name = "Lyn OCaml"
+languages = ["Lyn OCaml"]
+
+[grammars.lyncb]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyncb"
+
+[language_servers.lyncb-lsp]
+name = "Lyn COBOL"
+languages = ["Lyn COBOL"]
+
+[grammars.lyns]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyns"
+
+[language_servers.lyns-lsp]
+name = "Lyn Swift"
+languages = ["Lyn Swift"]
+
+[grammars.lynt]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lynt"
+
+[language_servers.lynt-lsp]
+name = "Lyn Tcl"
+languages = ["Lyn Tcl"]
+
+[grammars.lyngl]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyngl"
+
+[language_servers.lyngl-lsp]
+name = "Lyn Gleam"
+languages = ["Lyn Gleam"]
+
+[grammars.lync]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lync"
+
+[language_servers.lync-lsp]
+name = "Lyn C"
+languages = ["Lyn C"]
+
+[grammars.lyncpp]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "main"
+path = "tree-sitter/lyncpp"
+
+[language_servers.lyncpp-lsp]
+name = "Lyn C++"
+languages = ["Lyn C++"]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>At the start</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>linit</string>
+  <key>content</key>
+  <string>// @Init
+void ${1:start}() {
+    ${0:lyn::Db::execScript(&quot;CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT NOT NULL)&quot;);}
+}</string>
+  <key>uuid</key>
+  <string>4691CA15-C609-428D-A689-A435A8392407</string>
+</dict>
+</plist>

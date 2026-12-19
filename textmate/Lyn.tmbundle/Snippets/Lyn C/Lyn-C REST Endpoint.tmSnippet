@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C REST Endpoint</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>cendpoint</string>
+  <key>content</key>
+  <string>// @Endpoint(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
+LynVal *${3:api_items}(void) {
+    ${0:return lyn_p(lyn_obj());}
+}</string>
+  <key>uuid</key>
+  <string>A431A83D-ACAF-4CEF-AC2F-60F3E4FFE0CB</string>
+</dict>
+</plist>

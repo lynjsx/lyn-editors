@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Permission Object</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lperm</string>
+  <key>content</key>
+  <string>//lyn:permission ${1:items.manage} label=&quot;${2:Manage Items}&quot; group=&quot;${3:Items}&quot;
+func ${4:ManageItem}(${5}) (any, error) {
+	${0:return map[string]any{&quot;ok&quot;: true}, nil}
+}</string>
+  <key>uuid</key>
+  <string>CE114295-4E81-428D-AE01-A43520B12407</string>
+</dict>
+</plist>

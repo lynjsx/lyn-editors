@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C# Service RPC</string>
+  <key>scope</key>
+  <string>source.lyncs</string>
+  <key>tabTrigger</key>
+  <string>csservice</string>
+  <key>content</key>
+  <string>[Service(&quot;${1:billing}&quot;)]
+public Dict ${2:charge}(${3:int amount}) {
+    ${0:return dict(&quot;charged&quot;, amount);}
+}</string>
+  <key>uuid</key>
+  <string>32013685-B2B1-46BD-A231-FEA13EE17EDD</string>
+</dict>
+</plist>

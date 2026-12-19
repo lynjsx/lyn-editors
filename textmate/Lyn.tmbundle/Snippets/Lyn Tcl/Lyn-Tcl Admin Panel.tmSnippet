@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Tcl Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynt</string>
+  <key>tabTrigger</key>
+  <string>tadmin</string>
+  <key>content</key>
+  <string># @Route(&quot;${1:GET}&quot;, &quot;/api/admin/${2:items}&quot;)
+# @Admin(group=&quot;${3:Dashboard}&quot;, type=&quot;${4:table}&quot;, title=&quot;${5:Overview}&quot;)
+proc ${6:admin_items} {} {
+    ${0:return [jobj ok [jbool 1]]}
+}</string>
+  <key>uuid</key>
+  <string>D2ED9A2D-DA9D-4619-AA1D-DAC59A0D5AB5</string>
+</dict>
+</plist>

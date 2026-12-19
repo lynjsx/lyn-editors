@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Live</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>clive</string>
+  <key>content</key>
+  <string>LynVal *${1:items} = live(&quot;${2:channel}&quot;, ${0:db_query(&quot;SELECT * FROM items&quot;, NULL)});</string>
+  <key>uuid</key>
+  <string>7A2D3A65-FAD7-4653-A2DF-DC2B58AF5C51</string>
+</dict>
+</plist>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cbroute</string>
+  <key>content</key>
+  <string>*&gt; @Endpoint(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ${3:ListItems}.
+       PROCEDURE DIVISION.
+           ${0:GOBACK.}
+       END PROGRAM ${3:ListItems}.</string>
+  <key>uuid</key>
+  <string>B6893A0D-BEB5-4E75-A6BD-B6E93AE5BE99</string>
+</dict>
+</plist>

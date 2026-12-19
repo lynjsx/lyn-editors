@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Server RPC Function</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lserver</string>
+  <key>content</key>
+  <string>func ${1:SaveItem}(${2:name string}) (${3:string}, error) {
+	${0:return name, nil}
+}</string>
+  <key>uuid</key>
+  <string>6E352EFD-66A9-46E9-A629-C4590C11CCE3</string>
+</dict>
+</plist>

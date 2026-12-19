@@ -1,0 +1,65 @@
+{
+  "scope": "source.lynt",
+  "completions": [
+    {
+      "trigger": "tcomp",
+      "contents": "proc ${1:MyComponent} {${2:title}} {\n    return (\n        <div class=\"${3:card}\">\n            ${0:<h2>{$title}</h2>}\n        </div>\n    )\n}",
+      "details": "Create a capitalized Lyn-Tcl (.lynt) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tscomp",
+      "contents": "proc ${1:Counter} {} {\n    set ${2:count} [state ${3:0}]\n\n    return (\n        <div class=\"${4:counter}\">\n            <p>{$${2:count}}</p>\n            <button type=\"button\" onClick={() => $${2:count} += 1}>${0:+1}</button>\n        </div>\n    )\n}",
+      "details": "Create a stateful reactive Lyn-Tcl island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tpage",
+      "contents": "# @Route(\"/${1:path}\")\nproc ${2:PageName} {} {\n    Page::title \"${2:PageName}\"\n    return (\n        <main>\n            <h1>${0:Welcome to Lyn-Tcl}</h1>\n        </main>\n    )\n}",
+      "details": "Create a Lyn-Tcl page with # @Route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tstate",
+      "contents": "set ${1:value} [state ${0:0}]",
+      "details": "Declare reactive state in .lynt",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tctx",
+      "contents": "set ${1:shared} [context \"${2:key}\" ${0:\"\"}]",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tlive",
+      "contents": "set ${1:items} [live \"${2:channel}\" ${0:[load_items]}]",
+      "details": "Subscribe component state to realtime live updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tfn",
+      "contents": "fn ${1:handleAction} {${2:arg}} {\n    ${0:}\n}",
+      "details": "Declare a browser-side reactive handler with fn",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "troute",
+      "contents": "# @Route(\"${1:GET}\", \"/api/${2:items}\")\nproc ${3:list_items} {} {\n    ${0:return [jobj ok [jbool 1]]}\n}",
+      "details": "Create a JSON endpoint with # @Route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tadmin",
+      "contents": "# @Route(\"${1:GET}\", \"/api/admin/${2:items}\")\n# @Admin(group=\"${3:Dashboard}\", type=\"${4:table}\", title=\"${5:Overview}\")\nproc ${6:admin_items} {} {\n    ${0:return [jobj ok [jbool 1]]}\n}",
+      "details": "Expose a typed endpoint in /_lyn/admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "tperm",
+      "contents": "# @Permission(\"${1:items.manage}\")",
+      "details": "Declare a granular RBAC permission directive",
+      "kind": "snippet"
+    }
+  ]
+}

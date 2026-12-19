@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Live</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>elive</string>
+  <key>content</key>
+  <string>${1:Items} = live(&lt;&lt;&quot;${2:channel}&quot;&gt;&gt;, ${0:load_items()}),</string>
+  <key>uuid</key>
+  <string>724176C5-F279-4EFD-A2F9-BEE1F6293E1D</string>
+</dict>
+</plist>

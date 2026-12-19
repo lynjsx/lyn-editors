@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL Stateful Component</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cbscomp</string>
+  <key>content</key>
+  <string>       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ${1:Counter}.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-COUNT           BINARY-LONG VALUE ${2:0} IS STATE.
+
+       PROCEDURE DIVISION.
+       RENDER-COMPONENT.
+           RETURN (
+               &lt;div class=&quot;${3:counter}&quot;&gt;
+                   &lt;p&gt;{WS-COUNT}&lt;/p&gt;
+                   &lt;button type=&quot;button&quot; onClick={() =&gt; WS-COUNT += 1}&gt;${0:+1}&lt;/button&gt;
+               &lt;/div&gt;
+           ).
+       END PROGRAM ${1:Counter}.</string>
+  <key>uuid</key>
+  <string>0C95CC55-8C07-480B-A40F-405F881748EF</string>
+</dict>
+</plist>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Gleam Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lyngl</string>
+  <key>tabTrigger</key>
+  <string>glroute</string>
+  <key>content</key>
+  <string>// @Route(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
+pub fn ${3:list_items}() {
+  ${0:call(&quot;list_items&quot;)}
+}</string>
+  <key>uuid</key>
+  <string>A0B1AC35-20A3-40EB-A8AB-A83FA433A083</string>
+</dict>
+</plist>

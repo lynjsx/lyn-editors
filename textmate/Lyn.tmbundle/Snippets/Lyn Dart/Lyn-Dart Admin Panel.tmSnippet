@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Dart Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynd</string>
+  <key>tabTrigger</key>
+  <string>dadmin</string>
+  <key>content</key>
+  <string>@Route('/api/admin/${1:items}', method: '${2:GET}')
+@Admin(group: '${3:Dashboard}', type: '${4:table}', title: '${5:Overview}')
+Map&lt;String, dynamic&gt; ${6:adminItems}() {
+  ${0:return {'ok': true};}
+}</string>
+  <key>uuid</key>
+  <string>D281D68D-DAB7-4A7F-AA37-BC8774C73C75</string>
+</dict>
+</plist>

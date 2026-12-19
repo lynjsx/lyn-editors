@@ -1,0 +1,367 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn COBOL",
+  "scopeName": "source.lyncb",
+  "fileTypes": [
+    "lyncb"
+  ],
+  "patterns": [
+    {
+      "include": "#cobol-body"
+    }
+  ],
+  "repository": {
+    "cobol-body": {
+      "patterns": [
+        {
+          "include": "#lyn-annotations"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#lyn-clauses"
+        },
+        {
+          "include": "#lyn-hooks"
+        },
+        {
+          "include": "#cobol-divisions"
+        },
+        {
+          "include": "#cobol-keywords"
+        },
+        {
+          "include": "#cobol-types"
+        },
+        {
+          "include": "#cobol-strings"
+        },
+        {
+          "include": "#cobol-numbers"
+        },
+        {
+          "include": "#cobol-vars"
+        }
+      ]
+    },
+    "lyn-annotations": {
+      "match": "(\\*>)\\s*(@(?:Route|Endpoint|Rpc|Public|Auth|Permission|Admin|Scheduled|Service|Middleware|RateLimit|NoLayout|Init|Params|State|Context|Live|Json)\\b[^\\n]*)",
+      "captures": {
+        "1": {
+          "name": "comment.line.lyncb"
+        },
+        "2": {
+          "name": "storage.modifier.directive.lyncb"
+        }
+      }
+    },
+    "comments": {
+      "match": "\\*>.*$",
+      "name": "comment.line.lyncb"
+    },
+    "lyn-clauses": {
+      "match": "\\bIS\\s+(STATE|CONTEXT|LIVE|JSON)\\b",
+      "name": "storage.modifier.lyn.lyncb"
+    },
+    "lyn-hooks": {
+      "patterns": [
+        {
+          "match": "\\b(state|context|live|call|navigate|isAllowed|is_allowed|zIndex|zIndexNext|zIndexRelease)(?=\\s*\\()",
+          "name": "support.function.builtin.lyncb"
+        },
+        {
+          "match": "\"(LYN-(?:PAGE-TITLE|PAGE-HEAD|PAGE-REDIRECT|AUTH-USER|AUTH-CHECK|DB-QUERY|DB-EXEC|LIVE-NOTIFY|QUEUE-PUSH|IS-ALLOWED))\"",
+          "captures": {
+            "1": {
+              "name": "support.function.builtin.lyncb"
+            }
+          }
+        }
+      ]
+    },
+    "cobol-divisions": {
+      "match": "\\b(?:IDENTIFICATION|ENVIRONMENT|DATA|PROCEDURE)\\s+DIVISION\\b|\\b(?:WORKING-STORAGE|LOCAL-STORAGE|LINKAGE|FILE)\\s+SECTION\\b|\\b(?:PROGRAM-ID|END\\s+PROGRAM)\\b",
+      "name": "keyword.control.division.cobol.lyncb"
+    },
+    "cobol-keywords": {
+      "match": "\\b(?:CALL|USING|BY|CONTENT|REFERENCE|VALUE|LENGTH|OF|MOVE|TO|FROM|ADD|SUBTRACT|MULTIPLY|DIVIDE|COMPUTE|STRING|DELIMITED|SIZE|INTO|WITH|POINTER|INSPECT|TALLYING|FOR|ALL|IF|THEN|ELSE|END-IF|EVALUATE|WHEN|OTHER|END-EVALUATE|PERFORM|VARYING|UNTIL|END-PERFORM|GOBACK|STOP|RUN|RETURN|RENDER|END-RENDER|FUNCTION|TRIM|LOWER-CASE|UPPER-CASE|NUMVAL|OCCURS|TIMES|SPACES|ZERO|ZEROS|NOT|AND|OR|TOGGLE|PREVENT-DEFAULT|NAVIGATE|RELOAD|EVENT-VALUE)\\b",
+      "name": "keyword.control.cobol.lyncb"
+    },
+    "cobol-types": {
+      "match": "\\b(?:PIC|PICTURE|BINARY-LONG|BINARY-DOUBLE|COMP-3|COMP|PACKED-DECIMAL|VALUE)\\b",
+      "name": "storage.type.cobol.lyncb"
+    },
+    "cobol-strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.lyncb",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "match": "\"\"",
+              "name": "constant.character.escape.lyncb"
+            },
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.lyncb"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.lyncb",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "match": "''",
+              "name": "constant.character.escape.lyncb"
+            },
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.lyncb"
+            }
+          ]
+        }
+      ]
+    },
+    "cobol-numbers": {
+      "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b",
+      "name": "constant.numeric.lyncb"
+    },
+    "cobol-vars": {
+      "match": "\\b(?:WS|LK)-[A-Z0-9-]+\\b",
+      "name": "variable.other.cobol.lyncb"
+    },
+    "jsx": {
+      "patterns": [
+        {
+          "include": "#jsx-fragment"
+        },
+        {
+          "include": "#jsx-component"
+        },
+        {
+          "include": "#jsx-void"
+        },
+        {
+          "include": "#jsx-html"
+        }
+      ]
+    },
+    "jsx-fragment": {
+      "name": "meta.jsx.fragment.lyncb",
+      "begin": "<>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.begin.lyncb"
+        }
+      },
+      "end": "</>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyncb"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-children"
+        }
+      ]
+    },
+    "jsx-component": {
+      "name": "meta.tag.component.lyncb",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyncb"
+        },
+        "2": {
+          "name": "support.class.component.lyncb"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyncb"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyncb"
+        },
+        "3": {
+          "name": "support.class.component.lyncb"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyncb"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyncb"
+            }
+          },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-html": {
+      "name": "meta.tag.html.lyncb",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyncb"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyncb"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyncb"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyncb"
+        },
+        "3": {
+          "name": "entity.name.tag.html.lyncb"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyncb"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyncb"
+            }
+          },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-attributes": {
+      "patterns": [
+        {
+          "match": "\\b(on[A-Z][a-zA-Z0-9_]*)\\b",
+          "name": "entity.other.attribute-name.event.lyncb"
+        },
+        {
+          "match": "\\b(permission)\\b(?=\\s*=)",
+          "name": "entity.other.attribute-name.permission.lyncb"
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_:-]*)\\b(?=\\s*=|\\s|/?>)",
+          "name": "entity.other.attribute-name.lyncb"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.lyncb"
+        },
+        {
+          "include": "#cobol-strings"
+        },
+        {
+          "include": "#jsx-expression"
+        }
+      ]
+    },
+    "jsx-children": {
+      "patterns": [
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#jsx-expression"
+        },
+        {
+          "name": "constant.character.entity.html.lyncb",
+          "match": "&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#x[0-9a-fA-F]+);"
+        }
+      ]
+    },
+    "jsx-expression": {
+      "name": "meta.embedded.expression.lyncb",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.lyncb"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.lyncb"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#cobol-body"
+        }
+      ]
+    },
+    "brace-balance": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#cobol-body"
+        }
+      ]
+    },
+    "jsx-void": {
+      "name": "meta.tag.void.html.lyncb",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyncb"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyncb"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyncb"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    }
+  }
+}

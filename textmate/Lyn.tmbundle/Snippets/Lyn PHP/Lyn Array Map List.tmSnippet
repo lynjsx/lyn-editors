@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Array Map List</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pmap</string>
+  <key>content</key>
+  <string>{array_map(fn(\$${1:item}) =&gt; (
+	&lt;li&gt;{\$${1:item}}&lt;/li&gt;
+), \$${2:items})}</string>
+  <key>uuid</key>
+  <string>92A552ED-9ADD-4ED1-AA5D-128DDACD927D</string>
+</dict>
+</plist>

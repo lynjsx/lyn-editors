@@ -1,0 +1,29 @@
+# Made by scripts/build.mjs
+filetype: lyngl
+
+detect:
+    filename: '\.lyngl$'
+
+rules:
+    - statement: '\b(Admin|Middleware|NoLayout|Permission|Public|RateLimit|Route|Scheduled|Server|Service|as|assert|async|await|case|catch|const|echo|else|external|fn|if|import|let|opaque|panic|pub|return|todo|try|type|use|var)\b'
+    - type: '\b(Auth|BitArray|Bool|Db|Dict|Float|Int|List|Node|Option|Page|Permissions|Result|Session|String)\b'
+    - constant: '\b(Error|False|Nil|None|Ok|Some|True|false|null|true|undefined)\b'
+    - identifier: '\b(Cache|Mail|Queue|Schedule|Storage|call|can|check|context|context_set|dispatch|head|isAllowed|is_allowed|job_progress|live|live_channel|navigate|prop|query|raw_html|redirect|state|status|title|user|z_index|z_index_next|z_index_release)\b'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '\/\/'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []

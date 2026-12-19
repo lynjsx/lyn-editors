@@ -1,0 +1,74 @@
+{
+  "Lyn-OCaml Component": {
+    "prefix": "ocomp",
+    "body": [
+      "let ${1:MyComponent} ${2:title} =",
+      "  <div class=\"${3:card}\">",
+      "    ${0:<h2>{title}</h2>}",
+      "  </div>"
+    ],
+    "description": "Create a capitalized Lyn-OCaml (.lyno) component"
+  },
+  "Lyn-OCaml Stateful Component": {
+    "prefix": "oscomp",
+    "body": [
+      "let ${1:Counter} () =",
+      "  let ${2:count} = state(${3:0}) in",
+      "  <div class=\"${4:counter}\">",
+      "    <p>{${2:count}}</p>",
+      "    <button type=\"button\" onClick={fun _ -> ${2:count} := ${2:count} + 1}>${0:+1}</button>",
+      "  </div>"
+    ],
+    "description": "Create a stateful reactive Lyn-OCaml island component"
+  },
+  "Lyn-OCaml Page": {
+    "prefix": "opage",
+    "body": [
+      "let[@route \"GET\", \"/${1:path}\"] ${2:PageName} () =",
+      "  let ${3:count} = state(${4:0}) in",
+      "  <main>",
+      "    <h1>${2:PageName}</h1>",
+      "    <button type=\"button\" onClick={fun _ -> ${3:count} := ${3:count} + 1}>Count: {${3:count}}</button>",
+      "  </main>"
+    ],
+    "description": "Create a Lyn-OCaml page component with [@route]"
+  },
+  "Lyn-OCaml State": {
+    "prefix": "ostate",
+    "body": ["let ${1:value} = state(${0:0}) in"],
+    "description": "Declare reactive state in .lyno"
+  },
+  "Lyn-OCaml Context": {
+    "prefix": "octx",
+    "body": ["let ${1:shared} = context(\"${2:key}\", ${0:\"\"}) in"],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-OCaml Live": {
+    "prefix": "olive",
+    "body": ["let ${1:items} = live(\"${2:channel}\", ${0:load_items ()}) in"],
+    "description": "Subscribe component state to realtime live() updates"
+  },
+  "Lyn-OCaml Call": {
+    "prefix": "ocall",
+    "body": ["let ${1:action} = call(\"${2:/api/items}\", \"${3|POST,GET,PUT,DELETE|}\") in"],
+    "description": "Reactive call() fetch/RPC wrapper"
+  },
+  "Lyn-OCaml Route Endpoint": {
+    "prefix": "oroute",
+    "body": [
+      "let[@route \"${1|GET,POST,PUT,PATCH,DELETE|}\", \"/api/${2:items}\"] ${3:list_items} req =",
+      "  ${0:json_ok ()}"
+    ],
+    "description": "Create a JSON endpoint with [@route]"
+  },
+  "Lyn-OCaml Admin Panel": {
+    "prefix": "oadmin",
+    "body": ["[@@admin group=\"${1:Operations}\", kind=\"${2|table,stats,chart,log,detail,form,import,action,custom|}\", title=\"${3:Panel Title}\"]"],
+    "description": "Expose a typed endpoint in /_lyn/admin"
+  },
+  "Lyn-OCaml Permission": {
+    "prefix": "operm",
+    "body": ["[@@permission \"${1:resource.action}\", \"${2:Label}\", \"${3:Group}\"]"],
+    "description": "Declare a granular RBAC permission attribute"
+  }
+}

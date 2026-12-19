@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Gleam State</string>
+  <key>scope</key>
+  <string>source.lyngl</string>
+  <key>tabTrigger</key>
+  <string>glstate</string>
+  <key>content</key>
+  <string>let ${1:value} = state(${0:0})</string>
+  <key>uuid</key>
+  <string>BA2DF2ED-B25B-4657-A2DB-506F5C635819</string>
+</dict>
+</plist>

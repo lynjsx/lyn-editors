@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rust Call</string>
+  <key>scope</key>
+  <string>source.lynrs</string>
+  <key>tabTrigger</key>
+  <string>rscall</string>
+  <key>content</key>
+  <string>let ${1:action} = call(&quot;${2:/api/items}&quot;, &quot;${3:POST}&quot;);</string>
+  <key>uuid</key>
+  <string>6E39E2BD-66A9-46E9-A629-C8590899486B</string>
+</dict>
+</plist>

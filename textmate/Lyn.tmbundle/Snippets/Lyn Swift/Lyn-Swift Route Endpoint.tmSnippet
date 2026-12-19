@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Swift Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lyns</string>
+  <key>tabTrigger</key>
+  <string>sroute</string>
+  <key>content</key>
+  <string>@Route(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
+func ${3:listItems}() throws -&gt; [String: Any] {
+    ${0:return [&quot;ok&quot;: true]}
+}</string>
+  <key>uuid</key>
+  <string>D281D68D-DABF-4A77-AA3F-B40F7C4F34F5</string>
+</dict>
+</plist>

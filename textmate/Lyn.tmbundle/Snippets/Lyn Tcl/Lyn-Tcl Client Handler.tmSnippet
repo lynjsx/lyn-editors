@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Tcl Client Handler</string>
+  <key>scope</key>
+  <string>source.lynt</string>
+  <key>tabTrigger</key>
+  <string>tfn</string>
+  <key>content</key>
+  <string>fn ${1:handleAction} {${2:arg}} {
+    ${0:}
+}</string>
+  <key>uuid</key>
+  <string>32A5F2ED-3ADB-465F-AA5B-58E7DC635099</string>
+</dict>
+</plist>

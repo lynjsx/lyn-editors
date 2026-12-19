@@ -1,0 +1,391 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn Erlang",
+  "scopeName": "source.lyne",
+  "fileTypes": [
+    "lyne"
+  ],
+  "patterns": [
+    {
+      "include": "#erlang-body"
+    }
+  ],
+  "repository": {
+    "erlang-body": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#lyn-directives"
+        },
+        {
+          "include": "#erlang-binary-strings"
+        },
+        {
+          "include": "#erlang-strings"
+        },
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#lyn-hooks"
+        },
+        {
+          "include": "#erlang-keywords"
+        },
+        {
+          "include": "#erlang-constants"
+        },
+        {
+          "include": "#erlang-numbers"
+        },
+        {
+          "include": "#erlang-operators"
+        },
+        {
+          "include": "#erlang-calls"
+        },
+        {
+          "include": "#erlang-variables"
+        }
+      ]
+    },
+    "comments": {
+      "name": "comment.line.percentage.erlang",
+      "match": "%.*$"
+    },
+    "lyn-directives": {
+      "match": "^(-)(module|export|import|include|define|record|page|layout|not_found|route|rpc|server|admin|permission|auth|rate_limit|middleware|service|component|scheduled)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.directive.erlang"
+        },
+        "2": {
+          "name": "storage.modifier.directive.lyne"
+        }
+      }
+    },
+    "lyn-hooks": {
+      "patterns": [
+        {
+          "match": "\\b(state|context|live|live_channel|call|navigate|can|is_allowed|isAllowed|classes|z_index|z_index_next|z_index_current|z_index_release|raw|set)(?=\\s*\\()",
+          "name": "support.function.builtin.lyne"
+        },
+        {
+          "match": "\\b(lyn_page|lyn_auth|lyn_db|lyn_session|lyn_permissions|lyn_queue|lyn_schedule):([a-z_][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "support.class.lyne"
+            },
+            "2": {
+              "name": "support.function.builtin.lyne"
+            }
+          }
+        }
+      ]
+    },
+    "erlang-binary-strings": {
+      "name": "string.quoted.double.binary.erlang",
+      "begin": "<<\"",
+      "end": "\">>",
+      "patterns": [
+        {
+          "name": "constant.character.escape.erlang",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "erlang-strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.erlang",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.erlang",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "constant.other.symbol.quoted.erlang",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.erlang",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "erlang-keywords": {
+      "name": "keyword.control.erlang",
+      "match": "\\b(case|of|end|if|fun|when|begin|try|catch|after|receive|andalso|orelse|and|or|xor|not|bnot|div|rem|band|bor|bxor|bsl|bsr)\\b"
+    },
+    "erlang-constants": {
+      "name": "constant.language.erlang",
+      "match": "\\b(true|false|undefined|ok|error|nil)\\b"
+    },
+    "erlang-numbers": {
+      "name": "constant.numeric.erlang",
+      "match": "\\b(\\d+#[0-9a-fA-F]+|\\d+(?:\\.\\d+)?)\\b"
+    },
+    "erlang-operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.lyne",
+          "match": "->|=>|:=|<-|\\|\\||\\+\\+|--"
+        },
+        {
+          "name": "keyword.operator.comparison.erlang",
+          "match": "=:=|=/=|==|/=|=<|>="
+        }
+      ]
+    },
+    "erlang-calls": {
+      "match": "\\b([a-z_][a-zA-Z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.erlang"
+        }
+      }
+    },
+    "erlang-variables": {
+      "name": "variable.other.erlang",
+      "match": "\\b[A-Z_][A-Za-z0-9_]*\\b"
+    },
+    "jsx": {
+      "patterns": [
+        {
+          "include": "#jsx-fragment"
+        },
+        {
+          "include": "#jsx-component"
+        },
+        {
+          "include": "#jsx-void"
+        },
+        {
+          "include": "#jsx-html"
+        }
+      ]
+    },
+    "jsx-fragment": {
+      "name": "meta.jsx.fragment.lyne",
+      "begin": "<>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.begin.lyne"
+        }
+      },
+      "end": "</>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyne"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-children"
+        }
+      ]
+    },
+    "jsx-component": {
+      "name": "meta.tag.component.lyne",
+      "begin": "(?<![a-zA-Z0-9_)\\]<])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyne"
+        },
+        "2": {
+          "name": "support.class.component.lyne"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyne"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyne"
+        },
+        "3": {
+          "name": "support.class.component.lyne"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyne"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyne"
+            }
+          },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-html": {
+      "name": "meta.tag.html.lyne",
+      "begin": "(?<![a-zA-Z0-9_)\\]<])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyne"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyne"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyne"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyne"
+        },
+        "3": {
+          "name": "entity.name.tag.html.lyne"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyne"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyne"
+            }
+          },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-attributes": {
+      "patterns": [
+        {
+          "match": "\\b(on[A-Z][a-zA-Z0-9_]*)\\b",
+          "name": "entity.other.attribute-name.event.lyne"
+        },
+        {
+          "match": "\\b(permission)\\b(?=\\s*=)",
+          "name": "entity.other.attribute-name.permission.lyne"
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_:-]*)\\b(?=\\s*=|\\s|/?>)",
+          "name": "entity.other.attribute-name.lyne"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.lyne"
+        },
+        {
+          "include": "#erlang-binary-strings"
+        },
+        {
+          "include": "#erlang-strings"
+        },
+        {
+          "include": "#jsx-expression"
+        }
+      ]
+    },
+    "jsx-children": {
+      "patterns": [
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#jsx-expression"
+        },
+        {
+          "name": "constant.character.entity.html.lyne",
+          "match": "&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#x[0-9a-fA-F]+);"
+        }
+      ]
+    },
+    "jsx-expression": {
+      "name": "meta.embedded.expression.lyne",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.lyne"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.lyne"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#erlang-body"
+        }
+      ]
+    },
+    "brace-balance": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#erlang-body"
+        }
+      ]
+    },
+    "jsx-void": {
+      "name": "meta.tag.void.html.lyne",
+      "begin": "(?<![a-zA-Z0-9_)\\]<])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyne"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyne"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyne"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    }
+  }
+}

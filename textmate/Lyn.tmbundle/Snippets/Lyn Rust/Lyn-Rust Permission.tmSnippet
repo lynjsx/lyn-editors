@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rust Permission</string>
+  <key>scope</key>
+  <string>source.lynrs</string>
+  <key>tabTrigger</key>
+  <string>rsperm</string>
+  <key>content</key>
+  <string>#[permission(&quot;${1:resource.action}&quot;, label = &quot;${2:Label}&quot;, group = &quot;${3:Group}&quot;)]</string>
+  <key>uuid</key>
+  <string>326D7225-B29F-4E1B-AA97-946B98671491</string>
+</dict>
+</plist>

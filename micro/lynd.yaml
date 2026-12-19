@@ -1,0 +1,42 @@
+# Made by scripts/build.mjs
+filetype: lynd
+
+detect:
+    filename: '\.lynd$'
+
+rules:
+    - statement: '\b(Admin|AdminField|Middleware|Permission|RateLimit|Route|Scheduled|Server|Service|abstract|as|async|await|base|break|case|catch|class|const|continue|default|do|else|enum|export|extends|extension|factory|final|finally|for|get|if|implements|import|in|interface|is|late|mixin|new|on|override|part|required|rethrow|return|sealed|set|static|super|switch|this|throw|try|typedef|var|while|with|yield)\b'
+    - type: '\b(Auth|Cache|Config|Db|Dict|Env|Event|Future|List|Live|LynNode|LynQueue|LynRequest|LynResponse|LynSchedule|Mailer|Map|Mesh|Model|Object|Page|Permissions|Schema|ServiceAuth|Session|Set|Storage|Stream|String|Validator|bool|double|dynamic|int|num|void)\b'
+    - constant: '\b(false|null|true)\b'
+    - identifier: '\b(call|can|check|context|dispatch|head|isAllowed|is_allowed|jobProgress|live|liveChannel|navigate|query|rawHtml|redirect|state|status|table|title|truthy|user|zIndex|zIndexCurrent|zIndexNext|zIndexRelease)\b'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string: '(^|[\s(\[{=,:?>|&])''([^''\\]|\\.)*'''
+    - constant.string:
+        start: '"""'
+        end: '"""'
+        rules: []
+    - constant.string:
+        start: ''''''''
+        end: ''''''''
+        rules: []
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '\/\*'
+        end: '\*\/'
+        rules: []
+    - comment:
+        start: '\/\/'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []

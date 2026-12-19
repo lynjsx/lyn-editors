@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Context</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zctx</string>
+  <key>content</key>
+  <string>var ${1:shared} = lyn.context(&quot;${2:key}&quot;, ${0:&quot;&quot;});</string>
+  <key>uuid</key>
+  <string>EC39E035-6C2B-48AF-ACAB-A8FBE0BB28C3</string>
+</dict>
+</plist>

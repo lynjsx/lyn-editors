@@ -1,0 +1,65 @@
+{
+  "scope": "source.lynrs",
+  "completions": [
+    {
+      "trigger": "rscomp",
+      "contents": "pub fn ${1:MyComponent}(${2:title: &str}) -> Node {\n    return (\n        <div class=\"${3:card}\">\n            ${0:<h2>{title}</h2>}\n        </div>\n    );\n}",
+      "details": "Create a capitalized Lyn-Rust (.lynrs) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rsscomp",
+      "contents": "pub fn ${1:Counter}() -> Node {\n    let mut ${2:count} = state(${3:0});\n\n    return (\n        <div class=\"${4:counter}\">\n            <p>{${2:count}}</p>\n            <button type=\"button\" onClick={|| ${2:count} += 1}>${0:+1}</button>\n        </div>\n    );\n}",
+      "details": "Create a stateful reactive Lyn-Rust island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rspage",
+      "contents": "#[route(\"GET\", \"/${1:path}\")]\npub fn ${2:PageName}(req: &Request) -> Node {\n    Page::title(\"${2:PageName}\");\n    let mut ${3:count} = state(${4:0});\n    return (\n        <main>\n            <h1>${2:PageName}</h1>\n            <button type=\"button\" onClick={|| ${3:count} += 1}>Count: {${3:count}}</button>\n        </main>\n    );\n}",
+      "details": "Create a Lyn-Rust page component with #[route]",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rsstate",
+      "contents": "let mut ${1:value} = state(${0:0});",
+      "details": "Declare reactive state in .lynrs",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rsctx",
+      "contents": "let mut ${1:shared} = context(\"${2:key}\", ${0:\"\"});",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rslive",
+      "contents": "let mut ${1:items} = live(\"${2:channel}\", ${0:load_items(req)});",
+      "details": "Subscribe component state to realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rscall",
+      "contents": "let ${1:action} = call(\"${2:/api/items}\", \"${3:POST}\");",
+      "details": "Reactive call() fetch/RPC wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rsroute",
+      "contents": "#[route(\"${1:GET}\", \"/api/${2:items}\")]\npub fn ${3:list_items}(req: &Request) -> Result<Value, String> {\n    ${0:Ok(json!({\"ok\": true}))}\n}",
+      "details": "Create a JSON endpoint with #[route]",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rsadmin",
+      "contents": "#[route(\"${1:GET}\", \"/api/admin/${2:items}\")]\n#[admin(group = \"${3:Operations}\", kind = \"${4:table}\", title = \"${5:Panel Title}\")]\npub fn ${6:admin_items}(req: &Request) -> Result<Value, String> {\n    ${0:Ok(json!({\"ok\": true}))}\n}",
+      "details": "Expose a typed endpoint in /_lyn/admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rsperm",
+      "contents": "#[permission(\"${1:resource.action}\", label = \"${2:Label}\", group = \"${3:Group}\")]",
+      "details": "Declare a granular RBAC permission attribute",
+      "kind": "snippet"
+    }
+  ]
+}

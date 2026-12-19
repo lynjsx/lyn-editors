@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Gleam Permission</string>
+  <key>scope</key>
+  <string>source.lyngl</string>
+  <key>tabTrigger</key>
+  <string>glperm</string>
+  <key>content</key>
+  <string>// @Permission(&quot;${1:items.manage}&quot;)</string>
+  <key>uuid</key>
+  <string>12A5D2ED-1AD5-4ED9-AA55-1A05D2459AF5</string>
+</dict>
+</plist>

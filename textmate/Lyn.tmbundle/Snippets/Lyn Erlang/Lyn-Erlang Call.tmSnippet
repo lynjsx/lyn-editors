@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Call</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>ecall</string>
+  <key>content</key>
+  <string>${1:Action} = call(&lt;&lt;&quot;${2:/api/items}&quot;&gt;&gt;, &lt;&lt;&quot;${3:POST}&quot;&gt;&gt;),</string>
+  <key>uuid</key>
+  <string>52259265-D2D1-4211-AAD9-96C51A419E39</string>
+</dict>
+</plist>

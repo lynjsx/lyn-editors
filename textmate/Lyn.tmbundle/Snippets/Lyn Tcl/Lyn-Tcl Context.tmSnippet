@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Tcl Context</string>
+  <key>scope</key>
+  <string>source.lynt</string>
+  <key>tabTrigger</key>
+  <string>tctx</string>
+  <key>content</key>
+  <string>set ${1:shared} [context &quot;${2:key}&quot; ${0:&quot;&quot;}]</string>
+  <key>uuid</key>
+  <string>B2C13ECD-BA75-4E79-A27D-BA2D72E5B2D5</string>
+</dict>
+</plist>

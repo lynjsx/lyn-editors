@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-OCaml Live</string>
+  <key>scope</key>
+  <string>source.lyno</string>
+  <key>tabTrigger</key>
+  <string>olive</string>
+  <key>content</key>
+  <string>let ${1:items} = live(&quot;${2:channel}&quot;, ${0:load_items ()}) in</string>
+  <key>uuid</key>
+  <string>663DA6FD-6EA9-4EE1-AE29-4CD104914463</string>
+</dict>
+</plist>

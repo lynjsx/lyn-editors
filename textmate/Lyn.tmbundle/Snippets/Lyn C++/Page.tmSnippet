@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Page</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>lpage</string>
+  <key>content</key>
+  <string>// @Route(&quot;/${1:teas}&quot;)
+lyn::Node ${2:Teas}() {
+    lyn::Page::title(&quot;${3:Teas}&quot;);
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;${0:Teas}&lt;/h1&gt;
+        &lt;/main&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>F2253AE5-72DF-46D3-AAD7-5CAB50A7DCD1</string>
+</dict>
+</plist>

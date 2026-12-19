@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Admin Panel</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>ladmin</string>
+  <key>content</key>
+  <string>//lyn:route ${1:GET} /api/admin/${2:items}
+//lyn:admin group=${3:Dashboard} type=${4:table} title=&quot;${5:Overview}&quot; order=${6:10}
+func ${7:AdminItems}(${8}) (any, error) {
+	${0:return map[string]any{&quot;items&quot;: []any{}}, nil}
+}</string>
+  <key>uuid</key>
+  <string>92899685-1233-4A7B-AA3B-38C370833035</string>
+</dict>
+</plist>

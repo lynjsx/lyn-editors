@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Auth Protected Endpoint</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lauth</string>
+  <key>content</key>
+  <string>//lyn:route ${1:GET} /api/${2:admin/stats}
+//lyn:auth ${3:admin}
+//lyn:ratelimit ${4:60} ${5:60s}
+func ${6:Handler}(${7}) (${8:any}, error) {
+	${0:return map[string]any{&quot;ok&quot;: true}, nil}
+}</string>
+  <key>uuid</key>
+  <string>D2095E8D-DA3F-4AF7-AABF-340FFC4FB4FD</string>
+</dict>
+</plist>

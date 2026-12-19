@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Admin Panel</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>cadmin</string>
+  <key>content</key>
+  <string>// @Endpoint(&quot;GET&quot;, &quot;/api/admin/${1:metrics}&quot;)
+// @Admin(group=&quot;${2:Dashboard}&quot;, type=&quot;${3:stats}&quot;, title=&quot;${4:Overview}&quot;, order=${5:1})
+LynVal *${6:admin_metrics}(void) {
+    ${0:return lyn_p(lyn_obj());}
+}</string>
+  <key>uuid</key>
+  <string>0C95CC55-8C07-4447-AC87-8493881704A7</string>
+</dict>
+</plist>

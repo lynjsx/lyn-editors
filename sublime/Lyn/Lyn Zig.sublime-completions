@@ -1,0 +1,71 @@
+{
+  "scope": "source.lynz",
+  "completions": [
+    {
+      "trigger": "zcomp",
+      "contents": "pub fn ${1:MyComponent}(${2:title: []const u8}) lyn.Node {\n    return (\n        <div class=\"${3:card}\">\n            ${0:<h2>{title}</h2>}\n        </div>\n    );\n}",
+      "details": "Create a capitalized Lyn-Zig (.lynz) component returning lyn.Node",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zscomp",
+      "contents": "pub fn ${1:Counter}() lyn.Node {\n    var ${2:count} = lyn.state(${3:0});\n\n    return (\n        <div class=\"${4:counter}\">\n            <p>{${2:count}}</p>\n            <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>\n        </div>\n    );\n}",
+      "details": "Create a stateful reactive Lyn-Zig island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zpage",
+      "contents": "const lyn = @import(\"lyn\");\n\n//lyn:route GET /${1}\npub fn ${2:Index}() lyn.Node {\n    return (\n        <main>\n            <h1>${0:Welcome to Lyn-Zig}</h1>\n        </main>\n    );\n}",
+      "details": "Create a Lyn-Zig page with //lyn:route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zstate",
+      "contents": "var ${1:value} = lyn.state(${0:0});",
+      "details": "Declare reactive state in .lynz",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zctx",
+      "contents": "var ${1:shared} = lyn.context(\"${2:key}\", ${0:\"\"});",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zlive",
+      "contents": "var ${1:items} = lyn.live(${0:listItems()});",
+      "details": "Subscribe component state to automatic realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zcall",
+      "contents": "var ${1:upload} = lyn.call(\"${2:/api/upload}\", .{ .method = \"${3:POST}\", .lazy = ${4:true} });",
+      "details": "Reactive lyn.call() fetch/upload wrapper with upload progress",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zroute",
+      "contents": "//lyn:route ${1:GET} /api/${2:items}\npub fn ${3:listItems}(${4}) ![]const u8 {\n    ${0:return \"{\\\"ok\\\":true}\";}\n}",
+      "details": "Create a JSON endpoint with //lyn:route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zadmin",
+      "contents": "//lyn:route ${1:GET} /api/admin/${2:kpis}\n//lyn:admin group=${3:Dashboard} type=${4:stats} title=\"${5:Overview}\" order=${6:1}\npub fn ${7:adminKpis}() ![]const u8 {\n    ${0:return \"{\\\"ok\\\":true}\";}\n}",
+      "details": "Expose a typed endpoint in /_lyn/admin with //lyn:admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zperm",
+      "contents": "//lyn:permission ${1:items.manage} label=\"${2:Manage Items}\" group=\"${3:Items}\"",
+      "details": "Declare a granular RBAC permission object with //lyn:permission",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "zservice",
+      "contents": "//lyn:service ${1:analytics}\npub fn ${2:compute}(${3:id: i64}) !${4:i64} {\n    ${0:return id;}\n}",
+      "details": "Assign a server RPC to a split microservice with //lyn:service",
+      "kind": "snippet"
+    }
+  ]
+}

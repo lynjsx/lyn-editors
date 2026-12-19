@@ -1,0 +1,29 @@
+# Made by scripts/build.mjs
+filetype: lyne
+
+detect:
+    filename: '\.lyne$'
+
+rules:
+    - statement: '\b(admin|after|and|andalso|auth|band|begin|bnot|bor|bsl|bsr|bxor|case|catch|component|define|div|end|export|fun|if|import|include|layout|middleware|module|not|not_found|of|or|orelse|page|permission|rate_limit|receive|record|rem|route|rpc|scheduled|server|service|try|when|xor)\b'
+    - constant: '\b(error|false|nil|ok|true|undefined)\b'
+    - identifier: '\b(call|can|classes|context|isAllowed|is_allowed|live|live_channel|lyn_auth|lyn_db|lyn_page|lyn_permissions|lyn_queue|lyn_schedule|lyn_session|navigate|raw|set|state|z_index|z_index_current|z_index_next|z_index_release)\b'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string: '(^|[\s(\[{=,:?>|&])''([^''\\]|\\.)*'''
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '%'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []

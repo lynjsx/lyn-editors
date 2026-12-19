@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Live Subscription</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>plive</string>
+  <key>content</key>
+  <string>\$${1:items} = live(${0:list_items()});</string>
+  <key>uuid</key>
+  <string>FE6172E5-7E93-4A17-AE13-D4EFD8E3541D</string>
+</dict>
+</plist>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Context</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>cctx</string>
+  <key>content</key>
+  <string>LynVal *${1:shared} = context(&quot;${2:key}&quot;, ${0:lyn_arr()});</string>
+  <key>uuid</key>
+  <string>A039AC35-202B-48E3-A823-203F2CBB288B</string>
+</dict>
+</plist>

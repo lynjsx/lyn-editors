@@ -1,0 +1,12 @@
+# Made by scripts/build.mjs
+name = "Lyn Python"
+grammar = "lynpy"
+path_suffixes = ["lynpy"]
+line_comments = ["# "]
+brackets = [
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+]
+tab_size = 4

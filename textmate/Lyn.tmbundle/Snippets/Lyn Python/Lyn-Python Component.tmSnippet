@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Python Component</string>
+  <key>scope</key>
+  <string>source.lynpy</string>
+  <key>tabTrigger</key>
+  <string>pycomp</string>
+  <key>content</key>
+  <string>def ${1:MyComponent}(${2:title: str = &quot;Hello&quot;}):
+    return (
+        &lt;div class=&quot;${3:card}&quot;&gt;
+            ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+        &lt;/div&gt;
+    )</string>
+  <key>uuid</key>
+  <string>B6813A8D-BEB5-4E7D-A6BD-B6E9B2E5BE91</string>
+</dict>
+</plist>

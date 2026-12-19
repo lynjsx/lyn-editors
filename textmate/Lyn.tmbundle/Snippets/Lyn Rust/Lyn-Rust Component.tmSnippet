@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rust Component</string>
+  <key>scope</key>
+  <string>source.lynrs</string>
+  <key>tabTrigger</key>
+  <string>rscomp</string>
+  <key>content</key>
+  <string>pub fn ${1:MyComponent}(${2:title: &amp;str}) -&gt; Node {
+    return (
+        &lt;div class=&quot;${3:card}&quot;&gt;
+            ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+        &lt;/div&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>7E497ACD-76F5-463D-AEFD-F6A9F2A5FE51</string>
+</dict>
+</plist>

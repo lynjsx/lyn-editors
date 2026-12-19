@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Component</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>ecomp</string>
+  <key>content</key>
+  <string>-module(${1:my_component}).
+-component.
+
+${1:my_component}(Props) -&gt;
+    Title = maps:get(&lt;&lt;&quot;title&quot;&gt;&gt;, Props, &lt;&lt;&gt;&gt;),
+    &lt;div class=&quot;${2:card}&quot;&gt;
+        ${0:&lt;h2&gt;{Title}&lt;/h2&gt;}
+    &lt;/div&gt;.</string>
+  <key>uuid</key>
+  <string>6AB522F5-EAAD-4AE5-A2A5-0C95CC558CAB</string>
+</dict>
+</plist>

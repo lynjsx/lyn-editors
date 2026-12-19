@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Stateful Island</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>cscomp</string>
+  <key>content</key>
+  <string>LynNode ${1:Counter}(void) {
+    LynVal *${2:count} = state(${3:0});
+
+    return (
+        &lt;div class=&quot;${4:counter}&quot;&gt;
+            &lt;p&gt;{${2:count}}&lt;/p&gt;
+            &lt;button type=&quot;button&quot; onClick={() =&gt; ${2:count} += 1}&gt;${0:+1}&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>84954CD5-0407-4C4F-A487-0C9388178CAF</string>
+</dict>
+</plist>

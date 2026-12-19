@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Elixir Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynx</string>
+  <key>tabTrigger</key>
+  <string>xadmin</string>
+  <key>content</key>
+  <string>@route &quot;/api/admin/${1:items}&quot;
+@admin group: &quot;${2:Dashboard}&quot;, type: :${3:table}, title: &quot;${4:Items}&quot;
+def admin_${1:items}() do
+  ${0:db(&quot;${1:items}&quot;) |&gt; Query.order_by(&quot;id&quot;, &quot;DESC&quot;) |&gt; Query.get()}
+end</string>
+  <key>uuid</key>
+  <string>726D3AAD-7A13-4697-AA93-18A714AB1051</string>
+</dict>
+</plist>

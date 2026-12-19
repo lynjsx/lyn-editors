@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL State Variable</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cbstate</string>
+  <key>content</key>
+  <string>       01 WS-${1:VALUE}           PIC X(${2:256}) VALUE &quot;${0}&quot; IS STATE.</string>
+  <key>uuid</key>
+  <string>485D089D-40C3-4003-A8CB-8C1F801384AF</string>
+</dict>
+</plist>

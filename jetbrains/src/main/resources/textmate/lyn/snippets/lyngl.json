@@ -1,0 +1,102 @@
+{
+  "Lyn-Gleam Component": {
+    "prefix": "glcomp",
+    "body": [
+      "pub fn ${1:MyComponent}(${2:title}) {",
+      "  return (",
+      "    <div class=\"${3:card}\">",
+      "      ${0:<h2>{title}</h2>}",
+      "    </div>",
+      "  )",
+      "}"
+    ],
+    "description": "Create a capitalized Lyn-Gleam (.lyngl) component"
+  },
+  "Lyn-Gleam Stateful Component": {
+    "prefix": "glscomp",
+    "body": [
+      "pub fn ${1:Counter}() {",
+      "  let ${2:count} = state(${3:0})",
+      "",
+      "  return (",
+      "    <div class=\"${4:counter}\">",
+      "      <p>{${2:count}}</p>",
+      "      <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>",
+      "    </div>",
+      "  )",
+      "}"
+    ],
+    "description": "Create a stateful reactive Lyn-Gleam island component"
+  },
+  "Lyn-Gleam Page": {
+    "prefix": "glpage",
+    "body": [
+      "// @Route(\"/${1:path}\")",
+      "pub fn ${2:PageName}() {",
+      "  Page.title(\"${2:PageName}\")",
+      "  return (",
+      "    <main>",
+      "      <h1>${0:Welcome to Lyn-Gleam}</h1>",
+      "    </main>",
+      "  )",
+      "}"
+    ],
+    "description": "Create a Lyn-Gleam page with // @Route"
+  },
+  "Lyn-Gleam State": {
+    "prefix": "glstate",
+    "body": [
+      "let ${1:value} = state(${0:0})"
+    ],
+    "description": "Declare reactive state in .lyngl"
+  },
+  "Lyn-Gleam Context": {
+    "prefix": "glctx",
+    "body": [
+      "let ${1:shared} = context(\"${2:key}\", ${0:\"\"})"
+    ],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-Gleam Live": {
+    "prefix": "gllive",
+    "body": [
+      "let ${1:items} = live(\"${2:channel}\", call(\"${0:load_items}\"))"
+    ],
+    "description": "Subscribe component state to realtime live() updates"
+  },
+  "Lyn-Gleam Call": {
+    "prefix": "glcall",
+    "body": [
+      "let ${1:data} = call(\"${2:load_items}\")"
+    ],
+    "description": "Invoke a server RPC from a .lyngl component"
+  },
+  "Lyn-Gleam Route Endpoint": {
+    "prefix": "glroute",
+    "body": [
+      "// @Route(\"${1:GET}\", \"/api/${2:items}\")",
+      "pub fn ${3:list_items}() {",
+      "  ${0:call(\"list_items\")}",
+      "}"
+    ],
+    "description": "Create a JSON endpoint with // @Route"
+  },
+  "Lyn-Gleam Admin Panel": {
+    "prefix": "gladmin",
+    "body": [
+      "// @Route(\"${1:GET}\", \"/api/admin/${2:items}\")",
+      "// @Admin(group=\"${3:Dashboard}\", type=\"${4:table}\", title=\"${5:Overview}\")",
+      "pub fn ${6:admin_items}() {",
+      "  ${0:call(\"admin_items\")}",
+      "}"
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin"
+  },
+  "Lyn-Gleam Permission": {
+    "prefix": "glperm",
+    "body": [
+      "// @Permission(\"${1:items.manage}\")"
+    ],
+    "description": "Declare a granular RBAC permission directive"
+  }
+}

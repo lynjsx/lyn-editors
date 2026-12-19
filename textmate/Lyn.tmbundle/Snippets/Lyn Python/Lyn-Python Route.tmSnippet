@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Python Route</string>
+  <key>scope</key>
+  <string>source.lynpy</string>
+  <key>tabTrigger</key>
+  <string>pyroute</string>
+  <key>content</key>
+  <string>@route(&quot;/api/${1:items}&quot;, method=&quot;${2:GET}&quot;)
+def ${3:list_items}(${4}):
+    ${0:return {&quot;ok&quot;: True}}</string>
+  <key>uuid</key>
+  <string>1A65D2A5-9A99-4A51-A291-5E8D5A0956F9</string>
+</dict>
+</plist>

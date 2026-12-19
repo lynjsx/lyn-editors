@@ -1,0 +1,65 @@
+{
+  "scope": "source.lyno",
+  "completions": [
+    {
+      "trigger": "ocomp",
+      "contents": "let ${1:MyComponent} ${2:title} =\n  <div class=\"${3:card}\">\n    ${0:<h2>{title}</h2>}\n  </div>",
+      "details": "Create a capitalized Lyn-OCaml (.lyno) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "oscomp",
+      "contents": "let ${1:Counter} () =\n  let ${2:count} = state(${3:0}) in\n  <div class=\"${4:counter}\">\n    <p>{${2:count}}</p>\n    <button type=\"button\" onClick={fun _ -> ${2:count} := ${2:count} + 1}>${0:+1}</button>\n  </div>",
+      "details": "Create a stateful reactive Lyn-OCaml island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "opage",
+      "contents": "let[@route \"GET\", \"/${1:path}\"] ${2:PageName} () =\n  let ${3:count} = state(${4:0}) in\n  <main>\n    <h1>${2:PageName}</h1>\n    <button type=\"button\" onClick={fun _ -> ${3:count} := ${3:count} + 1}>Count: {${3:count}}</button>\n  </main>",
+      "details": "Create a Lyn-OCaml page component with [@route]",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ostate",
+      "contents": "let ${1:value} = state(${0:0}) in",
+      "details": "Declare reactive state in .lyno",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "octx",
+      "contents": "let ${1:shared} = context(\"${2:key}\", ${0:\"\"}) in",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "olive",
+      "contents": "let ${1:items} = live(\"${2:channel}\", ${0:load_items ()}) in",
+      "details": "Subscribe component state to realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ocall",
+      "contents": "let ${1:action} = call(\"${2:/api/items}\", \"${3:POST}\") in",
+      "details": "Reactive call() fetch/RPC wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "oroute",
+      "contents": "let[@route \"${1:GET}\", \"/api/${2:items}\"] ${3:list_items} req =\n  ${0:json_ok ()}",
+      "details": "Create a JSON endpoint with [@route]",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "oadmin",
+      "contents": "[@@admin group=\"${1:Operations}\", kind=\"${2:table}\", title=\"${3:Panel Title}\"]",
+      "details": "Expose a typed endpoint in /_lyn/admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "operm",
+      "contents": "[@@permission \"${1:resource.action}\", \"${2:Label}\", \"${3:Group}\"]",
+      "details": "Declare a granular RBAC permission attribute",
+      "kind": "snippet"
+    }
+  ]
+}

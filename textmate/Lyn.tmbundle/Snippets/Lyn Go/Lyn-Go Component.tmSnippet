@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Component</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lcomp</string>
+  <key>content</key>
+  <string>func ${1:MyComponent}(${2:title string}) lyn.Node {
+	return (
+		&lt;div class=&quot;${3:card}&quot;&gt;
+			${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+		&lt;/div&gt;
+	)
+}</string>
+  <key>uuid</key>
+  <string>BE293225-3ED3-4ADF-AE53-9C2F18231C5D</string>
+</dict>
+</plist>

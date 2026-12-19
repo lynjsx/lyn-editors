@@ -1,0 +1,17 @@
+## Made by scripts/build.mjs
+syntax "lyncb" "\.lyncb$"
+comment "*>"
+
+color brightmagenta "\<[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\>"
+icolor brightblue "\<(ADD|ALL|AND|Admin|Auth|BY|CALL|COMPUTE|CONTENT|CONTEXT|Context|DATA|DELIMITED|DIVIDE|ELSE|END-EVALUATE|END-IF|END-PERFORM|END-RENDER|ENVIRONMENT|EVALUATE|EVENT-VALUE|Endpoint|FILE|FOR|FROM|FUNCTION|GOBACK|IDENTIFICATION|IF|INSPECT|INTO|Init|JSON|Json|LENGTH|LINKAGE|LIVE|LOCAL-STORAGE|LOWER-CASE)\>"
+icolor brightblue "\<(Live|MOVE|MULTIPLY|Middleware|NAVIGATE|NOT|NUMVAL|NoLayout|OCCURS|OF|OR|OTHER|PERFORM|POINTER|PREVENT-DEFAULT|PROCEDURE|Params|Permission|Public|REFERENCE|RELOAD|RENDER|RETURN|RUN|RateLimit|Route|Rpc|SIZE|SPACES|STATE|STOP|STRING|SUBTRACT|Scheduled|Service|State|TALLYING|THEN|TIMES|TO)\>"
+icolor brightblue "\<(TOGGLE|TRIM|UNTIL|UPPER-CASE|USING|VARYING|WHEN|WITH|WORKING-STORAGE|ZERO|ZEROS|PROGRAM-ID)\>"
+icolor green "\<(BINARY-DOUBLE|BINARY-LONG|COMP|COMP-3|PACKED-DECIMAL|PIC|PICTURE|VALUE)\>"
+icolor cyan "\<(AUTH-CHECK|AUTH-USER|DB-EXEC|DB-QUERY|IS-ALLOWED|LIVE-NOTIFY|PAGE-HEAD|PAGE-REDIRECT|PAGE-TITLE|QUEUE-PUSH|call|context|isAllowed|is_allowed|live|navigate|state|zIndex|zIndexNext|zIndexRelease)\>"
+color brightyellow "@+[A-Za-z_][A-Za-z0-9_.]*"
+color brightcyan "[[:space:]][A-Za-z][A-Za-z0-9_:-]*="
+color blue "</?[a-z][A-Za-z0-9_-]*|/?>"
+color brightgreen "</?[A-Z][A-Za-z0-9_.:-]*"
+color yellow ""([^"\]|\\.)*""
+color yellow "(^|[[:space:](=,:?>|&{]|\[)'([^'\]|\\.)*'"
+color brightblack "\*>.*"

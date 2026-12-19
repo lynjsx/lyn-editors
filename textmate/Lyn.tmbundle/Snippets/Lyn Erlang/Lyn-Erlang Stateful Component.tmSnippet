@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Stateful Component</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>escomp</string>
+  <key>content</key>
+  <string>-module(${1:counter}).
+-component.
+
+${1:counter}() -&gt;
+    ${2:Count} = state(${3:0}),
+    &lt;div class=&quot;${4:counter}&quot;&gt;
+        &lt;p&gt;{${2:Count}}&lt;/p&gt;
+        &lt;button type=&quot;button&quot; onClick={fun() -&gt; ${2:Count} := ${2:Count} + 1 end}&gt;${0:+1}&lt;/button&gt;
+    &lt;/div&gt;.</string>
+  <key>uuid</key>
+  <string>CC550415-4C4F-4407-ACCF-44DBC05FC4EF</string>
+</dict>
+</plist>

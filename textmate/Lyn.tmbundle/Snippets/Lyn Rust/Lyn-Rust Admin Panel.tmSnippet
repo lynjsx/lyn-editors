@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rust Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynrs</string>
+  <key>tabTrigger</key>
+  <string>rsadmin</string>
+  <key>content</key>
+  <string>#[route(&quot;${1:GET}&quot;, &quot;/api/admin/${2:items}&quot;)]
+#[admin(group = &quot;${3:Operations}&quot;, kind = &quot;${4:table}&quot;, title = &quot;${5:Panel Title}&quot;)]
+pub fn ${6:admin_items}(req: &amp;Request) -&gt; Result&lt;Value, String&gt; {
+    ${0:Ok(json!({&quot;ok&quot;: true}))}
+}</string>
+  <key>uuid</key>
+  <string>D2E51A2D-DA95-4A5D-AA15-5241DEC5D239</string>
+</dict>
+</plist>

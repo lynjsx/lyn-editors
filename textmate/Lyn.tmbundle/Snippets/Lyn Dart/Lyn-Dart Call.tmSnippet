@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Dart Call</string>
+  <key>scope</key>
+  <string>source.lynd</string>
+  <key>tabTrigger</key>
+  <string>dcall</string>
+  <key>content</key>
+  <string>var ${1:action} = call('${2:/api/items}', method: '${3:POST}');</string>
+  <key>uuid</key>
+  <string>6CB9E8B5-ECA3-4027-AC23-A8FB60B328CB</string>
+</dict>
+</plist>

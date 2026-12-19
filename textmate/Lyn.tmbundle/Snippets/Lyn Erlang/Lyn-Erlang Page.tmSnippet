@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Page</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>epage</string>
+  <key>content</key>
+  <string>-module(${1:home_page}).
+-page(&quot;/${2}&quot;).
+
+${3:index}() -&gt;
+    lyn_page:title(&lt;&lt;&quot;${4:Home}&quot;&gt;&gt;),
+    &lt;main&gt;
+        &lt;h1&gt;${0:Welcome to Lyn-Erlang}&lt;/h1&gt;
+    &lt;/main&gt;.</string>
+  <key>uuid</key>
+  <string>485D089D-40C3-4003-A8CB-8C1F801384A7</string>
+</dict>
+</plist>

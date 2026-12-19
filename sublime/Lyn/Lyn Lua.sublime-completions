@@ -1,0 +1,53 @@
+{
+  "scope": "source.lynl",
+  "completions": [
+    {
+      "trigger": "luacomp",
+      "contents": "function ${1:MyComponent}(${2:title})\n  return (\n    <div class=\"${3:card}\">\n      ${0:<h2>{title}</h2>}\n    </div>\n  )\nend",
+      "details": "Create a capitalized Lyn Lua (.lynl) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "luascomp",
+      "contents": "function ${1:Counter}(${2:initial})\n  local ${3:count} = tonumber(${2:initial}) or 0\n\n  return (\n    <div class=\"${4:counter}\">\n      <p>{${3:count}}</p>\n      <button type=\"button\" onClick={function() ${3:count} = ${3:count} + 1 end}>${0:+1}</button>\n    </div>\n  )\nend",
+      "details": "Create a stateful reactive Lyn Lua component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lualive",
+      "contents": "local ${1:snap} = live(${0:get_items()})",
+      "details": "Subscribe component state to realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "luactx",
+      "contents": "local ${1:shared} = context(\"${2:key}\", ${0:{}})",
+      "details": "Read or subscribe to shared reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "luacall",
+      "contents": "local ${1:upload} = call(\"${2:/api/upload}\", { method = \"${3:POST}\", lazy = true })",
+      "details": "Reactive call() wrapper with upload progress",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "luaroute",
+      "contents": "-- @route('${1:GET}', '/api/${2:items}')\nfunction ${3:list_items}(${4})\n  ${0:return { ok = true }}\nend",
+      "details": "Create a JSON endpoint with -- @route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "luaadmin",
+      "contents": "-- @admin(group=\"${1:Dashboard}\", type=\"${2:stats}\", title=\"${3:Overview}\", order=${4:10})\nfunction ${5:admin_overview}(${6})\n  ${0:return { items = {} }}\nend",
+      "details": "Expose a typed endpoint or RPC in /_lyn/admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "luaperm",
+      "contents": "-- @permission('${1:items.manage}', label='${2:Manage Items}', group='${3:Items}')\nfunction ${4:manage_item}(${5})\n  ${0:return { ok = true }}\nend",
+      "details": "Declare a granular RBAC permission object",
+      "kind": "snippet"
+    }
+  ]
+}

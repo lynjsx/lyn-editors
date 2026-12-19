@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL Live Variable</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cblive</string>
+  <key>content</key>
+  <string>       01 WS-${1:ITEMS}           PIC X(8192) VALUE &quot;[]&quot; IS LIVE.</string>
+  <key>uuid</key>
+  <string>52459A05-D277-42B7-A2F7-F40FBC4FFC79</string>
+</dict>
+</plist>

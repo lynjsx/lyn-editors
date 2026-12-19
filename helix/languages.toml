@@ -1,0 +1,353 @@
+# Made by scripts/build.mjs
+# Lyn's 20 languages for Helix. Merge it into ~/.config/helix/languages.toml, see README.md.
+
+[language-server.lyn-lsp]
+command = "php"
+args = ["vendor/bin/lyn", "lsp"]
+
+[[language]]
+name = "lyn"
+scope = "source.lyn"
+file-types = ["lyn"]
+roots = ["lyn.json", "composer.json"]
+comment-tokens = ["//", "#"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+# This server is a file in the project. Take the # away if you trust the projects you open.
+# language-servers = ["lyn-lsp"]
+
+[[grammar]]
+name = "lyn"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyn" }
+
+[language-server.lyng-lsp]
+command = "lyn"
+args = ["lsp"]
+
+[[language]]
+name = "lyng"
+scope = "source.lyng"
+file-types = ["lyng"]
+roots = ["lyn.json", "go.mod"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyng-lsp"]
+
+[[grammar]]
+name = "lyng"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyng" }
+
+[language-server.lynr-lsp]
+command = "lynr"
+args = ["lsp"]
+
+[[language]]
+name = "lynr"
+scope = "source.lynr"
+file-types = ["lynr"]
+roots = ["lyn.json", "Gemfile"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynr-lsp"]
+
+[[grammar]]
+name = "lynr"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynr" }
+
+[language-server.lynp-lsp]
+command = "lynp"
+args = ["lsp"]
+
+[[language]]
+name = "lynp"
+scope = "source.lynp"
+file-types = ["lynp"]
+roots = ["lyn.json", "cpanfile", "Makefile.PL"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynp-lsp"]
+
+[[grammar]]
+name = "lynp"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynp" }
+
+[language-server.lynpy-lsp]
+command = "lynpy"
+args = ["lsp"]
+
+[[language]]
+name = "lynpy"
+scope = "source.lynpy"
+file-types = ["lynpy"]
+roots = ["lyn.json", "pyproject.toml"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynpy-lsp"]
+
+[[grammar]]
+name = "lynpy"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynpy" }
+
+[language-server.lynj-lsp]
+command = "lynj"
+args = ["lsp"]
+
+[[language]]
+name = "lynj"
+scope = "source.lynj"
+file-types = ["lynj"]
+roots = ["lyn.json", "pom.xml", "build.gradle"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynj-lsp"]
+
+[[grammar]]
+name = "lynj"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynj" }
+
+[language-server.lyncs-lsp]
+command = "lyncs"
+args = ["lsp"]
+
+[[language]]
+name = "lyncs"
+scope = "source.lyncs"
+file-types = ["lyncs"]
+roots = ["lyn.json"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyncs-lsp"]
+
+[[grammar]]
+name = "lyncs"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyncs" }
+
+[language-server.lynl-lsp]
+command = "lynlua"
+args = ["lsp"]
+
+[[language]]
+name = "lynl"
+scope = "source.lynl"
+file-types = ["lynl"]
+roots = ["lyn.json"]
+comment-tokens = ["--"]
+block-comment-tokens = { start = "--[[", end = "]]" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynl-lsp"]
+
+[[grammar]]
+name = "lynl"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynl" }
+
+[language-server.lynz-lsp]
+command = "lynz"
+args = ["lsp"]
+
+[[language]]
+name = "lynz"
+scope = "source.lynz"
+file-types = ["lynz"]
+roots = ["lyn.json", "build.zig"]
+comment-tokens = ["//"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynz-lsp"]
+
+[[grammar]]
+name = "lynz"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynz" }
+
+[language-server.lynrs-lsp]
+command = "lynrs"
+args = ["lsp"]
+
+[[language]]
+name = "lynrs"
+scope = "source.lynrs"
+file-types = ["lynrs"]
+roots = ["lyn.json", "Cargo.toml"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynrs-lsp"]
+
+[[grammar]]
+name = "lynrs"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynrs" }
+
+[language-server.lynd-lsp]
+command = "lynd"
+args = ["lsp"]
+
+[[language]]
+name = "lynd"
+scope = "source.lynd"
+file-types = ["lynd"]
+roots = ["lyn.json", "pubspec.yaml"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynd-lsp"]
+
+[[grammar]]
+name = "lynd"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynd" }
+
+[language-server.lynx-lsp]
+command = "lynx"
+args = ["lsp"]
+
+[[language]]
+name = "lynx"
+scope = "source.lynx"
+file-types = ["lynx"]
+roots = ["lyn.json", "mix.exs"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynx-lsp"]
+
+[[grammar]]
+name = "lynx"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynx" }
+
+[language-server.lyne-lsp]
+command = "lyne"
+args = ["lsp"]
+
+[[language]]
+name = "lyne"
+scope = "source.lyne"
+file-types = ["lyne"]
+roots = ["lyn.json", "rebar.config"]
+comment-tokens = ["%"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyne-lsp"]
+
+[[grammar]]
+name = "lyne"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyne" }
+
+[language-server.lyno-lsp]
+command = "lyno"
+args = ["lsp"]
+
+[[language]]
+name = "lyno"
+scope = "source.lyno"
+file-types = ["lyno"]
+roots = ["lyn.json", "dune-project"]
+block-comment-tokens = { start = "(*", end = "*)" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyno-lsp"]
+
+[[grammar]]
+name = "lyno"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyno" }
+
+[language-server.lyncb-lsp]
+command = "lyncb"
+args = ["lsp"]
+
+[[language]]
+name = "lyncb"
+scope = "source.lyncb"
+file-types = ["lyncb"]
+roots = ["lyn.json"]
+comment-tokens = ["*>"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyncb-lsp"]
+
+[[grammar]]
+name = "lyncb"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyncb" }
+
+[language-server.lyns-lsp]
+command = "lyns"
+args = ["lsp"]
+
+[[language]]
+name = "lyns"
+scope = "source.lyns"
+file-types = ["lyns"]
+roots = ["lyn.json", "Package.swift"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyns-lsp"]
+
+[[grammar]]
+name = "lyns"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyns" }
+
+[language-server.lynt-lsp]
+command = "lynt"
+args = ["lsp"]
+
+[[language]]
+name = "lynt"
+scope = "source.lynt"
+file-types = ["lynt"]
+roots = ["lyn.json"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynt-lsp"]
+
+[[grammar]]
+name = "lynt"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lynt" }
+
+[language-server.lyngl-lsp]
+command = "lyngl"
+args = ["lsp"]
+
+[[language]]
+name = "lyngl"
+scope = "source.lyngl"
+file-types = ["lyngl"]
+roots = ["lyn.json", "gleam.toml"]
+comment-tokens = ["//"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyngl-lsp"]
+
+[[grammar]]
+name = "lyngl"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyngl" }
+
+[language-server.lync-lsp]
+command = "lync"
+args = ["lsp"]
+
+[[language]]
+name = "lync"
+scope = "source.lync"
+file-types = ["lync"]
+roots = ["lyn.json", "Makefile", "CMakeLists.txt"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lync-lsp"]
+
+[[grammar]]
+name = "lync"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lync" }
+
+[language-server.lyncpp-lsp]
+command = "lyncpp"
+args = ["lsp"]
+
+[[language]]
+name = "lyncpp"
+scope = "source.lyncpp"
+file-types = ["lyncpp"]
+roots = ["lyn.json", "Makefile", "CMakeLists.txt"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lyncpp-lsp"]
+
+[[grammar]]
+name = "lyncpp"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "main", subpath = "tree-sitter/lyncpp" }

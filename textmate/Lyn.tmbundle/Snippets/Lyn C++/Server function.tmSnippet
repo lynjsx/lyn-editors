@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Server function</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>lrpc</string>
+  <key>content</key>
+  <string>// @Public
+std::string ${1:save_item}(const std::string&amp; ${2:name}) {
+    if (${2:name}.empty()) throw lyn::RpcError(&quot;${3:A name, please}&quot;);
+    ${0:return &quot;Saved&quot;;}
+}</string>
+  <key>uuid</key>
+  <string>1225D26D-1A5D-46D9-AADD-9205D2CD12F5</string>
+</dict>
+</plist>

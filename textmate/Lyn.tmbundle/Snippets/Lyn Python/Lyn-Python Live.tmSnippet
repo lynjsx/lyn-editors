@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Python Live</string>
+  <key>scope</key>
+  <string>source.lynpy</string>
+  <key>tabTrigger</key>
+  <string>pylive</string>
+  <key>content</key>
+  <string>${1:items} = live(&quot;${2:items}&quot;, ${0:list_items()})</string>
+  <key>uuid</key>
+  <string>0A9D4A55-8A01-4E0D-AA81-6C3DE8B96487</string>
+</dict>
+</plist>

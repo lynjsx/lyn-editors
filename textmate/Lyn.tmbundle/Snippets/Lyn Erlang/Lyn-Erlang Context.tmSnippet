@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Context</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>ectx</string>
+  <key>content</key>
+  <string>${1:Shared} = context(&lt;&lt;&quot;${2:key}&quot;&gt;&gt;, ${0:&lt;&lt;&gt;&gt;}),</string>
+  <key>uuid</key>
+  <string>AA75EAB5-2AED-4AAD-A2E5-CC5504154C63</string>
+</dict>
+</plist>

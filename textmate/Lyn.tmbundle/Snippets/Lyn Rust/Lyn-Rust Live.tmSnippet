@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rust Live</string>
+  <key>scope</key>
+  <string>source.lynrs</string>
+  <key>tabTrigger</key>
+  <string>rslive</string>
+  <key>content</key>
+  <string>let mut ${1:items} = live(&quot;${2:channel}&quot;, ${0:load_items(req)});</string>
+  <key>uuid</key>
+  <string>4AD58295-CAC9-4EC5-AA49-2C7D207124C7</string>
+</dict>
+</plist>

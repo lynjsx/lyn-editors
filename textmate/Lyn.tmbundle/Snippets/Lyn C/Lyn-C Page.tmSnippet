@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Page</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>cpage</string>
+  <key>content</key>
+  <string>#include &quot;lyn.h&quot;
+
+// @Route(&quot;/${1}&quot;)
+LynNode ${2:Index}(void) {
+    Page_title(&quot;${3:Home}&quot;);
+    return (
+        &lt;main class=&quot;wrap&quot;&gt;
+            &lt;h1&gt;${0:Welcome to Lyn-C}&lt;/h1&gt;
+        &lt;/main&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>425D0A15-C249-4E45-A2C9-A47D2071ACCF</string>
+</dict>
+</plist>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C State</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>cstate</string>
+  <key>content</key>
+  <string>LynVal *${1:value} = state(${0:0});</string>
+  <key>uuid</key>
+  <string>84954CD5-0407-480B-AC0F-C0578817C8E7</string>
+</dict>
+</plist>

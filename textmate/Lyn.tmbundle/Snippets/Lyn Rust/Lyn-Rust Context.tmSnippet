@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rust Context</string>
+  <key>scope</key>
+  <string>source.lynrs</string>
+  <key>tabTrigger</key>
+  <string>rsctx</string>
+  <key>content</key>
+  <string>let mut ${1:shared} = context(&quot;${2:key}&quot;, ${0:&quot;&quot;});</string>
+  <key>uuid</key>
+  <string>BE81BA8D-B6BD-4EF5-AEB5-366932ED3E11</string>
+</dict>
+</plist>

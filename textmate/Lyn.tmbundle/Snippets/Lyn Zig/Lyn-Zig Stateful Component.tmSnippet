@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Stateful Component</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zscomp</string>
+  <key>content</key>
+  <string>pub fn ${1:Counter}() lyn.Node {
+    var ${2:count} = lyn.state(${3:0});
+
+    return (
+        &lt;div class=&quot;${4:counter}&quot;&gt;
+            &lt;p&gt;{${2:count}}&lt;/p&gt;
+            &lt;button type=&quot;button&quot; onClick={() =&gt; ${2:count} += 1}&gt;${0:+1}&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>8E518AD5-0E41-42C5-AEC1-EC75E0F16C4F</string>
+</dict>
+</plist>

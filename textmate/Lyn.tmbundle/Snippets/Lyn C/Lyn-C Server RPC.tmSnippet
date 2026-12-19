@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Server RPC</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>crpc</string>
+  <key>content</key>
+  <string>// @Server
+LynVal *${1:save_item}(const LynVal *args) {
+    const char *name = lyn_as_str(lyn_arr_get(args, 0), &quot;&quot;);
+    ${0:return lyn_p(lyn_obj());}
+}</string>
+  <key>uuid</key>
+  <string>D2C51A85-52FF-423F-A27F-7C0734477479</string>
+</dict>
+</plist>

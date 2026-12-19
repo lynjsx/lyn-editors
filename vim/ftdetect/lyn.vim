@@ -1,0 +1,21 @@
+" Made by scripts/build.mjs
+autocmd BufNewFile,BufRead *.lyn setfiletype lyn
+autocmd BufNewFile,BufRead *.lyng setfiletype lyng
+autocmd BufNewFile,BufRead *.lynr setfiletype lynr
+autocmd BufNewFile,BufRead *.lynp setfiletype lynp
+autocmd BufNewFile,BufRead *.lynpy setfiletype lynpy
+autocmd BufNewFile,BufRead *.lynj setfiletype lynj
+autocmd BufNewFile,BufRead *.lyncs setfiletype lyncs
+autocmd BufNewFile,BufRead *.lynl setfiletype lynl
+autocmd BufNewFile,BufRead *.lynz setfiletype lynz
+autocmd BufNewFile,BufRead *.lynrs setfiletype lynrs
+autocmd BufNewFile,BufRead *.lynd setfiletype lynd
+autocmd BufNewFile,BufRead *.lynx setfiletype lynelixir
+autocmd BufNewFile,BufRead *.lyne setfiletype lyne
+autocmd BufNewFile,BufRead *.lyno setfiletype lyno
+autocmd BufNewFile,BufRead *.lyncb setfiletype lyncb
+autocmd BufNewFile,BufRead *.lyns setfiletype lyns
+autocmd BufNewFile,BufRead *.lynt setfiletype lynt
+autocmd BufNewFile,BufRead *.lyngl setfiletype lyngl
+autocmd BufNewFile,BufRead *.lync setfiletype lync
+autocmd BufNewFile,BufRead *.lyncpp setfiletype lyncpp

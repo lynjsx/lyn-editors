@@ -1,0 +1,30 @@
+# Made by scripts/build.mjs
+filetype: lynp
+
+detect:
+    filename: '\.lynp$'
+
+rules:
+    - statement: '\b(admin|and|auth|bless|catch|cmp|default|defined|delete|die|do|each|else|elsif|eq|eval|exists|finally|for|foreach|ge|given|grep|gt|if|join|keys|last|le|length|local|lt|map|middleware|my|ne|next|no|not|or|our|package|permission|pop|push|rate_limit|redo|ref|require|return|route|scalar|service|shift|sort|splice|split|state|sub|substr|try|unless|unshift|until|use|values|warn|when|while|xor)\b'
+    - constant: '\b(false|true|undef)\b'
+    - identifier: '\b(call|config|context|csrf_field|csrf_token|dispatch|env|isAllowed|is_allowed|job_progress|live|live_notify|navigate|raw_html|redirect|use_state|validate|z_index|z_index_configure|z_index_css_vars|z_index_current|z_index_next|z_index_release)\b'
+    - preproc: '[$@%]+[A-Za-z_][A-Za-z0-9_]*'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string: '(^|[\s(\[{=,:?>|&])''([^''\\]|\\.)*'''
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '#'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []

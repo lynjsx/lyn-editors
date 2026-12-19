@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Lua Live</string>
+  <key>scope</key>
+  <string>source.lynl</string>
+  <key>tabTrigger</key>
+  <string>lualive</string>
+  <key>content</key>
+  <string>local ${1:snap} = live(${0:get_items()})</string>
+  <key>uuid</key>
+  <string>1A4996CD-12FF-4237-A27F-7C4FB40FFC3D</string>
+</dict>
+</plist>

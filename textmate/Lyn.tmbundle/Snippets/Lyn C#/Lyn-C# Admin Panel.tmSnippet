@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C# Admin Panel</string>
+  <key>scope</key>
+  <string>source.lyncs</string>
+  <key>tabTrigger</key>
+  <string>csadmin</string>
+  <key>content</key>
+  <string>/// &lt;summary&gt;${1:Admin panel description.}&lt;/summary&gt;
+[Admin(Group = &quot;${2:Dashboard}&quot;, Type = AdminType.${3:Table}, Title = &quot;${4:Overview}&quot;, Order = ${5:10})]
+public ${6:Dict} ${7:adminItems}() {
+    ${0:return dict(&quot;items&quot;, list());}
+}</string>
+  <key>uuid</key>
+  <string>40D5801D-4843-4003-A04B-041708930CA7</string>
+</dict>
+</plist>

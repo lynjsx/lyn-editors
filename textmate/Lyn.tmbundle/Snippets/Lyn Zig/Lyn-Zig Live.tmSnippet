@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Zig Live</string>
+  <key>scope</key>
+  <string>source.lynz</string>
+  <key>tabTrigger</key>
+  <string>zlive</string>
+  <key>content</key>
+  <string>var ${1:items} = lyn.live(${0:listItems()});</string>
+  <key>uuid</key>
+  <string>3E613A6D-3617-4A1B-AE1F-58A3DC275055</string>
+</dict>
+</plist>

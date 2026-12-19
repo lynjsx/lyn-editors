@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C# Permission</string>
+  <key>scope</key>
+  <string>source.lyncs</string>
+  <key>tabTrigger</key>
+  <string>csperm</string>
+  <key>content</key>
+  <string>[Permission(&quot;${1:items.manage}&quot;, Label = &quot;${2:Manage Items}&quot;, Group = &quot;${3:Items}&quot;)]
+public ${4:Dict} ${5:manageItem}(${6}) {
+    ${0:return dict(&quot;ok&quot;, true);}
+}</string>
+  <key>uuid</key>
+  <string>4E5D0E9D-46C5-42C9-AECD-64B168BDE487</string>
+</dict>
+</plist>

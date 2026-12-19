@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-OCaml Stateful Component</string>
+  <key>scope</key>
+  <string>source.lyno</string>
+  <key>tabTrigger</key>
+  <string>oscomp</string>
+  <key>content</key>
+  <string>let ${1:Counter} () =
+  let ${2:count} = state(${3:0}) in
+  &lt;div class=&quot;${4:counter}&quot;&gt;
+    &lt;p&gt;{${2:count}}&lt;/p&gt;
+    &lt;button type=&quot;button&quot; onClick={fun _ -&gt; ${2:count} := ${2:count} + 1}&gt;${0:+1}&lt;/button&gt;
+  &lt;/div&gt;</string>
+  <key>uuid</key>
+  <string>52C59A85-D2FF-423F-A27F-7C0734477479</string>
+</dict>
+</plist>

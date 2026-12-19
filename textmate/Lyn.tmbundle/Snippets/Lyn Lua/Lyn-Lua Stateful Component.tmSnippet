@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Lua Stateful Component</string>
+  <key>scope</key>
+  <string>source.lynl</string>
+  <key>tabTrigger</key>
+  <string>luascomp</string>
+  <key>content</key>
+  <string>function ${1:Counter}(${2:initial})
+  local ${3:count} = tonumber(${2:initial}) or 0
+
+  return (
+    &lt;div class=&quot;${4:counter}&quot;&gt;
+      &lt;p&gt;{${3:count}}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={function() ${3:count} = ${3:count} + 1 end}&gt;${0:+1}&lt;/button&gt;
+    &lt;/div&gt;
+  )
+end</string>
+  <key>uuid</key>
+  <string>62B16635-E2A5-42ED-AAAD-881D405580A3</string>
+</dict>
+</plist>

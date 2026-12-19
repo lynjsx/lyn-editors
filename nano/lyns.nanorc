@@ -1,0 +1,18 @@
+## Made by scripts/build.mjs
+syntax "lyns" "\.lyns$"
+comment "//"
+
+color brightmagenta "\<[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\>"
+color brightblue "\<(Admin|Middleware|NoLayout|Permission|Public|RateLimit|Route|Scheduled|Self|Server|Service|as|async|await|break|case|catch|class|continue|default|defer|deinit|do|else|enum|extension|fallthrough|fileprivate|final|for|func|guard|if|import|in|init|inout|internal|is|lazy)\>"
+color brightblue "\<(let|mutating|nonmutating|open|override|private|protocol|public|repeat|rethrows|return|self|static|struct|subscript|super|switch|throw|throws|try|typealias|unowned|var|weak|where|while)\>"
+color green "\<(Any|Array|Auth|Bool|Data|Date|Db|Dictionary|Double|Error|Event|Float|Int|Int64|LynNode|LynRequest|LynResponse|Model|Optional|Page|Permissions|Result|Schema|Session|Set|String|URL|UploadedFile|Void)\>"
+color magenta "\<(false|nil|true)\>"
+color cyan "\<(Cache|Mail|Mesh|Queue|Schedule|Storage|Validator|call|can|check|context|dispatch|head|isAllowed|is_allowed|jobProgress|live|liveChannel|navigate|query|rawHtml|redirect|state|status|table|title|user|zIndex|zIndexCurrent|zIndexNext|zIndexRelease)\>"
+color brightyellow "@+[A-Za-z_][A-Za-z0-9_.]*"
+color brightcyan "[[:space:]][A-Za-z][A-Za-z0-9_:-]*="
+color blue "</?[a-z][A-Za-z0-9_-]*|/?>"
+color brightgreen "</?[A-Z][A-Za-z0-9_.:-]*"
+color yellow ""([^"\]|\\.)*""
+color yellow start="""""" end=""""""
+color brightblack "//.*"
+color brightblack start="/\*" end="\*/"

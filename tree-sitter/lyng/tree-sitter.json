@@ -1,0 +1,22 @@
+{
+  "grammars": [
+    {
+      "name": "lyng",
+      "scope": "source.lyng",
+      "path": ".",
+      "file-types": [
+        "lyng"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Lyn Go grammar",
+    "links": {
+      "repository": "https://github.com/lynjsx/lyn-editors"
+    }
+  },
+  "bindings": {}
+}

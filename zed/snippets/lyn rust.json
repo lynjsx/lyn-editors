@@ -1,0 +1,94 @@
+{
+  "Lyn-Rust Component": {
+    "prefix": "rscomp",
+    "body": [
+      "pub fn ${1:MyComponent}(${2:title: &str}) -> Node {",
+      "    return (",
+      "        <div class=\"${3:card}\">",
+      "            ${0:<h2>{title}</h2>}",
+      "        </div>",
+      "    );",
+      "}"
+    ],
+    "description": "Create a capitalized Lyn-Rust (.lynrs) component"
+  },
+  "Lyn-Rust Stateful Component": {
+    "prefix": "rsscomp",
+    "body": [
+      "pub fn ${1:Counter}() -> Node {",
+      "    let mut ${2:count} = state(${3:0});",
+      "",
+      "    return (",
+      "        <div class=\"${4:counter}\">",
+      "            <p>{${2:count}}</p>",
+      "            <button type=\"button\" onClick={|| ${2:count} += 1}>${0:+1}</button>",
+      "        </div>",
+      "    );",
+      "}"
+    ],
+    "description": "Create a stateful reactive Lyn-Rust island component"
+  },
+  "Lyn-Rust Page": {
+    "prefix": "rspage",
+    "body": [
+      "#[route(\"GET\", \"/${1:path}\")]",
+      "pub fn ${2:PageName}(req: &Request) -> Node {",
+      "    Page::title(\"${2:PageName}\");",
+      "    let mut ${3:count} = state(${4:0});",
+      "    return (",
+      "        <main>",
+      "            <h1>${2:PageName}</h1>",
+      "            <button type=\"button\" onClick={|| ${3:count} += 1}>Count: {${3:count}}</button>",
+      "        </main>",
+      "    );",
+      "}"
+    ],
+    "description": "Create a Lyn-Rust page component with #[route]"
+  },
+  "Lyn-Rust State": {
+    "prefix": "rsstate",
+    "body": ["let mut ${1:value} = state(${0:0});"],
+    "description": "Declare reactive state in .lynrs"
+  },
+  "Lyn-Rust Context": {
+    "prefix": "rsctx",
+    "body": ["let mut ${1:shared} = context(\"${2:key}\", ${0:\"\"});"],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-Rust Live": {
+    "prefix": "rslive",
+    "body": ["let mut ${1:items} = live(\"${2:channel}\", ${0:load_items(req)});"],
+    "description": "Subscribe component state to realtime live() updates"
+  },
+  "Lyn-Rust Call": {
+    "prefix": "rscall",
+    "body": ["let ${1:action} = call(\"${2:/api/items}\", \"${3|POST,GET,PUT,DELETE|}\");"],
+    "description": "Reactive call() fetch/RPC wrapper"
+  },
+  "Lyn-Rust Route Endpoint": {
+    "prefix": "rsroute",
+    "body": [
+      "#[route(\"${1|GET,POST,PUT,PATCH,DELETE|}\", \"/api/${2:items}\")]",
+      "pub fn ${3:list_items}(req: &Request) -> Result<Value, String> {",
+      "    ${0:Ok(json!({\"ok\": true}))}",
+      "}"
+    ],
+    "description": "Create a JSON endpoint with #[route]"
+  },
+  "Lyn-Rust Admin Panel": {
+    "prefix": "rsadmin",
+    "body": [
+      "#[route(\"${1|GET,POST|}\", \"/api/admin/${2:items}\")]",
+      "#[admin(group = \"${3:Operations}\", kind = \"${4|table,stats,chart,log,detail,form,import,action,custom|}\", title = \"${5:Panel Title}\")]",
+      "pub fn ${6:admin_items}(req: &Request) -> Result<Value, String> {",
+      "    ${0:Ok(json!({\"ok\": true}))}",
+      "}"
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin"
+  },
+  "Lyn-Rust Permission": {
+    "prefix": "rsperm",
+    "body": ["#[permission(\"${1:resource.action}\", label = \"${2:Label}\", group = \"${3:Group}\")]"],
+    "description": "Declare a granular RBAC permission attribute"
+  }
+}

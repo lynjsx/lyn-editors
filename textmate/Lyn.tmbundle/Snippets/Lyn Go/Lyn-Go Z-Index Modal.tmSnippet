@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Z-Index Modal</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lmodal</string>
+  <key>content</key>
+  <string>${1:modalZ} := lyn.State(0)
+
+{${1:modalZ} &gt; 0 ? (
+	&lt;div style={&quot;position:fixed; inset:0; background:rgba(15,23,42,0.55); display:flex; align-items:center; justify-content:center; z-index:&quot; + lyn.Str(lyn.ZIndex(&quot;overlay&quot;))}&gt;
+		&lt;div class=&quot;card&quot; style={&quot;max-width:480px; width:100%; z-index:&quot; + lyn.Str(${1:modalZ})}&gt;
+			${0:&lt;h3&gt;Modal Title&lt;/h3&gt;}
+			&lt;button type=&quot;button&quot; onClick={() =&gt; { lyn.ZIndexRelease(&quot;modal&quot;, ${1:modalZ}); ${1:modalZ} = 0 }}&gt;Close&lt;/button&gt;
+		&lt;/div&gt;
+	&lt;/div&gt;
+) : nil}</string>
+  <key>uuid</key>
+  <string>0AD186DD-0245-4EC1-AA4D-A4392035AC87</string>
+</dict>
+</plist>

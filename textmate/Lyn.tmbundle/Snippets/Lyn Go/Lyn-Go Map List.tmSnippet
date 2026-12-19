@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Map List</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lmap</string>
+  <key>content</key>
+  <string>{lyn.Map(${1:items}, func(${2:item} ${3:Item}) lyn.Node {
+	return (
+		&lt;li key={${2:item}.${4:ID}}&gt;${0:{${2:item}.Name}}&lt;/li&gt;
+	)
+})}</string>
+  <key>uuid</key>
+  <string>CC550415-4C4F-4407-ACCF-44DBC05FC4E7</string>
+</dict>
+</plist>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>eroute</string>
+  <key>content</key>
+  <string>-route({&lt;&lt;&quot;${1:GET}&quot;&gt;&gt;, &lt;&lt;&quot;/api/${2:items}&quot;&gt;&gt;}).
+${3:list_items}(_Req) -&gt;
+    ${0:#{&lt;&lt;&quot;ok&quot;&gt;&gt; =&gt; true}}.</string>
+  <key>uuid</key>
+  <string>FAC17645-7AF1-4E75-AA71-3E61F6A1BE95</string>
+</dict>
+</plist>

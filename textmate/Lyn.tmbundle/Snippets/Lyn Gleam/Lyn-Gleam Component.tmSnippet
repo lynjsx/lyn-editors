@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Gleam Component</string>
+  <key>scope</key>
+  <string>source.lyngl</string>
+  <key>tabTrigger</key>
+  <string>glcomp</string>
+  <key>content</key>
+  <string>pub fn ${1:MyComponent}(${2:title}) {
+  return (
+    &lt;div class=&quot;${3:card}&quot;&gt;
+      ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+    &lt;/div&gt;
+  )
+}</string>
+  <key>uuid</key>
+  <string>92C11ECD-9A77-4AB7-AAF7-F4C7340774BD</string>
+</dict>
+</plist>

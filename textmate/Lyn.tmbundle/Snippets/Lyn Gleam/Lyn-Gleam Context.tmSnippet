@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Gleam Context</string>
+  <key>scope</key>
+  <string>source.lyngl</string>
+  <key>tabTrigger</key>
+  <string>glctx</string>
+  <key>content</key>
+  <string>let ${1:shared} = context(&quot;${2:key}&quot;, ${0:&quot;&quot;})</string>
+  <key>uuid</key>
+  <string>5201560D-5A3F-4AF7-AABF-348FFCCFB475</string>
+</dict>
+</plist>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rails Live</string>
+  <key>scope</key>
+  <string>source.lynr</string>
+  <key>tabTrigger</key>
+  <string>rlive</string>
+  <key>content</key>
+  <string>${1:items} = live(&quot;${2:items}&quot;, ${0:list_items()})</string>
+  <key>uuid</key>
+  <string>82D90E5D-8A4D-4641-A245-AC31A03DA487</string>
+</dict>
+</plist>

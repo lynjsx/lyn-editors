@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Background Job</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>cjob</string>
+  <key>content</key>
+  <string>// @Job(&quot;${1:export_csv}&quot;)
+LynVal *job_${1:export_csv}(LynReqCtx *rc, const LynVal *payload, int64_t job_id, const char *lease) {
+    (void)rc;
+    queue_progress(job_id, lease, 100, &quot;Done&quot;);
+    ${0:return lyn_obj();}
+}</string>
+  <key>uuid</key>
+  <string>8251865D-8AC5-46C9-A2CD-2C3920352487</string>
+</dict>
+</plist>

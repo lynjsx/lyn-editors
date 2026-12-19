@@ -1,0 +1,22 @@
+{
+  "grammars": [
+    {
+      "name": "lyngl",
+      "scope": "source.lyngl",
+      "path": ".",
+      "file-types": [
+        "lyngl"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Lyn Gleam grammar",
+    "links": {
+      "repository": "https://github.com/lynjsx/lyn-editors"
+    }
+  },
+  "bindings": {}
+}

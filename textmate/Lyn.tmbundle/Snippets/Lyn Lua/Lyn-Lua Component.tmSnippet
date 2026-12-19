@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Lua Component</string>
+  <key>scope</key>
+  <string>source.lynl</string>
+  <key>tabTrigger</key>
+  <string>luacomp</string>
+  <key>content</key>
+  <string>function ${1:MyComponent}(${2:title})
+  return (
+    &lt;div class=&quot;${3:card}&quot;&gt;
+      ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+    &lt;/div&gt;
+  )
+end</string>
+  <key>uuid</key>
+  <string>C055009D-C8C3-4447-A843-40538813C06F</string>
+</dict>
+</plist>

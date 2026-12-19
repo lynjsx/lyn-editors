@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-COBOL Context Variable</string>
+  <key>scope</key>
+  <string>source.lyncb</string>
+  <key>tabTrigger</key>
+  <string>cbctx</string>
+  <key>content</key>
+  <string>       01 WS-${1:SHARED}          PIC X(${2:256}) VALUE &quot;${0}&quot; IS CONTEXT.</string>
+  <key>uuid</key>
+  <string>60316C3D-68AF-4C2B-A0A7-68BFA87F6003</string>
+</dict>
+</plist>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C# Component</string>
+  <key>scope</key>
+  <string>source.lyncs</string>
+  <key>tabTrigger</key>
+  <string>cscomp</string>
+  <key>content</key>
+  <string>public LynNode ${1:MyComponent}(${2:string title = &quot;Hello&quot;}) {
+    return (
+        &lt;div class=&quot;${3:card}&quot;&gt;
+            ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+        &lt;/div&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>243928BD-2CA7-4467-AC27-E8F36C7768CB</string>
+</dict>
+</plist>

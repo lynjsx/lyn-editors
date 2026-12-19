@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Tcl Permission</string>
+  <key>scope</key>
+  <string>source.lynt</string>
+  <key>tabTrigger</key>
+  <string>tperm</string>
+  <key>content</key>
+  <string># @Permission(&quot;${1:items.manage}&quot;)</string>
+  <key>uuid</key>
+  <string>36293225-B6DB-425F-A65B-14A718AB94DD</string>
+</dict>
+</plist>

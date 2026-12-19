@@ -1,0 +1,86 @@
+{
+  "Lyn-Elixir Component": {
+    "prefix": "xcomp",
+    "body": [
+      "def ${1:MyComponent}(${2:title}) do",
+      "  <div class=\"${3:card}\">",
+      "    ${0:<h2>{title}</h2>}",
+      "  </div>",
+      "end"
+    ],
+    "description": "Create a capitalized Lyn-Elixir (.lynx) component"
+  },
+  "Lyn-Elixir Stateful Component": {
+    "prefix": "xscomp",
+    "body": [
+      "def ${1:Counter}() do",
+      "  ${2:count} = state(${3:0})",
+      "",
+      "  <div class=\"${4:counter}\">",
+      "    <p>{${2:count}}</p>",
+      "    <button type=\"button\" onClick={fn -> ${2:count} = ${2:count} + 1 end}>${0:+1}</button>",
+      "  </div>",
+      "end"
+    ],
+    "description": "Create a stateful reactive .lynx island component"
+  },
+  "Lyn-Elixir Page": {
+    "prefix": "xpage",
+    "body": [
+      "@route \"/${1:path}\"",
+      "def ${2:Index}() do",
+      "  Page.title(\"${2:Index}\")",
+      "  <main>",
+      "    <h1>${0:Welcome to Lyn-Elixir}</h1>",
+      "  </main>",
+      "end"
+    ],
+    "description": "Create a Lyn-Elixir page with @route"
+  },
+  "Lyn-Elixir State": {
+    "prefix": "xstate",
+    "body": ["${1:value} = state(${0:0})"],
+    "description": "Declare reactive state in .lynx"
+  },
+  "Lyn-Elixir Context": {
+    "prefix": "xctx",
+    "body": ["${1:shared} = context(\"${2:key}\", ${0:\"\"})"],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-Elixir Live": {
+    "prefix": "xlive",
+    "body": ["${1:items} = live(\"${2:channel}\", ${0:load_items()})"],
+    "description": "Subscribe component state to realtime live() updates"
+  },
+  "Lyn-Elixir Call": {
+    "prefix": "xcall",
+    "body": ["${1:action} = call(\"${2:/api/items}\", method: \"${3|POST,GET,PUT,DELETE|}\")"],
+    "description": "Reactive call() fetch/RPC wrapper"
+  },
+  "Lyn-Elixir Route Endpoint": {
+    "prefix": "xroute",
+    "body": [
+      "@route \"/api/${1:items}\", method: \"${2|GET,POST,PUT,PATCH,DELETE|}\"",
+      "def ${3:list_items}() do",
+      "  ${0:%{\"ok\" => true}}",
+      "end"
+    ],
+    "description": "Create a JSON endpoint with @route"
+  },
+  "Lyn-Elixir Admin Panel": {
+    "prefix": "xadmin",
+    "body": [
+      "@route \"/api/admin/${1:items}\"",
+      "@admin group: \"${2:Dashboard}\", type: :${3|table,stats,chart,log,detail,form,action,import,toggle|}, title: \"${4:Items}\"",
+      "def admin_${1:items}() do",
+      "  ${0:db(\"${1:items}\") |> Query.order_by(\"id\", \"DESC\") |> Query.get()}",
+      "end"
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin with @admin"
+  },
+  "Lyn-Elixir Permission": {
+    "prefix": "xperm",
+    "body": ["@permission \"${1:items.manage}\", label: \"${2:Manage Items}\", group: \"${3:Items}\""],
+    "description": "Declare a granular RBAC permission attribute"
+  }
+}

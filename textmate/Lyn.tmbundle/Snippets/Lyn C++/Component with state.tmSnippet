@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Component with state</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>lscomp</string>
+  <key>content</key>
+  <string>lyn::Node ${1:Counter}() {
+    auto ${2:count} = lyn::state(${3:0});
+    return &lt;button type=&quot;button&quot; onClick={[&amp;]{ ${2:count}++; }}&gt;{${2:count}}$0&lt;/button&gt;;
+}</string>
+  <key>uuid</key>
+  <string>AE71AA7D-A669-4629-A6E9-0899C85988AB</string>
+</dict>
+</plist>

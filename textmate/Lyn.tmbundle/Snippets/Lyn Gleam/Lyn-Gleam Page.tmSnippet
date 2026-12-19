@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Gleam Page</string>
+  <key>scope</key>
+  <string>source.lyngl</string>
+  <key>tabTrigger</key>
+  <string>glpage</string>
+  <key>content</key>
+  <string>// @Route(&quot;/${1:path}&quot;)
+pub fn ${2:PageName}() {
+  Page.title(&quot;${2:PageName}&quot;)
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;${0:Welcome to Lyn-Gleam}&lt;/h1&gt;
+    &lt;/main&gt;
+  )
+}</string>
+  <key>uuid</key>
+  <string>D2651AAD-DA1D-4E99-AA9D-DA4D1A8D5A3D</string>
+</dict>
+</plist>

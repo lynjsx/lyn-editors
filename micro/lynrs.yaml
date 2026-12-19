@@ -1,0 +1,38 @@
+# Made by scripts/build.mjs
+filetype: lynrs
+
+detect:
+    filename: '\.lynrs$'
+
+rules:
+    - statement: '\b(Self|admin|as|async|auth|await|box|break|const|continue|crate|dyn|else|enum|extern|fn|for|if|impl|in|let|loop|match|middleware|mod|move|mut|permission|pub|rate_limit|ratelimit|ref|return|route|scheduled|self|server|service|static|struct|super|trait|type|unsafe|use|where|while|yield)\b'
+    - type: '\b(Arc|Auth|BTreeMap|Box|Cow|Db|Event|HashMap|Node|Option|Page|Permissions|Rc|Request|Response|Result|Session|String|UploadedFile|Vec|bool|char|f32|f64|i128|i16|i32|i64|i8|isize|str|u128|u16|u32|u64|u8|usize)\b'
+    - constant: '\b(Err|None|Ok|Some|false|true)\b'
+    - identifier: '\b(Cache|Mail|Mesh|Queue|Schedule|Storage|call|can|check|context|dispatch|head|isAllowed|is_allowed|job_progress|live|live_channel|live_notify|navigate|push|query|raw_html|redirect|state|status|table|title|user|z_index|z_index_current|z_index_next|z_index_release)\b'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string: '''([^''\\]|\\.[^'']{0,8})'''
+    - constant.string:
+        start: 'r#"'
+        end: '"#'
+        rules: []
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '\/\*'
+        end: '\*\/'
+        rules: []
+    - comment:
+        start: '\/\/'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Stateful Component</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pscomp</string>
+  <key>content</key>
+  <string>function ${1:Counter}(${2:int \$initial = 0}): mixed
+{
+	\$${3:count} = state(${4:\$initial});
+
+	return (
+		&lt;div class=&quot;${5:counter}&quot;&gt;
+			&lt;p&gt;{\$${3:count}}&lt;/p&gt;
+			&lt;button type=&quot;button&quot; onClick={() =&gt; \$${3:count}++}&gt;${0:+1}&lt;/button&gt;
+		&lt;/div&gt;
+	);
+}</string>
+  <key>uuid</key>
+  <string>B6813A8D-BEB5-4E7D-A6BD-B6E9B2E5BE91</string>
+</dict>
+</plist>

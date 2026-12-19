@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- Made by scripts/build.mjs -->
+<language name="Lyn Rust" section="Sources" version="1" kateversion="5.79" extensions="*.lynrs" license="MIT" author="Lyn">
+  <highlighting>
+    <list name="keyword">
+        <item>Self</item>
+        <item>admin</item>
+        <item>as</item>
+        <item>async</item>
+        <item>auth</item>
+        <item>await</item>
+        <item>box</item>
+        <item>break</item>
+        <item>const</item>
+        <item>continue</item>
+        <item>crate</item>
+        <item>dyn</item>
+        <item>else</item>
+        <item>enum</item>
+        <item>extern</item>
+        <item>fn</item>
+        <item>for</item>
+        <item>if</item>
+        <item>impl</item>
+        <item>in</item>
+        <item>let</item>
+        <item>loop</item>
+        <item>match</item>
+        <item>middleware</item>
+        <item>mod</item>
+        <item>move</item>
+        <item>mut</item>
+        <item>permission</item>
+        <item>pub</item>
+        <item>rate_limit</item>
+        <item>ratelimit</item>
+        <item>ref</item>
+        <item>return</item>
+        <item>route</item>
+        <item>scheduled</item>
+        <item>self</item>
+        <item>server</item>
+        <item>service</item>
+        <item>static</item>
+        <item>struct</item>
+        <item>super</item>
+        <item>trait</item>
+        <item>type</item>
+        <item>unsafe</item>
+        <item>use</item>
+        <item>where</item>
+        <item>while</item>
+        <item>yield</item>
+    </list>
+    <list name="type">
+        <item>Arc</item>
+        <item>Auth</item>
+        <item>BTreeMap</item>
+        <item>Box</item>
+        <item>Cow</item>
+        <item>Db</item>
+        <item>Event</item>
+        <item>HashMap</item>
+        <item>Node</item>
+        <item>Option</item>
+        <item>Page</item>
+        <item>Permissions</item>
+        <item>Rc</item>
+        <item>Request</item>
+        <item>Response</item>
+        <item>Result</item>
+        <item>Session</item>
+        <item>String</item>
+        <item>UploadedFile</item>
+        <item>Vec</item>
+        <item>bool</item>
+        <item>char</item>
+        <item>f32</item>
+        <item>f64</item>
+        <item>i128</item>
+        <item>i16</item>
+        <item>i32</item>
+        <item>i64</item>
+        <item>i8</item>
+        <item>isize</item>
+        <item>str</item>
+        <item>u128</item>
+        <item>u16</item>
+        <item>u32</item>
+        <item>u64</item>
+        <item>u8</item>
+        <item>usize</item>
+    </list>
+    <list name="constant">
+        <item>Err</item>
+        <item>None</item>
+        <item>Ok</item>
+        <item>Some</item>
+        <item>false</item>
+        <item>true</item>
+    </list>
+    <list name="builtin">
+        <item>Cache</item>
+        <item>Mail</item>
+        <item>Mesh</item>
+        <item>Queue</item>
+        <item>Schedule</item>
+        <item>Storage</item>
+        <item>call</item>
+        <item>can</item>
+        <item>check</item>
+        <item>context</item>
+        <item>dispatch</item>
+        <item>head</item>
+        <item>isAllowed</item>
+        <item>is_allowed</item>
+        <item>job_progress</item>
+        <item>live</item>
+        <item>live_channel</item>
+        <item>live_notify</item>
+        <item>navigate</item>
+        <item>push</item>
+        <item>query</item>
+        <item>raw_html</item>
+        <item>redirect</item>
+        <item>state</item>
+        <item>status</item>
+        <item>table</item>
+        <item>title</item>
+        <item>user</item>
+        <item>z_index</item>
+        <item>z_index_current</item>
+        <item>z_index_next</item>
+        <item>z_index_release</item>
+    </list>
+    <contexts>
+      <context name="Code" attribute="Normal Text" lineEndContext="#stay">
+        <IncludeRules context="Common"/>
+      </context>
+      <context name="Block" attribute="Normal Text" lineEndContext="#stay">
+        <DetectChar attribute="Symbol" context="#pop" char="}"/>
+        <IncludeRules context="Common"/>
+      </context>
+      <context name="Common" attribute="Normal Text" lineEndContext="#stay">
+        <DetectSpaces/>
+        <StringDetect attribute="Comment" context="BlockComment" String="/*" beginRegion="Comment"/>
+        <StringDetect attribute="Comment" context="LineComment" String="//"/>
+        <RegExpr attribute="Tag" context="VoidTag" String="(?&lt;![A-Za-z0-9_\)\]:&lt;])&lt;(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=[\s/&gt;]|$)"/>
+        <RegExpr attribute="Tag" context="Tag" String="(?&lt;![A-Za-z0-9_\)\]:&lt;])&lt;(?!([A-Z]|class|typename|int|num|bool|double|dynamic|void|String|Object)\b)[A-Za-z][A-Za-z0-9_.:\-]*(?=[\s/&gt;]|$)" beginRegion="Element"/>
+        <RegExpr attribute="Tag" context="Children" String="(?&lt;![A-Za-z0-9_\)\]:&lt;])&lt;&gt;(?=\s*(&lt;[^&lt;]|\{|$))" beginRegion="Element"/>
+        <DetectChar attribute="Symbol" context="Block" char="{"/>
+        <RegExpr attribute="String" context="#stay" String="'(\\[^']{1,9}|[^'\\])'"/>
+        <StringDetect attribute="String" context="String0" String="r#&quot;"/>
+        <StringDetect attribute="String" context="String1" String="&quot;"/>
+        <keyword attribute="Keyword" context="#stay" String="keyword"/>
+        <keyword attribute="Type" context="#stay" String="type"/>
+        <keyword attribute="Constant" context="#stay" String="constant"/>
+        <keyword attribute="Builtin" context="#stay" String="builtin"/>
+        <RegExpr attribute="Directive" context="#stay" String="@+[A-Za-z_][A-Za-z0-9_.]*"/>
+        <RegExpr attribute="Number" context="#stay" String="\b[0-9][A-Za-z0-9_]*(\.[0-9]+)?"/>
+        <DetectIdentifier/>
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop">
+        <RegExpr attribute="Directive" context="#stay" String="(@|lyn:)[A-Za-z]+"/>
+      </context>
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <StringDetect attribute="Comment" context="#pop" String="*/" endRegion="Comment"/>
+      </context>
+      <context name="String0" attribute="String" lineEndContext="#stay">
+        <StringDetect attribute="String" context="#pop" String="&quot;#"/>
+      </context>
+      <context name="String1" attribute="String" lineEndContext="#stay">
+        <HlCStringChar attribute="Escape" context="#stay"/>
+        <RegExpr attribute="String" context="#stay" String="\\."/>
+        <StringDetect attribute="String" context="#pop" String="&quot;"/>
+      </context>
+      <context name="Tag" attribute="Normal Text" lineEndContext="#stay">
+        <StringDetect attribute="Tag" context="#pop" String="/&gt;" endRegion="Element"/>
+        <DetectChar attribute="Tag" context="#pop!Children" char="&gt;"/>
+        <IncludeRules context="Attributes"/>
+      </context>
+      <context name="VoidTag" attribute="Normal Text" lineEndContext="#stay">
+        <RegExpr attribute="Tag" context="#pop" String="/?&gt;"/>
+        <IncludeRules context="Attributes"/>
+      </context>
+      <context name="Attributes" attribute="Normal Text" lineEndContext="#stay">
+        <DetectChar attribute="Symbol" context="Block" char="{"/>
+        <DetectChar attribute="String" context="DoubleQuoted" char="&quot;"/>
+        <DetectChar attribute="String" context="SingleQuoted" char="'"/>
+        <RegExpr attribute="Event" context="#stay" String="on[A-Z][A-Za-z]*"/>
+        <RegExpr attribute="Attribute" context="#stay" String="[A-Za-z_@:][A-Za-z0-9_:.@\-]*"/>
+      </context>
+      <context name="DoubleQuoted" attribute="String" lineEndContext="#stay">
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context name="SingleQuoted" attribute="String" lineEndContext="#stay">
+        <DetectChar attribute="String" context="#pop" char="'"/>
+      </context>
+      <context name="Children" attribute="Normal Text" lineEndContext="#stay">
+        <RegExpr attribute="Tag" context="#pop" String="&lt;/([A-Za-z][A-Za-z0-9_.:\-]*)?\s*&gt;" endRegion="Element"/>
+        <StringDetect attribute="Comment" context="HtmlComment" String="&lt;!--"/>
+        <RegExpr attribute="Tag" context="VoidTag" String="&lt;(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=[\s/&gt;]|$)"/>
+        <RegExpr attribute="Tag" context="Tag" String="&lt;[A-Za-z][A-Za-z0-9_.:\-]*" beginRegion="Element"/>
+        <StringDetect attribute="Tag" context="Children" String="&lt;&gt;" beginRegion="Element"/>
+        <DetectChar attribute="Symbol" context="Block" char="{"/>
+      </context>
+      <context name="HtmlComment" attribute="Comment" lineEndContext="#stay">
+        <StringDetect attribute="Comment" context="#pop" String="--&gt;"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Type" defStyleNum="dsDataType"/>
+      <itemData name="Constant" defStyleNum="dsConstant"/>
+      <itemData name="Builtin" defStyleNum="dsBuiltIn"/>
+      <itemData name="Variable" defStyleNum="dsVariable"/>
+      <itemData name="Directive" defStyleNum="dsAttribute"/>
+      <itemData name="Number" defStyleNum="dsDecVal"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Escape" defStyleNum="dsSpecialChar"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+      <itemData name="Symbol" defStyleNum="dsOperator"/>
+      <itemData name="Tag" defStyleNum="dsFunction"/>
+      <itemData name="Attribute" defStyleNum="dsOthers"/>
+      <itemData name="Event" defStyleNum="dsAttribute"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="//"/>
+      <comment name="multiLine" start="/*" end="*/"/>
+    </comments>
+    <keywords casesensitive="1"/>
+  </general>
+</language>

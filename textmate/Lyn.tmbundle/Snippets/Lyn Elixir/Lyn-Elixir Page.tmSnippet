@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Elixir Page</string>
+  <key>scope</key>
+  <string>source.lynx</string>
+  <key>tabTrigger</key>
+  <string>xpage</string>
+  <key>content</key>
+  <string>@route &quot;/${1:path}&quot;
+def ${2:Index}() do
+  Page.title(&quot;${2:Index}&quot;)
+  &lt;main&gt;
+    &lt;h1&gt;${0:Welcome to Lyn-Elixir}&lt;/h1&gt;
+  &lt;/main&gt;
+end</string>
+  <key>uuid</key>
+  <string>92A552ED-9ADD-4295-AA5D-12819E8D9271</string>
+</dict>
+</plist>

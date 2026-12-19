@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-OCaml Page</string>
+  <key>scope</key>
+  <string>source.lyno</string>
+  <key>tabTrigger</key>
+  <string>opage</string>
+  <key>content</key>
+  <string>let[@route &quot;GET&quot;, &quot;/${1:path}&quot;] ${2:PageName} () =
+  let ${3:count} = state(${4:0}) in
+  &lt;main&gt;
+    &lt;h1&gt;${2:PageName}&lt;/h1&gt;
+    &lt;button type=&quot;button&quot; onClick={fun _ -&gt; ${3:count} := ${3:count} + 1}&gt;Count: {${3:count}}&lt;/button&gt;
+  &lt;/main&gt;</string>
+  <key>uuid</key>
+  <string>1A45D20D-12FB-423B-AAF3-F04330837039</string>
+</dict>
+</plist>

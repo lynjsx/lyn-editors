@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Java Live</string>
+  <key>scope</key>
+  <string>source.lynj</string>
+  <key>tabTrigger</key>
+  <string>jlive</string>
+  <key>content</key>
+  <string>List&lt;Map&lt;String, Object&gt;&gt; ${1:items} = live(&quot;${2:items}&quot;, ${0:listItems()});</string>
+  <key>uuid</key>
+  <string>FAC976C5-7AF1-4EFD-AA71-BEE17EA13E15</string>
+</dict>
+</plist>

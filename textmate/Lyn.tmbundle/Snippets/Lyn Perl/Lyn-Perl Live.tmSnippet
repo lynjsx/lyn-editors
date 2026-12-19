@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Perl Live</string>
+  <key>scope</key>
+  <string>source.lynp</string>
+  <key>tabTrigger</key>
+  <string>pllive</string>
+  <key>content</key>
+  <string>my \$${1:items} = live('${2:items}', ${0:list_items()});</string>
+  <key>uuid</key>
+  <string>881DC05D-8003-40CB-A80B-44DFC0D34C6F</string>
+</dict>
+</plist>

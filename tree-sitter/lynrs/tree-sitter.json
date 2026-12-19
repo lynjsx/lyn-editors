@@ -1,0 +1,22 @@
+{
+  "grammars": [
+    {
+      "name": "lynrs",
+      "scope": "source.lynrs",
+      "path": ".",
+      "file-types": [
+        "lynrs"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Lyn Rust grammar",
+    "links": {
+      "repository": "https://github.com/lynjsx/lyn-editors"
+    }
+  },
+  "bindings": {}
+}

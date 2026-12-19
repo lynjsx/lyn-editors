@@ -1,0 +1,65 @@
+{
+  "scope": "source.lynx",
+  "completions": [
+    {
+      "trigger": "xcomp",
+      "contents": "def ${1:MyComponent}(${2:title}) do\n  <div class=\"${3:card}\">\n    ${0:<h2>{title}</h2>}\n  </div>\nend",
+      "details": "Create a capitalized Lyn-Elixir (.lynx) component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xscomp",
+      "contents": "def ${1:Counter}() do\n  ${2:count} = state(${3:0})\n\n  <div class=\"${4:counter}\">\n    <p>{${2:count}}</p>\n    <button type=\"button\" onClick={fn -> ${2:count} = ${2:count} + 1 end}>${0:+1}</button>\n  </div>\nend",
+      "details": "Create a stateful reactive .lynx island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xpage",
+      "contents": "@route \"/${1:path}\"\ndef ${2:Index}() do\n  Page.title(\"${2:Index}\")\n  <main>\n    <h1>${0:Welcome to Lyn-Elixir}</h1>\n  </main>\nend",
+      "details": "Create a Lyn-Elixir page with @route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xstate",
+      "contents": "${1:value} = state(${0:0})",
+      "details": "Declare reactive state in .lynx",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xctx",
+      "contents": "${1:shared} = context(\"${2:key}\", ${0:\"\"})",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xlive",
+      "contents": "${1:items} = live(\"${2:channel}\", ${0:load_items()})",
+      "details": "Subscribe component state to realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xcall",
+      "contents": "${1:action} = call(\"${2:/api/items}\", method: \"${3:POST}\")",
+      "details": "Reactive call() fetch/RPC wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xroute",
+      "contents": "@route \"/api/${1:items}\", method: \"${2:GET}\"\ndef ${3:list_items}() do\n  ${0:%{\"ok\" => true}}\nend",
+      "details": "Create a JSON endpoint with @route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xadmin",
+      "contents": "@route \"/api/admin/${1:items}\"\n@admin group: \"${2:Dashboard}\", type: :${3:table}, title: \"${4:Items}\"\ndef admin_${1:items}() do\n  ${0:db(\"${1:items}\") |> Query.order_by(\"id\", \"DESC\") |> Query.get()}\nend",
+      "details": "Expose a typed endpoint in /_lyn/admin with @admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "xperm",
+      "contents": "@permission \"${1:items.manage}\", label: \"${2:Manage Items}\", group: \"${3:Items}\"",
+      "details": "Declare a granular RBAC permission attribute",
+      "kind": "snippet"
+    }
+  ]
+}

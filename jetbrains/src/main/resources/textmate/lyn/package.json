@@ -1,0 +1,395 @@
+{
+  "name": "lyn",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "*"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "lyn",
+        "aliases": [
+          "Lyn PHP"
+        ],
+        "extensions": [
+          ".lyn"
+        ],
+        "configuration": "./lyn.configuration.json"
+      },
+      {
+        "id": "lyng",
+        "aliases": [
+          "Lyn Go"
+        ],
+        "extensions": [
+          ".lyng"
+        ],
+        "configuration": "./lyng.configuration.json"
+      },
+      {
+        "id": "lynr",
+        "aliases": [
+          "Lyn Ruby"
+        ],
+        "extensions": [
+          ".lynr"
+        ],
+        "configuration": "./lynr.configuration.json"
+      },
+      {
+        "id": "lynp",
+        "aliases": [
+          "Lyn Perl"
+        ],
+        "extensions": [
+          ".lynp"
+        ],
+        "configuration": "./lynp.configuration.json"
+      },
+      {
+        "id": "lynpy",
+        "aliases": [
+          "Lyn Python"
+        ],
+        "extensions": [
+          ".lynpy"
+        ],
+        "configuration": "./lynpy.configuration.json"
+      },
+      {
+        "id": "lynj",
+        "aliases": [
+          "Lyn Java"
+        ],
+        "extensions": [
+          ".lynj"
+        ],
+        "configuration": "./lynj.configuration.json"
+      },
+      {
+        "id": "lyncs",
+        "aliases": [
+          "Lyn C#"
+        ],
+        "extensions": [
+          ".lyncs"
+        ],
+        "configuration": "./lyncs.configuration.json"
+      },
+      {
+        "id": "lynl",
+        "aliases": [
+          "Lyn Lua"
+        ],
+        "extensions": [
+          ".lynl"
+        ],
+        "configuration": "./lynl.configuration.json"
+      },
+      {
+        "id": "lynz",
+        "aliases": [
+          "Lyn Zig"
+        ],
+        "extensions": [
+          ".lynz"
+        ],
+        "configuration": "./lynz.configuration.json"
+      },
+      {
+        "id": "lynrs",
+        "aliases": [
+          "Lyn Rust"
+        ],
+        "extensions": [
+          ".lynrs"
+        ],
+        "configuration": "./lynrs.configuration.json"
+      },
+      {
+        "id": "lynd",
+        "aliases": [
+          "Lyn Dart"
+        ],
+        "extensions": [
+          ".lynd"
+        ],
+        "configuration": "./lynd.configuration.json"
+      },
+      {
+        "id": "lynx",
+        "aliases": [
+          "Lyn Elixir"
+        ],
+        "extensions": [
+          ".lynx"
+        ],
+        "configuration": "./lynx.configuration.json"
+      },
+      {
+        "id": "lyne",
+        "aliases": [
+          "Lyn Erlang"
+        ],
+        "extensions": [
+          ".lyne"
+        ],
+        "configuration": "./lyne.configuration.json"
+      },
+      {
+        "id": "lyno",
+        "aliases": [
+          "Lyn OCaml"
+        ],
+        "extensions": [
+          ".lyno"
+        ],
+        "configuration": "./lyno.configuration.json"
+      },
+      {
+        "id": "lyncb",
+        "aliases": [
+          "Lyn COBOL"
+        ],
+        "extensions": [
+          ".lyncb"
+        ],
+        "configuration": "./lyncb.configuration.json"
+      },
+      {
+        "id": "lyns",
+        "aliases": [
+          "Lyn Swift"
+        ],
+        "extensions": [
+          ".lyns"
+        ],
+        "configuration": "./lyns.configuration.json"
+      },
+      {
+        "id": "lynt",
+        "aliases": [
+          "Lyn Tcl"
+        ],
+        "extensions": [
+          ".lynt"
+        ],
+        "configuration": "./lynt.configuration.json"
+      },
+      {
+        "id": "lyngl",
+        "aliases": [
+          "Lyn Gleam"
+        ],
+        "extensions": [
+          ".lyngl"
+        ],
+        "configuration": "./lyngl.configuration.json"
+      },
+      {
+        "id": "lync",
+        "aliases": [
+          "Lyn C"
+        ],
+        "extensions": [
+          ".lync"
+        ],
+        "configuration": "./lync.configuration.json"
+      },
+      {
+        "id": "lyncpp",
+        "aliases": [
+          "Lyn C++"
+        ],
+        "extensions": [
+          ".lyncpp"
+        ],
+        "configuration": "./lyncpp.configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lyn",
+        "scopeName": "source.lyn",
+        "path": "./syntaxes/lyn.tmLanguage.json"
+      },
+      {
+        "language": "lyng",
+        "scopeName": "source.lyng",
+        "path": "./syntaxes/lyng.tmLanguage.json"
+      },
+      {
+        "language": "lynr",
+        "scopeName": "source.lynr",
+        "path": "./syntaxes/lynr.tmLanguage.json"
+      },
+      {
+        "language": "lynp",
+        "scopeName": "source.lynp",
+        "path": "./syntaxes/lynp.tmLanguage.json"
+      },
+      {
+        "language": "lynpy",
+        "scopeName": "source.lynpy",
+        "path": "./syntaxes/lynpy.tmLanguage.json"
+      },
+      {
+        "language": "lynj",
+        "scopeName": "source.lynj",
+        "path": "./syntaxes/lynj.tmLanguage.json"
+      },
+      {
+        "language": "lyncs",
+        "scopeName": "source.lyncs",
+        "path": "./syntaxes/lyncs.tmLanguage.json"
+      },
+      {
+        "language": "lynl",
+        "scopeName": "source.lynl",
+        "path": "./syntaxes/lynl.tmLanguage.json"
+      },
+      {
+        "language": "lynz",
+        "scopeName": "source.lynz",
+        "path": "./syntaxes/lynz.tmLanguage.json"
+      },
+      {
+        "language": "lynrs",
+        "scopeName": "source.lynrs",
+        "path": "./syntaxes/lynrs.tmLanguage.json"
+      },
+      {
+        "language": "lynd",
+        "scopeName": "source.lynd",
+        "path": "./syntaxes/lynd.tmLanguage.json"
+      },
+      {
+        "language": "lynx",
+        "scopeName": "source.lynx",
+        "path": "./syntaxes/lynx.tmLanguage.json"
+      },
+      {
+        "language": "lyne",
+        "scopeName": "source.lyne",
+        "path": "./syntaxes/lyne.tmLanguage.json"
+      },
+      {
+        "language": "lyno",
+        "scopeName": "source.lyno",
+        "path": "./syntaxes/lyno.tmLanguage.json"
+      },
+      {
+        "language": "lyncb",
+        "scopeName": "source.lyncb",
+        "path": "./syntaxes/lyncb.tmLanguage.json"
+      },
+      {
+        "language": "lyns",
+        "scopeName": "source.lyns",
+        "path": "./syntaxes/lyns.tmLanguage.json"
+      },
+      {
+        "language": "lynt",
+        "scopeName": "source.lynt",
+        "path": "./syntaxes/lynt.tmLanguage.json"
+      },
+      {
+        "language": "lyngl",
+        "scopeName": "source.lyngl",
+        "path": "./syntaxes/lyngl.tmLanguage.json"
+      },
+      {
+        "language": "lync",
+        "scopeName": "source.lync",
+        "path": "./syntaxes/lync.tmLanguage.json"
+      },
+      {
+        "language": "lyncpp",
+        "scopeName": "source.lyncpp",
+        "path": "./syntaxes/lyncpp.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "lyn",
+        "path": "./snippets/lyn.json"
+      },
+      {
+        "language": "lyng",
+        "path": "./snippets/lyng.json"
+      },
+      {
+        "language": "lynr",
+        "path": "./snippets/lynr.json"
+      },
+      {
+        "language": "lynp",
+        "path": "./snippets/lynp.json"
+      },
+      {
+        "language": "lynpy",
+        "path": "./snippets/lynpy.json"
+      },
+      {
+        "language": "lynj",
+        "path": "./snippets/lynj.json"
+      },
+      {
+        "language": "lyncs",
+        "path": "./snippets/lyncs.json"
+      },
+      {
+        "language": "lynl",
+        "path": "./snippets/lynl.json"
+      },
+      {
+        "language": "lynz",
+        "path": "./snippets/lynz.json"
+      },
+      {
+        "language": "lynrs",
+        "path": "./snippets/lynrs.json"
+      },
+      {
+        "language": "lynd",
+        "path": "./snippets/lynd.json"
+      },
+      {
+        "language": "lynx",
+        "path": "./snippets/lynx.json"
+      },
+      {
+        "language": "lyne",
+        "path": "./snippets/lyne.json"
+      },
+      {
+        "language": "lyno",
+        "path": "./snippets/lyno.json"
+      },
+      {
+        "language": "lyncb",
+        "path": "./snippets/lyncb.json"
+      },
+      {
+        "language": "lyns",
+        "path": "./snippets/lyns.json"
+      },
+      {
+        "language": "lynt",
+        "path": "./snippets/lynt.json"
+      },
+      {
+        "language": "lyngl",
+        "path": "./snippets/lyngl.json"
+      },
+      {
+        "language": "lync",
+        "path": "./snippets/lync.json"
+      },
+      {
+        "language": "lyncpp",
+        "path": "./snippets/lyncpp.json"
+      }
+    ]
+  }
+}

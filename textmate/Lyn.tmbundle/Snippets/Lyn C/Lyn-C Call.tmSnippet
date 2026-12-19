@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-C Call</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>ccall</string>
+  <key>content</key>
+  <string>LynVal *${1:req} = call(&quot;${2:/api/items}&quot;, &quot;${3:POST}&quot;);</string>
+  <key>uuid</key>
+  <string>5209568D-5A3F-4AFF-AABF-BC0F7CCF3CF5</string>
+</dict>
+</plist>

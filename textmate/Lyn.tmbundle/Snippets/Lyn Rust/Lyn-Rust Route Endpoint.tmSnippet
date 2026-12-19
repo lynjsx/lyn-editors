@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Rust Route Endpoint</string>
+  <key>scope</key>
+  <string>source.lynrs</string>
+  <key>tabTrigger</key>
+  <string>rsroute</string>
+  <key>content</key>
+  <string>#[route(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)]
+pub fn ${3:list_items}(req: &amp;Request) -&gt; Result&lt;Value, String&gt; {
+    ${0:Ok(json!({&quot;ok&quot;: true}))}
+}</string>
+  <key>uuid</key>
+  <string>4A5D0215-CA41-464D-AAC1-24F5A0F92C4F</string>
+</dict>
+</plist>

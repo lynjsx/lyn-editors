@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go Layout</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>llayout</string>
+  <key>content</key>
+  <string>package pages
+
+import &quot;github.com/lynjsx/lyn-go/lyn&quot;
+
+func Layout(children lyn.Node) lyn.Node {
+	lyn.PageTitle(&quot;${1:My App}&quot;)
+	lyn.PageHead(`&lt;link rel=&quot;stylesheet&quot; href=&quot;/site.css&quot;&gt;`)
+
+	return (
+		&lt;div class=&quot;site&quot;&gt;
+			&lt;nav&gt;
+				&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;
+			&lt;/nav&gt;
+			&lt;main&gt;{children}&lt;/main&gt;
+		&lt;/div&gt;
+	)
+}</string>
+  <key>uuid</key>
+  <string>C8DD881D-C043-4083-A84B-0C9F0093042F</string>
+</dict>
+</plist>

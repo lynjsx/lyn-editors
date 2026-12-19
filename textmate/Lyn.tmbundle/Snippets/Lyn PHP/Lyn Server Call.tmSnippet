@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Server Call</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pserver</string>
+  <key>content</key>
+  <string>function ${1:saveData}(${2:string \$input}): ${3:string}
+{
+	${0:return \$input;}
+}</string>
+  <key>uuid</key>
+  <string>9A019E85-1ABB-4A73-A2B3-B043780BB8BD</string>
+</dict>
+</plist>

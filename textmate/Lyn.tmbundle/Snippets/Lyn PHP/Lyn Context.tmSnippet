@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Context</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pctx</string>
+  <key>content</key>
+  <string>\$${1:user} = context('${2:user}');</string>
+  <key>uuid</key>
+  <string>3A2D7A6D-3253-46D7-A2D3-58EF546B5091</string>
+</dict>
+</plist>

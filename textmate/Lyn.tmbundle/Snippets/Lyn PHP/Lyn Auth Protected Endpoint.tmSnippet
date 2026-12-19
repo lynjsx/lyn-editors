@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Auth Protected Endpoint</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>pauth</string>
+  <key>content</key>
+  <string>#[Route('/api/${1:admin/stats}', method: '${2:GET}')]
+#[Auth(role: '${3:admin}')]
+#[RateLimit(max: ${4:60}, per: ${5:60})]
+function ${6:handler}(${7}): array
+{
+	${0:return ['ok' =&gt; true];}
+}</string>
+  <key>uuid</key>
+  <string>920552C5-12BF-4277-A23F-B447F487BCB1</string>
+</dict>
+</plist>

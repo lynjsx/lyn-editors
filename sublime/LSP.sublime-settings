@@ -1,0 +1,165 @@
+{
+  "clients": {
+    "lyn-lyn": {
+      "enabled": false,
+      "command": [
+        "php",
+        "vendor/bin/lyn",
+        "lsp"
+      ],
+      "selector": "source.lyn"
+    },
+    "lyn-lyng": {
+      "enabled": true,
+      "command": [
+        "lyn",
+        "lsp"
+      ],
+      "selector": "source.lyng"
+    },
+    "lyn-lynr": {
+      "enabled": true,
+      "command": [
+        "lynr",
+        "lsp"
+      ],
+      "selector": "source.lynr"
+    },
+    "lyn-lynp": {
+      "enabled": true,
+      "command": [
+        "lynp",
+        "lsp"
+      ],
+      "selector": "source.lynp"
+    },
+    "lyn-lynpy": {
+      "enabled": true,
+      "command": [
+        "lynpy",
+        "lsp"
+      ],
+      "selector": "source.lynpy"
+    },
+    "lyn-lynj": {
+      "enabled": true,
+      "command": [
+        "lynj",
+        "lsp"
+      ],
+      "selector": "source.lynj"
+    },
+    "lyn-lyncs": {
+      "enabled": true,
+      "command": [
+        "lyncs",
+        "lsp"
+      ],
+      "selector": "source.lyncs"
+    },
+    "lyn-lynl": {
+      "enabled": true,
+      "command": [
+        "lynlua",
+        "lsp"
+      ],
+      "selector": "source.lynl"
+    },
+    "lyn-lynz": {
+      "enabled": true,
+      "command": [
+        "lynz",
+        "lsp"
+      ],
+      "selector": "source.lynz"
+    },
+    "lyn-lynrs": {
+      "enabled": true,
+      "command": [
+        "lynrs",
+        "lsp"
+      ],
+      "selector": "source.lynrs"
+    },
+    "lyn-lynd": {
+      "enabled": true,
+      "command": [
+        "lynd",
+        "lsp"
+      ],
+      "selector": "source.lynd"
+    },
+    "lyn-lynx": {
+      "enabled": true,
+      "command": [
+        "lynx",
+        "lsp"
+      ],
+      "selector": "source.lynx"
+    },
+    "lyn-lyne": {
+      "enabled": true,
+      "command": [
+        "lyne",
+        "lsp"
+      ],
+      "selector": "source.lyne"
+    },
+    "lyn-lyno": {
+      "enabled": true,
+      "command": [
+        "lyno",
+        "lsp"
+      ],
+      "selector": "source.lyno"
+    },
+    "lyn-lyncb": {
+      "enabled": true,
+      "command": [
+        "lyncb",
+        "lsp"
+      ],
+      "selector": "source.lyncb"
+    },
+    "lyn-lyns": {
+      "enabled": true,
+      "command": [
+        "lyns",
+        "lsp"
+      ],
+      "selector": "source.lyns"
+    },
+    "lyn-lynt": {
+      "enabled": true,
+      "command": [
+        "lynt",
+        "lsp"
+      ],
+      "selector": "source.lynt"
+    },
+    "lyn-lyngl": {
+      "enabled": true,
+      "command": [
+        "lyngl",
+        "lsp"
+      ],
+      "selector": "source.lyngl"
+    },
+    "lyn-lync": {
+      "enabled": true,
+      "command": [
+        "lync",
+        "lsp"
+      ],
+      "selector": "source.lync"
+    },
+    "lyn-lyncpp": {
+      "enabled": true,
+      "command": [
+        "lyncpp",
+        "lsp"
+      ],
+      "selector": "source.lyncpp"
+    }
+  }
+}

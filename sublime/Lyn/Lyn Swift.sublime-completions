@@ -1,0 +1,65 @@
+{
+  "scope": "source.lyns",
+  "completions": [
+    {
+      "trigger": "scomp",
+      "contents": "func ${1:MyComponent}(${2:title: String}) -> LynNode {\n    return (\n        <div class=\"${3:card}\">\n            ${0:<h2>{title}</h2>}\n        </div>\n    )\n}",
+      "details": "Create a capitalized Lyn-Swift (.lyns) component returning LynNode",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "sscomp",
+      "contents": "func ${1:Counter}() -> LynNode {\n    var ${2:count} = state(${3:0})\n\n    return (\n        <div class=\"${4:counter}\">\n            <p>{${2:count}}</p>\n            <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>\n        </div>\n    )\n}",
+      "details": "Create a stateful reactive Lyn-Swift island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "spage",
+      "contents": "import LynSwift\n\n@Route(\"/${1:path}\")\nfunc ${2:PageName}() -> LynNode {\n    Page.title(\"${2:PageName}\")\n    return (\n        <main>\n            <h1>${0:Welcome to Lyn-Swift}</h1>\n        </main>\n    )\n}",
+      "details": "Create a Lyn-Swift page with @Route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "sstate",
+      "contents": "var ${1:value} = state(${0:0})",
+      "details": "Declare reactive state in .lyns",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "sctx",
+      "contents": "var ${1:shared} = context(\"${2:key}\", ${0:\"\"})",
+      "details": "Declare shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "slive",
+      "contents": "var ${1:items} = live(\"${2:channel}\", ${0:loadItems()})",
+      "details": "Subscribe component state to realtime live() updates",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "scall",
+      "contents": "let ${1:action} = call(\"${2:/api/items}\", method: \"${3:POST}\")",
+      "details": "Reactive call() fetch/RPC wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "sroute",
+      "contents": "@Route(\"${1:GET}\", \"/api/${2:items}\")\nfunc ${3:listItems}() throws -> [String: Any] {\n    ${0:return [\"ok\": true]}\n}",
+      "details": "Create a JSON endpoint with @Route",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "sadmin",
+      "contents": "@Route(\"${1:GET}\", \"/api/admin/${2:items}\")\n@Admin(group: \"${3:Dashboard}\", type: \"${4:table}\", title: \"${5:Overview}\")\nfunc ${6:adminItems}() throws -> [String: Any] {\n    ${0:return [\"ok\": true]}\n}",
+      "details": "Expose a typed endpoint in /_lyn/admin with @Admin",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "sperm",
+      "contents": "@Permission(\"${1:items.manage}\", label: \"${2:Manage Items}\", group: \"${3:Items}\")",
+      "details": "Declare a granular RBAC permission attribute",
+      "kind": "snippet"
+    }
+  ]
+}

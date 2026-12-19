@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Lua Call</string>
+  <key>scope</key>
+  <string>source.lynl</string>
+  <key>tabTrigger</key>
+  <string>luacall</string>
+  <key>content</key>
+  <string>local ${1:upload} = call(&quot;${2:/api/upload}&quot;, { method = &quot;${3:POST}&quot;, lazy = true })</string>
+  <key>uuid</key>
+  <string>7A2D3A65-FAD7-4EDB-A2DF-DCA3D0AF5CD9</string>
+</dict>
+</plist>

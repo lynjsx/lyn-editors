@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn Admin Panel</string>
+  <key>scope</key>
+  <string>source.lyn</string>
+  <key>tabTrigger</key>
+  <string>padmin</string>
+  <key>content</key>
+  <string>#[Route('/api/admin/${1:items}', method: '${2:GET}')]
+#[Admin(group: '${3:Dashboard}', type: '${4:table}', title: '${5:Overview}', order: ${6:10})]
+function ${7:adminItems}(${8}): array
+{
+	${0:return ['items' =&gt; []];}
+}</string>
+  <key>uuid</key>
+  <string>52859ACD-5AB3-42FB-A2BB-B80B78CB38F9</string>
+</dict>
+</plist>

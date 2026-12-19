@@ -1,0 +1,89 @@
+{
+  "scope": "source.lyncpp",
+  "completions": [
+    {
+      "trigger": "lcomp",
+      "contents": "lyn::Node ${1:Card}(const lyn::Props& props) {\n    return (\n        <section class=\"${3:card}\">\n            <h2>{props.str(\"title\", \"${2:Hello}\")}</h2>\n            {props.children()}$0\n        </section>\n    );\n}",
+      "details": "A component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lscomp",
+      "contents": "lyn::Node ${1:Counter}() {\n    auto ${2:count} = lyn::state(${3:0});\n    return <button type=\"button\" onClick={[&]{ ${2:count}++; }}>{${2:count}}$0</button>;\n}",
+      "details": "A component that changes in the browser",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lpage",
+      "contents": "// @Route(\"/${1:teas}\")\nlyn::Node ${2:Teas}() {\n    lyn::Page::title(\"${3:Teas}\");\n    return (\n        <main>\n            <h1>${0:Teas}</h1>\n        </main>\n    );\n}",
+      "details": "A page with its address",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lstate",
+      "contents": "    auto ${1:value} = lyn::state(${0:0});",
+      "details": "A value the browser may change",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lctx",
+      "contents": "    auto ${1:cart} = lyn::context(\"${2:cart}\", ${0:0});",
+      "details": "State shared by the components on the page",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "llive",
+      "contents": "    auto ${1:score} = lyn::live(\"${2:score}\", ${0:0});",
+      "details": "A value that follows the server",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lmap",
+      "contents": "{${1:items}.map([&](const ${2:Item}& ${3:item}) { return <li key={${3:item}.id}>{${3:item}.${0:name}}</li>; })}",
+      "details": "Markup for every item of a list",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ljson",
+      "contents": "struct ${1:Item} { int64_t id = 0; std::string ${2:name}; };\nLYN_JSON(${1:Item}, id, ${2:name});$0",
+      "details": "A struct that the browser and the database know",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lrpc",
+      "contents": "// @Public\nstd::string ${1:save_item}(const std::string& ${2:name}) {\n    if (${2:name}.empty()) throw lyn::RpcError(\"${3:A name, please}\");\n    ${0:return \"Saved\";}\n}",
+      "details": "A function that handlers can call",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lendpoint",
+      "contents": "// @Endpoint(\"${1:GET}\", \"/api/${2:items}\")\nlyn::Json ${3:api_items}(const lyn::Request& request) {\n    ${0:return lyn::Json::array();}\n}",
+      "details": "An address that answers with JSON",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ladmin",
+      "contents": "// @Admin(title=\"${1:Members}\", type=\"${2:table}\", group=\"${3:People}\")\nlyn::Json ${4:admin_members}() {\n    ${0:return lyn::Json::array();}\n}",
+      "details": "A view in the Admin Console",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "lperm",
+      "contents": "// @Permission(\"${1:items.manage}\")\nvoid ${2:remove_item}(int64_t id) {\n    lyn::Db::exec(\"DELETE FROM items WHERE id = ?\", {id});$0\n}",
+      "details": "A function for who has a permission",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "ljob",
+      "contents": "// @Job(\"${1:export_csv}\")\nvoid ${2:export_csv}(const lyn::Job& job) {\n    ${0:job.progress(100, job.payload.str(\"name\", \"Done\"));}\n}",
+      "details": "A job of the queue",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "linit",
+      "contents": "// @Init\nvoid ${1:start}() {\n    ${0:lyn::Db::execScript(\"CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT NOT NULL)\");}\n}",
+      "details": "Runs when the app starts",
+      "kind": "snippet"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Go JSON Endpoint</string>
+  <key>scope</key>
+  <string>source.lyng</string>
+  <key>tabTrigger</key>
+  <string>lapi</string>
+  <key>content</key>
+  <string>//lyn:route ${1:GET} /api/${2:items}
+func ${3:ListItems}(${4}) (${5:any}, error) {
+	${0:return map[string]any{&quot;ok&quot;: true}, nil}
+}</string>
+  <key>uuid</key>
+  <string>7EA17AAD-76D7-4ADB-AEDF-98631CE7901D</string>
+</dict>
+</plist>

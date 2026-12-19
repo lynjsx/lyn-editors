@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Admin view</string>
+  <key>scope</key>
+  <string>source.lyncpp</string>
+  <key>tabTrigger</key>
+  <string>ladmin</string>
+  <key>content</key>
+  <string>// @Admin(title=&quot;${1:Members}&quot;, type=&quot;${2:table}&quot;, group=&quot;${3:People}&quot;)
+lyn::Json ${4:admin_members}() {
+    ${0:return lyn::Json::array();}
+}</string>
+  <key>uuid</key>
+  <string>6231EEB5-E225-4AED-AA2D-8815C05580AB</string>
+</dict>
+</plist>

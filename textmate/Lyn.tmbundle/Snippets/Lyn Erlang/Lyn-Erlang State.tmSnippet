@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Erlang State</string>
+  <key>scope</key>
+  <string>source.lyne</string>
+  <key>tabTrigger</key>
+  <string>estate</string>
+  <key>content</key>
+  <string>${1:Value} = state(${0:0}),</string>
+  <key>uuid</key>
+  <string>865182D5-0649-4ACD-A6C9-6CFD6079ECCF</string>
+</dict>
+</plist>

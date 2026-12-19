@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-Java Route</string>
+  <key>scope</key>
+  <string>source.lynj</string>
+  <key>tabTrigger</key>
+  <string>jroute</string>
+  <key>content</key>
+  <string>@Route(value = &quot;/api/${1:items}&quot;, method = &quot;${2:GET}&quot;)
+public Map&lt;String, Object&gt; ${3:listItems}(${4}) {
+    ${0:return mapOf(&quot;ok&quot;, true);}
+}</string>
+  <key>uuid</key>
+  <string>CE550E9D-C6CD-4AC1-AEC5-6439E035E40F</string>
+</dict>
+</plist>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Lyn-OCaml Component</string>
+  <key>scope</key>
+  <string>source.lyno</string>
+  <key>tabTrigger</key>
+  <string>ocomp</string>
+  <key>content</key>
+  <string>let ${1:MyComponent} ${2:title} =
+  &lt;div class=&quot;${3:card}&quot;&gt;
+    ${0:&lt;h2&gt;{title}&lt;/h2&gt;}
+  &lt;/div&gt;</string>
+  <key>uuid</key>
+  <string>D26D9AAD-DA15-425D-AA95-52C9DEC5D2B9</string>
+</dict>
+</plist>

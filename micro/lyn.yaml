@@ -1,0 +1,39 @@
+# Made by scripts/build.mjs
+filetype: lyn
+
+detect:
+    filename: '\.lyn$'
+
+rules:
+    - statement: '\b(abstract|and|as|async|await|break|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|enum|extends|final|finally|fn|for|foreach|function|if|implements|include|include_once|instanceof|interface|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|use|while|xor|yield)\b'
+    - type: '\b(array|bool|callable|float|int|iterable|mixed|never|object|parent|self|string|void)\b'
+    - constant: '\b(FALSE|NULL|TRUE|false|null|true)\b'
+    - identifier: '\b(call|config|context|csrf_field|csrf_token|dispatch|env|isAllowed|is_allowed|job_progress|live|live_notify|navigate|redirect|route|state|url|useState|validate|z_index|z_index_configure|z_index_css_vars|z_index_current|z_index_next|z_index_release)\b'
+    - preproc: '[$]+[A-Za-z_][A-Za-z0-9_]*'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string: '(^|[\s(\[{=,:?>|&])''([^''\\]|\\.)*'''
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '\/\*'
+        end: '\*\/'
+        rules: []
+    - comment:
+        start: '\/\/'
+        end: '$'
+        rules: []
+    - comment:
+        start: '#([^\[]|$)'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []
