@@ -44,8 +44,8 @@ Clone this repository first. `lyn-editors` below is the folder of that clone.
 
 ### JetBrains IDEs
 
-Build it with `cd jetbrains && ./gradlew buildPlugin` (Java 21 or later). Then choose Settings › Plugins › ⚙ › Install Plugin
-from Disk and pick the zip in `jetbrains/build/distributions`. It needs the free
+Download `lyn-jetbrains-….zip` from the [latest release](https://github.com/lynjsx/lyn-editors/releases/latest), then choose
+Settings › Plugins › ⚙ › Install Plugin from Disk and pick the zip. To build it yourself, run `cd jetbrains && ./gradlew buildPlugin`. It needs the free
 [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) plugin, which the IDE offers to install.
 
 ### Zed
