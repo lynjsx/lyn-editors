@@ -1,7 +1,9 @@
 # Lyn for every editor
 
 [Lyn](https://lynjsx.com) is JSX in 20 backend languages. This repository holds its plugins for every editor except VS Code.
-VS Code, Cursor, Windsurf and VSCodium use the [Lyn extension](https://marketplace.visualstudio.com/items?itemName=lyn-framework.lyn-vscode).
+VS Code uses the [Lyn extension](https://marketplace.visualstudio.com/items?itemName=lyn-framework.lyn-vscode). In Cursor, Windsurf and
+VSCodium, download the `.vsix` file of its [latest release](https://github.com/lynjsx/lyn-vscode/releases/latest) and run
+"Extensions: Install from VSIX".
 
 | Editor | Colors | Comments | Snippets | Outline | Language server | Folder |
 |---|---|---|---|---|---|---|
@@ -69,8 +71,11 @@ mkdir -p ~/.vim/pack/lyn/start && ln -s "$PWD/lyn-editors/vim" ~/.vim/pack/lyn/s
 mkdir -p ~/.config/helix/runtime/queries ~/.config/helix/runtime/grammars
 cp -R lyn-editors/helix/runtime/queries/. ~/.config/helix/runtime/queries/
 cat lyn-editors/helix/languages.toml >> ~/.config/helix/languages.toml
-hx --grammar fetch && hx --grammar build
+hx --grammar fetch
+hx --grammar build
 ```
+
+Helix does this for all its languages at once, so it takes a few minutes. An error about another language does no harm.
 
 ### Emacs
 
