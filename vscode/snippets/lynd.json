@@ -1,0 +1,92 @@
+{
+  "Lyn-Dart Component": {
+    "prefix": "dcomp",
+    "body": [
+      "LynNode ${1:MyComponent}({String ${2:title} = ''}) {",
+      "  return (",
+      "    <div class=\"${3:card}\">",
+      "      ${0:<h2>{title}</h2>}",
+      "    </div>",
+      "  );",
+      "}"
+    ],
+    "description": "Create a capitalized Lyn-Dart (.lynd) component returning LynNode"
+  },
+  "Lyn-Dart Stateful Component": {
+    "prefix": "dscomp",
+    "body": [
+      "LynNode ${1:Counter}() {",
+      "  var ${2:count} = state(${3:0});",
+      "",
+      "  return (",
+      "    <div class=\"${4:counter}\">",
+      "      <p>{${2:count}}</p>",
+      "      <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>",
+      "    </div>",
+      "  );",
+      "}"
+    ],
+    "description": "Create a stateful reactive Lyn-Dart island component"
+  },
+  "Lyn-Dart Page": {
+    "prefix": "dpage",
+    "body": [
+      "@Route('/${1:path}')",
+      "LynNode ${2:PageName}() {",
+      "  Page.title('${2:PageName}');",
+      "  return (",
+      "    <main>",
+      "      <h1>${0:Welcome to Lyn-Dart}</h1>",
+      "    </main>",
+      "  );",
+      "}"
+    ],
+    "description": "Create a Lyn-Dart page with @Route"
+  },
+  "Lyn-Dart State": {
+    "prefix": "dstate",
+    "body": ["var ${1:value} = state(${0:0});"],
+    "description": "Declare reactive state in .lynd"
+  },
+  "Lyn-Dart Context": {
+    "prefix": "dctx",
+    "body": ["var ${1:shared} = context('${2:key}', ${0:''});"],
+    "description": "Declare shared cross-island reactive context"
+  },
+  "Lyn-Dart Live": {
+    "prefix": "dlive",
+    "body": ["var ${1:items} = live('${2:channel}', ${0:loadItems()});"],
+    "description": "Subscribe component state to realtime live() updates"
+  },
+  "Lyn-Dart Call": {
+    "prefix": "dcall",
+    "body": ["var ${1:action} = call('${2:/api/items}', method: '${3|POST,GET,PUT,DELETE|}');"],
+    "description": "Reactive call() fetch/RPC wrapper"
+  },
+  "Lyn-Dart Route Endpoint": {
+    "prefix": "droute",
+    "body": [
+      "@Route('/api/${1:items}', method: '${2|GET,POST,PUT,PATCH,DELETE|}')",
+      "Map<String, dynamic> ${3:listItems}() {",
+      "  ${0:return {'ok': true};}",
+      "}"
+    ],
+    "description": "Create a JSON endpoint with @Route"
+  },
+  "Lyn-Dart Admin Panel": {
+    "prefix": "dadmin",
+    "body": [
+      "@Route('/api/admin/${1:items}', method: '${2|GET,POST|}')",
+      "@Admin(group: '${3:Dashboard}', type: '${4|table,stats,chart,log,detail,form,action,import,toggle|}', title: '${5:Overview}')",
+      "Map<String, dynamic> ${6:adminItems}() {",
+      "  ${0:return {'ok': true};}",
+      "}"
+    ],
+    "description": "Expose a typed endpoint in /_lyn/admin with @Admin"
+  },
+  "Lyn-Dart Permission": {
+    "prefix": "dperm",
+    "body": ["@Permission('${1:items.manage}', label: '${2:Manage Items}', group: '${3:Items}')"],
+    "description": "Declare a granular RBAC permission annotation"
+  }
+}

@@ -1,0 +1,51 @@
+# Lyn for VS Code (Multi-Language JSX)
+
+Unified language support for the entire **LynJSx ecosystem** across all **20 languages**:
+
+| Language | Extension | CLI / LSP | Directives / Attributes |
+| --- | --- | --- | --- |
+| **Lyn PHP** | `.lyn` | `lyn` (`lyn lsp` / `tool.php`) | `#[Route]`, `#[Admin]`, `#[Permission]`, `#[Auth]`, `#[Service]`, `#[RateLimit]` |
+| **Lyn Go** | `.lyng` | `lyn lsp` | `//lyn:route`, `//lyn:admin`, `//lyn:permission`, `//lyn:service`, `//lyn:auth` |
+| **Lyn Rails** | `.lynr` | `lynr lsp` | `route`, `admin`, `permission`, `auth`, `service`, `rate_limit` |
+| **Lyn Perl** | `.lynp` | `lynp lsp` | `route(...)`, `admin(...)`, `permission(...)`, `auth(...)`, `service(...)` |
+| **Lyn Python** | `.lynpy` | `lynpy lsp` | `@route`, `@admin`, `@permission`, `@auth`, `@service`, `@rate_limit` |
+| **Lyn Java** | `.lynj` | `lynj lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
+| **Lyn C#** | `.lyncs` | `lyncs lsp` | `[Route]`, `[Admin]`, `[Permission]`, `[Auth]`, `[Service]`, `[RateLimit]` |
+| **Lyn Lua** | `.lynl` | `lynlua lsp` | `-- @route`, `-- @admin`, `-- @permission`, `-- @auth`, `-- @service`, `-- @param` |
+| **Lyn Zig** | `.lynz` | `lynz lsp` | `//lyn:route`, `//lyn:admin`, `//lyn:permission`, `//lyn:service`, `//lyn:auth` |
+| **Lyn Rust** | `.lynrs` | `lynrs lsp` | `#[route]`, `#[admin]`, `#[permission]`, `#[auth]`, `#[service]`, `//lyn:` |
+| **Lyn Dart** | `.lynd` | `lynd lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
+| **Lyn Elixir** | `.lynx` | `lynx lsp` | `@route`, `@admin`, `@permission`, `@auth`, `@service`, `@rate_limit` |
+| **Lyn Erlang** | `.lyne` | `lyne lsp` | `-page`, `-component`, `-route`, `-admin`, `-permission`, `-auth`, `-service` |
+| **Lyn OCaml** | `.lyno` | `lyno lsp` | `[@@route]`, `[@@admin]`, `[@@permission]`, `[@@auth]`, `[@@service]`, `(* lyn: *)` |
+| **Lyn COBOL** | `.lyncb` | `lyncb lsp` | `*> @Route`, `*> @Endpoint`, `*> @Admin`, `*> @Permission`, `IS STATE/CONTEXT/LIVE` |
+| **Lyn Swift** | `.lyns` | `lyns lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
+| **Lyn Tcl** | `.lynt` | `lynt lsp` | `# @Route`, `# @Admin`, `# @Permission`, `# @Auth`, `# @Server`, `# @RateLimit` |
+| **Lyn Gleam** | `.lyngl` | `lyngl lsp` | `// @Route`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @RateLimit` |
+| **Lyn C** | `.lync` | `lync lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @Job` |
+| **Lyn C++** | `.lyncpp` | `lyncpp lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Public`, `// @Auth`, `// @Job`, `// @Init` |
+
+## Features
+
+- **Native Host + JSX Syntax Highlighting** for all 20 languages, including capitalized component declarations, `<Component />` tags, reactive primitives (`state`, `context`, `live`, `call`, `isAllowed`/`is_allowed`), directives/attributes, `on*` event attributes, and `permission="..."` RBAC attributes.
+- **42 Custom Light/Dark SVG File Icons** (one pair per extension, plus native `.tcl`).
+- **Zero-Dependency Built-in LSP 3.17 Client** automatically connecting to each language CLI (`<cli> lsp`) for live diagnostics, hover cards, completions, go-to-definition, and document outline symbols.
+- **Project-Wide Code Intelligence** across all 20 languages: hover, go-to-definition, and completions for local variables, parameters, functions, components, props, and classes—even while a file doesn't compile.
+- **Missing Tags Marked Where They Open**: unclosed JSX elements are underlined at their opening tag.
+- **Auto-Closing JSX Tags** across all 20 languages (`lyn.autoCloseTags`).
+- **Idiomatic Snippets** for all 20 languages (components, stateful islands, `state`, `context`, `live`, `call`, `route`, `admin`, `permission`).
+- **Multi-Language Commands**:
+  - `Lyn: Compile & Preview Host Code + JS`
+  - `Lyn: Build / Precompile Project`
+  - `Lyn: Start Dev Server` (auto-detects active language CLI & `lyn.json`)
+  - `Lyn: Check Project` / `Lyn: List Pages, Endpoints & RPCs`
+  - `Lyn: Open Lyn Studio (/_lyn/studio)` / `Lyn: Open Admin Console (/_lyn/admin)`
+  - `Lyn: Restart Language Servers (LSP)`
+
+## Installation
+
+```bash
+code --install-extension lyn-vscode-0.9.4.vsix --force
+```
+
+Override any CLI binary path in settings (`lyn.<lang>.binPath` or `lyn.phpPath`) if it is not in your project directory, sibling repo, or on `PATH`.
