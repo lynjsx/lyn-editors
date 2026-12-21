@@ -605,3 +605,45 @@ test('lyncb: COBOL PROGRAM-ID, WORKING-STORAGE WS- variables, lambda params, doc
   assert.deepEqual(tagProblems('lyncb', cobol.replace('</header>', '')).map((x) => [x.name, x.kind]), [['header', 'unclosed']]);
   assert.ok(complete('lyncb', cobol.replace('WS-DRAFT);', 'WS-¦);')).items.some((i) => i.name === 'WS-DRAFT'));
 });
+
+test('lyng (lyn-go 0.8): plain tags of any package and the dot import of lyn', () => {
+  const badge = 'package components\n\nimport . "github.com/lynjsx/lyn-go/lyn"\n\n// A count.\nfunc StatBadge(label string, count int) Node {\n\treturn <span>{label}: {count}</span>\n}\n';
+  const mine = 'package pages\n\nimport "github.com/lynjsx/lyn-go/lyn"\n\nfunc Panel(title string) lyn.Node { return <h2>{title}</h2> }\n';
+  const other = 'package widgets\n\nimport "github.com/lynjsx/lyn-go/lyn"\n\nfunc Panel(note string) lyn.Node { return <p>{note}</p> }\n';
+  // a lyn package with one page call, as in a lyn-go checkout
+  const fw = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-go-'));
+  fs.mkdirSync(path.join(fw, 'lyn'));
+  fs.writeFileSync(path.join(fw, 'lyn', 'page.go'), 'package lyn\n\n// PageRequest is the request of the page being rendered.\nfunc PageRequest() *http.Request { return nil }\n');
+  const files = { 'ui/components/badge.lyng': badge, 'ui/pages/panel.lyng': mine, 'ui/widgets/panel.lyng': other };
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-intel-'));
+  for (const [name, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+    fs.writeFileSync(path.join(root, name), text);
+  }
+  const index = new ProjectIndex('lyng', root, fw);
+  const pagePath = path.join(root, 'ui/pages/index.lyng');
+  const pageText = 'package pages\n\nimport . "github.com/lynjsx/lyn-go/lyn"\n\nfunc Index() Node {\n\treq := PageRequest()\n\treturn <div><StatBadge label="x" count={1} /><Panel title="t" /></div>\n}\n';
+
+  // a component that returns a bare Node under the dot import
+  assert.equal(index.file(path.join(root, 'ui/components/badge.lyng')).symbols.find((s) => s.name === 'StatBadge').kind, 'component');
+  assert.equal(index.file(pagePath, pageText).symbols.find((s) => s.name === 'Index').kind, 'component');
+  // <StatBadge> of another package; <Panel> of its own package before the widgets one
+  const badgeHit = resolveAt(index, pagePath, pageText, pageText.indexOf('StatBadge') + 1);
+  assert.equal(path.basename(badgeHit.symbol.file), 'badge.lyng');
+  assert.equal(path.dirname(resolveAt(index, pagePath, pageText, pageText.indexOf('Panel') + 1).symbol.file), path.join(root, 'ui/pages'));
+  // tag and prop suggestions come from every package
+  const at = pageText.indexOf('<StatBadge') + 1;
+  const tags = completeAt(index, pagePath, pageText.slice(0, at) + pageText.slice(at + 'StatBadge'.length), at).items.map((i) => i.name);
+  assert.ok(tags.includes('StatBadge') && tags.includes('Panel'), tags.join(','));
+  const propAt = pageText.indexOf('label=');
+  assert.deepEqual(completeAt(index, pagePath, pageText, propAt).items.map((i) => i.name), ['label', 'count']);
+  // a bare lyn name leads to the lyn package, but only in a file that imports lyn with a dot
+  const req = resolveAt(index, pagePath, pageText, pageText.indexOf('PageRequest') + 1);
+  assert.equal(req.symbol.doc, 'PageRequest is the request of the page being rendered.');
+  assert.equal(req.framework, true);
+  const plain = pageText.replace('import . ', 'import ');
+  assert.equal(resolveAt(new ProjectIndex('lyng', root, fw), pagePath, plain, plain.indexOf('PageRequest') + 1), null);
+  const typed = pageText.replace('req := PageRequest()', 'req := PageR');
+  const names = completeAt(index, pagePath, typed, typed.indexOf('PageR') + 'PageR'.length).items.map((i) => i.name);
+  assert.ok(names.includes('PageRequest'), names.join(','));
+});

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.4
+- **Lyn Go (`.lyng`) follows lyn-go v0.8.0:**
+  - A plain tag such as `<StatBadge />` leads to the component of any package of the project: the file's own, then its package's, then the others. Tag suggestions after `<` list the components of every package, the open file's package first, and a tag's props come from the component it means.
+  - In a file with `import . "github.com/lynjsx/lyn-go/lyn"`, `func Page() Node` is a component, and bare lyn names (`State`, `PageRequest`, `Node`, ...) lead to their declaration in the lyn package with its docs on hover, and are suggested as you type. A name the project declares itself still comes first.
+  - `PageRequest` is highlighted with lyn's other calls.
+
 ## 0.9.3
 - Added full **Lyn C++ (`.lyncpp`)** language support (expanding the unified extension to **all 20 Lyn languages** + host `.tcl`):
   - Native C++20 + JSX TextMate grammar (`syntaxes/lyncpp.tmLanguage.json`) with `#include <...>`, `// @Route` / `@Endpoint` / `@Admin` / `@Permission` / `@Public` / `@Auth` / `@Job` / `@Scheduled` / `@Service` / `@RateLimit` / `@Init` directives, `lyn::*` / `std::*` types & hooks, raw string literals, void HTML tags (`#jsx-void`), `on*` event attributes, and `permission="..."` RBAC attributes.

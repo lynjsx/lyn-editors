@@ -678,7 +678,7 @@ function indexText(langId, text, file = '') {
       else if (langId === 'lynpy') sigEnd = Math.max(after, code.indexOf(':', after));
       const start = groupStart(m, 'name');
       const erlComp = langId === 'lyne' && /(?:^|\n)-(?:component|page)\b[^\n]*\n\s*$/.test(text.slice(0, decl));
-      const component = (/^[A-Z]/.test(m.groups.name) || erlComp) && (langId !== 'lyng' || /\blyn\.Node\b/.test(text.slice(after, sigEnd)))
+      const component = (/^[A-Z]/.test(m.groups.name) || erlComp) && (langId !== 'lyng' || /\blyn\.Node\b/.test(text.slice(after, sigEnd)) || (lynDotImport(text) && /(?:^|\))\s*Node\s*$/.test(text.slice(after, sigEnd))))
         && path.extname(file || `x${spec.exts[0]}`) === spec.exts[0];
       const fn = add({
         name: m.groups.name, kind: component ? 'component' : 'function', start, decl, bodyFrom: after, to,
@@ -839,6 +839,14 @@ function qualifierBefore(langId, code, at) {
 
 const lastPart = (name) => name.split(/::|\\|\./).pop();
 
+/** A Go file that imports lyn with a dot writes lyn's names bare: `func Page() Node`, `State(0)` (lyn-go 0.8). */
+const lynDotImport = (text) => /(?:^|\n)\s*(?:import\s+)?\.\s+"github\.com\/lynjsx\/lyn-go\/lyn"/.test(text);
+
+/** lyn-go 0.8: a plain tag names a component of any package; its own file, then its own package, come first. */
+function pickComponent(comps, file) {
+  return comps.find((s) => s.file === file) || comps.find((s) => path.dirname(s.file) === path.dirname(file)) || comps[0];
+}
+
 /** Members reachable through `qualifier.`: a class, a module, a package, or a variable whose type is a project class. */
 function membersOf(project, doc, qualifier, at, open) {
   const langId = project.langId;
@@ -930,7 +938,7 @@ function resolveAt(project, file, text, at, others = new Map()) {
   if (word.tag) {
     if (!/^[A-Z]/.test(word.name) && !/\.$/.test(text.slice(0, word.start))) return null;
     const comps = project.all(open).flatMap((f) => f.symbols.filter((s) => s.kind === 'component' && s.name === word.name));
-    return hit(comps.find((s) => s.file === file) || comps[0]);
+    return hit(pickComponent(comps, file));
   }
   if (langId === 'lynp') {
     if (text[word.start - 1] === '{' && text[word.end] === '}' && /[\w>\]}]/.test(text[word.start - 2] || '')) return null; // a hash key
@@ -970,6 +978,7 @@ function resolveAt(project, file, text, at, others = new Map()) {
     if (!HELPER_FILE.test(path.basename(f.file)) && langId !== 'lyng') continue;
     const s = f.symbols.find((x) => x.name === word.name && x.kind !== 'parameter' && x.from === undefined);
     if (s && langId !== 'lyng') return hit(s, true);
+    if (s && f.pkg === 'lyn' && !s.owner && /^[A-Z]/.test(s.name) && lynDotImport(text)) return hit(s, true);
   }
   const cls = project.frameworkFiles().flatMap((f) => f.symbols).find((s) => s.kind === 'class' && s.name === word.name);
   return hit(cls, true);
@@ -999,7 +1008,8 @@ function completeAt(project, file, text, at, others = new Map()) {
       const t = doc.scan.tags.filter((x) => x.start < from - 2 && x.end > x.nameEnd - 1 && (x.close === undefined || x.close >= from - 2) && !VOID_TAGS.has(x.name) && text.slice(x.end - 2, x.end) !== '/>').pop();
       return reply('tag', t ? [{ name: t.name, kind: 'html' }] : []);
     }
-    const comps = project.all(open).flatMap((f) => f.symbols.filter((s) => s.kind === 'component' && (langId !== 'lyng' || path.dirname(f.file) === path.dirname(file))));
+    const comps = project.all(open).flatMap((f) => f.symbols.filter((s) => s.kind === 'component'));
+    if (langId === 'lyng') comps.sort((a, b) => (path.dirname(b.file) === path.dirname(file)) - (path.dirname(a.file) === path.dirname(file)));
     return reply('tag', [...comps, ...HTML_TAGS.map((name) => ({ name, kind: 'html' }))]);
   }
   const kind = from > 0 ? kinds[from - 1] : CODE;
@@ -1008,7 +1018,7 @@ function completeAt(project, file, text, at, others = new Map()) {
     const tag = doc.scan.tags.filter((t) => t.start < from && from <= t.end).pop();
     if (!tag || !/\s$/.test(before)) return reply('none', []);
     if (!/^[A-Z]/.test(lastPart(tag.name))) return reply('attributes', []);
-    const comp = project.all(open).flatMap((f) => f.symbols).find((s) => s.kind === 'component' && s.name === lastPart(tag.name));
+    const comp = pickComponent(project.all(open).flatMap((f) => f.symbols).filter((s) => s.kind === 'component' && s.name === lastPart(tag.name)), file);
     const params = comp ? parseParams(SPECS[langId].params, comp.params, 0) : [];
     return reply('props', params.filter((p) => !/^\$?children$/i.test(p.name)).map((p) => ({ name: p.name.replace(/^\$/, ''), kind: 'prop', type: p.type })));
   }
@@ -1027,6 +1037,10 @@ function completeAt(project, file, text, at, others = new Map()) {
     && (s.kind === 'class' || (!s.owner && s.kind !== 'field' && (langId !== 'lyng' || path.dirname(f.file) === path.dirname(file))))));
   const helpers = project.frameworkFiles().filter((f) => HELPER_FILE.test(path.basename(f.file)))
     .flatMap((f) => f.symbols.filter((s) => s.kind === 'function' && !s.name.startsWith('_') && !/\bprivate\b/.test(s.signature)));
+  if (langId === 'lyng' && lynDotImport(text)) {
+    helpers.push(...project.frameworkFiles().filter((f) => f.pkg === 'lyn')
+      .flatMap((f) => f.symbols.filter((s) => /^[A-Z]/.test(s.name) && !s.owner && s.from === undefined && s.kind !== 'parameter')));
+  }
   return reply('code', [...locals, ...top, ...elsewhere, ...helpers], { from: nameFrom });
 }
 
