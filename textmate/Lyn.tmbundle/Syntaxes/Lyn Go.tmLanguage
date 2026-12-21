@@ -212,7 +212,7 @@
       <array>
         <dict>
           <key>match</key>
-          <string>\b(lyn)\.(State|Context|Call|CallMethod|CallLazy|CallBody|CallHeaders|CallCredentials|Live|LiveChannel|TrackLiveReads|If|Map|MapIndexed|MapSlice|Filter|FindOr|Any|Count|Sum|SumSlice|SumBy|Keys|Values|FormatNumber|Float|Int|Str|Substr|Navigate|WithReload|WithReplace|WithShallow|WithTitle|PageTitle|PageHead|PageStatus|PageRedirect|PageNotFound|PageURL|PagePath|PageContext|PageCookie|Query|QueryInt|QueryBool|Request|ResponseWriter|Cookie|SetCookie|WithHTTP|UploadedFileFromContext|UploadedFilesFromContext|UploadedFileFromHeader|FakeUploadedFile|WithUploadedFiles|RawHTML|Text|Fragment|Element|NewRpcError|ZIndex|ZIndexNext|ZIndexCurrent|ZIndexRelease|ZIndexConfigure|ZIndexLayers|ZIndexStack|ZIndexCSSVars|ZIndexReset|IsAllowed|RegisterPermission|RequirePermission|RegisterAdmin)\b</string>
+          <string>\b(lyn)\.(State|Context|Call|CallMethod|CallLazy|CallBody|CallHeaders|CallCredentials|Live|LiveChannel|TrackLiveReads|If|Map|MapIndexed|MapSlice|Filter|FindOr|Any|Count|Sum|SumSlice|SumBy|Keys|Values|FormatNumber|Float|Int|Str|Substr|Navigate|WithReload|WithReplace|WithShallow|WithTitle|PageTitle|PageHead|PageStatus|PageRedirect|PageNotFound|PageURL|PagePath|PageContext|PageRequest|PageCookie|Query|QueryInt|QueryBool|Request|ResponseWriter|Cookie|SetCookie|WithHTTP|UploadedFileFromContext|UploadedFilesFromContext|UploadedFileFromHeader|FakeUploadedFile|WithUploadedFiles|RawHTML|Text|Fragment|Element|NewRpcError|ZIndex|ZIndexNext|ZIndexCurrent|ZIndexRelease|ZIndexConfigure|ZIndexLayers|ZIndexStack|ZIndexCSSVars|ZIndexReset|IsAllowed|RegisterPermission|RequirePermission|RegisterAdmin)\b</string>
           <key>captures</key>
           <dict>
             <key>1</key>
