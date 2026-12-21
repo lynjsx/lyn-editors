@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Call</string>
+  <string>State</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
-  <string>ccall</string>
+  <string>cstate</string>
   <key>content</key>
-  <string>LynVal *${1:req} = call(&quot;${2:/api/items}&quot;, &quot;${3:POST}&quot;);</string>
+  <string>    LynVal *${1:value} = state(${0:0});</string>
   <key>uuid</key>
-  <string>5209568D-5A3F-4AFF-AABF-BC0F7CCF3CF5</string>
+  <string>92E552A5-1211-4695-AA19-DE091641D67D</string>
 </dict>
 </plist>

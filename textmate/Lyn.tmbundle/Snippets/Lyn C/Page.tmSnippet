@@ -3,24 +3,22 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Page</string>
+  <string>Page</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
   <string>cpage</string>
   <key>content</key>
-  <string>#include &quot;lyn.h&quot;
-
-// @Route(&quot;/${1}&quot;)
-LynNode ${2:Index}(void) {
-    Page_title(&quot;${3:Home}&quot;);
+  <string>// @Route(&quot;/${1:teas}&quot;)
+LynNode ${2:Teas}(void) {
+    Page_title(&quot;${3:Teas}&quot;);
     return (
-        &lt;main class=&quot;wrap&quot;&gt;
-            &lt;h1&gt;${0:Welcome to Lyn-C}&lt;/h1&gt;
+        &lt;main&gt;
+            &lt;h1&gt;${0:Teas}&lt;/h1&gt;
         &lt;/main&gt;
     );
 }</string>
   <key>uuid</key>
-  <string>425D0A15-C249-4E45-A2C9-A47D2071ACCF</string>
+  <string>F2A53A65-7257-465B-AA5F-D4A3D8AF54D1</string>
 </dict>
 </plist>

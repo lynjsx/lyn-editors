@@ -3,14 +3,17 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Permission</string>
+  <string>Permission</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
   <string>cperm</string>
   <key>content</key>
-  <string>// @Permission(&quot;${1:items.manage}&quot;, group=&quot;${2:Items}&quot;, label=&quot;${3:Manage Items}&quot;)</string>
+  <string>// @Permission(&quot;${1:items.manage}&quot;)
+void ${2:remove_item}(int64_t id) {
+    ${0:db_exec(&quot;DELETE FROM items WHERE id = ?&quot;, lyn_arr1(lyn_int(id)));}
+}</string>
   <key>uuid</key>
-  <string>8A1DCAD5-0A81-4605-AA01-ECB5E0B9E407</string>
+  <string>32E5F2A5-B21F-469B-AA17-146B90679499</string>
 </dict>
 </plist>

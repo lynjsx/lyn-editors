@@ -3,18 +3,18 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Server RPC</string>
+  <string>Server function</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
   <string>crpc</string>
   <key>content</key>
-  <string>// @Server
-LynVal *${1:save_item}(const LynVal *args) {
-    const char *name = lyn_as_str(lyn_arr_get(args, 0), &quot;&quot;);
-    ${0:return lyn_p(lyn_obj());}
+  <string>// @Public
+LynVal *${1:save_item}(const char *${2:name}) {
+    if (!*${2:name}) { lyn_throw(400, &quot;${3:A name, please}&quot;); return NULL; }
+    ${0:return lyn_str(&quot;Saved&quot;);}
 }</string>
   <key>uuid</key>
-  <string>D2C51A85-52FF-423F-A27F-7C0734477479</string>
+  <string>12A5D2ED-1AD5-4651-AA55-1A0D5AC59AF5</string>
 </dict>
 </plist>

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Stateful Island</string>
+  <string>Component with state</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
@@ -11,15 +11,9 @@
   <key>content</key>
   <string>LynNode ${1:Counter}(void) {
     LynVal *${2:count} = state(${3:0});
-
-    return (
-        &lt;div class=&quot;${4:counter}&quot;&gt;
-            &lt;p&gt;{${2:count}}&lt;/p&gt;
-            &lt;button type=&quot;button&quot; onClick={() =&gt; ${2:count} += 1}&gt;${0:+1}&lt;/button&gt;
-        &lt;/div&gt;
-    );
+    return &lt;button type=&quot;button&quot; onClick={() =&gt; { ${2:count} = ${2:count} + 1; }}&gt;{${2:count}}$0&lt;/button&gt;;
 }</string>
   <key>uuid</key>
-  <string>84954CD5-0407-4C4F-A487-0C9388178CAF</string>
+  <string>A671A27D-AE61-4E21-AEE1-881148D1082B</string>
 </dict>
 </plist>

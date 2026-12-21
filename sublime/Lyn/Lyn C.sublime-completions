@@ -3,74 +3,74 @@
   "completions": [
     {
       "trigger": "ccomp",
-      "contents": "LynNode ${1:MyComponent}(const LynVal *props) {\n    const char *title = lyn_obj_get_str(props, \"title\", \"${2:Hello}\");\n    return (\n        <div class=\"${3:card}\">\n            ${0:<h2>{title}</h2>}\n        </div>\n    );\n}",
-      "details": "Create a capitalized Lyn-C (.lync) component returning LynNode",
+      "contents": "LynNode ${1:Card}(LynVal *props, const char *children) {\n    const char *title = lyn_prop_str(props, \"title\", \"${2:Hello}\");\n    return (\n        <section class=\"${3:card}\">\n            <h2>{title}</h2>\n            {children}$0\n        </section>\n    );\n}",
+      "details": "A component",
       "kind": "snippet"
     },
     {
       "trigger": "cscomp",
-      "contents": "LynNode ${1:Counter}(void) {\n    LynVal *${2:count} = state(${3:0});\n\n    return (\n        <div class=\"${4:counter}\">\n            <p>{${2:count}}</p>\n            <button type=\"button\" onClick={() => ${2:count} += 1}>${0:+1}</button>\n        </div>\n    );\n}",
-      "details": "Create a stateful reactive Lyn-C island component",
+      "contents": "LynNode ${1:Counter}(void) {\n    LynVal *${2:count} = state(${3:0});\n    return <button type=\"button\" onClick={() => { ${2:count} = ${2:count} + 1; }}>{${2:count}}$0</button>;\n}",
+      "details": "A component that changes in the browser",
       "kind": "snippet"
     },
     {
       "trigger": "cpage",
-      "contents": "#include \"lyn.h\"\n\n// @Route(\"/${1}\")\nLynNode ${2:Index}(void) {\n    Page_title(\"${3:Home}\");\n    return (\n        <main class=\"wrap\">\n            <h1>${0:Welcome to Lyn-C}</h1>\n        </main>\n    );\n}",
-      "details": "Create a Lyn-C page with // @Route",
+      "contents": "// @Route(\"/${1:teas}\")\nLynNode ${2:Teas}(void) {\n    Page_title(\"${3:Teas}\");\n    return (\n        <main>\n            <h1>${0:Teas}</h1>\n        </main>\n    );\n}",
+      "details": "A page with its address",
       "kind": "snippet"
     },
     {
       "trigger": "cstate",
-      "contents": "LynVal *${1:value} = state(${0:0});",
-      "details": "Declare reactive state in .lync",
+      "contents": "    LynVal *${1:value} = state(${0:0});",
+      "details": "A value the browser may change",
       "kind": "snippet"
     },
     {
       "trigger": "cctx",
-      "contents": "LynVal *${1:shared} = context(\"${2:key}\", ${0:lyn_arr()});",
-      "details": "Declare shared cross-island reactive context",
+      "contents": "    LynVal *${1:cart} = context(\"${2:cart}\", ${0:lyn_obj()});",
+      "details": "State shared by the components on the page",
       "kind": "snippet"
     },
     {
       "trigger": "clive",
-      "contents": "LynVal *${1:items} = live(\"${2:channel}\", ${0:db_query(\"SELECT * FROM items\", NULL)});",
-      "details": "Subscribe component state to realtime live() channel updates",
-      "kind": "snippet"
-    },
-    {
-      "trigger": "ccall",
-      "contents": "LynVal *${1:req} = call(\"${2:/api/items}\", \"${3:POST}\");",
-      "details": "Reactive call() fetch/upload wrapper",
+      "contents": "    LynVal *${1:score} = live(\"${2:score}\", ${0:0});",
+      "details": "A value that follows the server",
       "kind": "snippet"
     },
     {
       "trigger": "crpc",
-      "contents": "// @Server\nLynVal *${1:save_item}(const LynVal *args) {\n    const char *name = lyn_as_str(lyn_arr_get(args, 0), \"\");\n    ${0:return lyn_p(lyn_obj());}\n}",
-      "details": "Create a server-side RPC function callable from browser event handlers",
+      "contents": "// @Public\nLynVal *${1:save_item}(const char *${2:name}) {\n    if (!*${2:name}) { lyn_throw(400, \"${3:A name, please}\"); return NULL; }\n    ${0:return lyn_str(\"Saved\");}\n}",
+      "details": "A function that handlers can call",
       "kind": "snippet"
     },
     {
       "trigger": "cendpoint",
-      "contents": "// @Endpoint(\"${1:GET}\", \"/api/${2:items}\")\nLynVal *${3:api_items}(void) {\n    ${0:return lyn_p(lyn_obj());}\n}",
-      "details": "Create a JSON REST endpoint with // @Endpoint",
+      "contents": "// @Endpoint(\"${1:GET}\", \"/api/${2:items}\")\nLynVal *${3:api_items}(void) {\n    ${0:return lyn_arr();}\n}",
+      "details": "An address that answers with JSON",
       "kind": "snippet"
     },
     {
       "trigger": "cadmin",
-      "contents": "// @Endpoint(\"GET\", \"/api/admin/${1:metrics}\")\n// @Admin(group=\"${2:Dashboard}\", type=\"${3:stats}\", title=\"${4:Overview}\", order=${5:1})\nLynVal *${6:admin_metrics}(void) {\n    ${0:return lyn_p(lyn_obj());}\n}",
-      "details": "Expose a typed endpoint in /_lyn/admin with // @Admin",
+      "contents": "// @Admin(title=\"${1:Members}\", type=\"${2:table}\", group=\"${3:People}\")\nLynVal *${4:admin_members}(void) {\n    ${0:return lyn_arr();}\n}",
+      "details": "A view in the Admin Console",
       "kind": "snippet"
     },
     {
       "trigger": "cperm",
-      "contents": "// @Permission(\"${1:items.manage}\", group=\"${2:Items}\", label=\"${3:Manage Items}\")",
-      "details": "Declare a granular RBAC permission object",
+      "contents": "// @Permission(\"${1:items.manage}\")\nvoid ${2:remove_item}(int64_t id) {\n    ${0:db_exec(\"DELETE FROM items WHERE id = ?\", lyn_arr1(lyn_int(id)));}\n}",
+      "details": "A function for who has a permission",
       "kind": "snippet"
     },
     {
       "trigger": "cjob",
-      "contents": "// @Job(\"${1:export_csv}\")\nLynVal *job_${1:export_csv}(LynReqCtx *rc, const LynVal *payload, int64_t job_id, const char *lease) {\n    (void)rc;\n    queue_progress(job_id, lease, 100, \"Done\");\n    ${0:return lyn_obj();}\n}",
-      "details": "Create a durable SQLite background queue job handler",
+      "contents": "// @Job(\"${1:export_csv}\")\nvoid ${2:export_csv}(const LynVal *payload, int64_t job_id, const char *lease) {\n    ${0:queue_progress(job_id, lease, 100, lyn_obj_get_str(payload, \"name\", \"Done\"));}\n}",
+      "details": "A job of the queue",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "cinit",
+      "contents": "// @Init\nvoid ${1:start}(LynApp *app) {\n    ${0:(void)app;}\n}",
+      "details": "Runs when the app starts",
       "kind": "snippet"
     }
   ]

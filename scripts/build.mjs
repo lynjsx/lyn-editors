@@ -189,6 +189,8 @@ for (const l of languages) {
   write(`${bundle}/Preferences/Comments (${l.name}).tmPreferences`, prefs);
   const snippets = JSON.parse(read(`data/snippets/${l.id}.json`));
   write(`sublime/Lyn/${l.name}.sublime-completions`, JSON.stringify({ scope: l.scope, completions: Object.entries(snippets).map(([name, s]) => ({ trigger: s.prefix, contents: plain(s.body), details: xml(s.description || name), kind: 'snippet' })) }, null, 2));
+  // A renamed or removed snippet doesn't stay behind
+  fs.rmSync(path.join(root, bundle, 'Snippets', l.name), { recursive: true, force: true });
   for (const [name, s] of Object.entries(snippets)) {
     const file = name.replace(/[^A-Za-z0-9 .+#-]/g, '-');
     write(`${bundle}/Snippets/${l.name}/${file}.tmSnippet`, plistFile({ name, scope: l.scope, tabTrigger: s.prefix, content: plain(s.body), uuid: uuid(`snippet ${l.id} ${name}`) }));
