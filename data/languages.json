@@ -1,5 +1,5 @@
 {
-  "from": "lyn-vscode 0.9.3",
+  "from": "lyn-vscode 0.9.4",
   "languages": [
     {
       "id": "lyn",
@@ -291,6 +291,7 @@
           "PageNotFound",
           "PagePath",
           "PageRedirect",
+          "PageRequest",
           "PageStatus",
           "PageTitle",
           "PageURL",

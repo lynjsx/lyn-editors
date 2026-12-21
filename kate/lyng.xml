@@ -117,6 +117,7 @@
         <item>PageNotFound</item>
         <item>PagePath</item>
         <item>PageRedirect</item>
+        <item>PageRequest</item>
         <item>PageStatus</item>
         <item>PageTitle</item>
         <item>PageURL</item>
