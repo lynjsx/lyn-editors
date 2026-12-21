@@ -1,0 +1,418 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn OCaml",
+  "scopeName": "source.lyno",
+  "fileTypes": [
+    "lyno"
+  ],
+  "patterns": [
+    {
+      "include": "#ocaml-body"
+    }
+  ],
+  "repository": {
+    "ocaml-body": {
+      "patterns": [
+        {
+          "include": "#lyn-directives"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#component-declaration"
+        },
+        {
+          "include": "#lyn-hooks"
+        },
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#ocaml-strings"
+        },
+        {
+          "include": "#ocaml-keywords"
+        },
+        {
+          "include": "#ocaml-constants"
+        },
+        {
+          "include": "#ocaml-numbers"
+        },
+        {
+          "include": "#ocaml-operators"
+        },
+        {
+          "include": "#ocaml-calls"
+        }
+      ]
+    },
+    "lyn-directives": {
+      "patterns": [
+        {
+          "name": "meta.attribute.directive.lyno",
+          "match": "(\\[@@?)((?:lyn\\.)?(?:route|auth|permission|admin|rate_limit|ratelimit|middleware|service|server|scheduled))\\b([^\\]]*)(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.attribute.begin.ocaml"
+            },
+            "2": {
+              "name": "storage.modifier.directive.lyno"
+            },
+            "3": {
+              "name": "string.unquoted.directive.lyno"
+            },
+            "4": {
+              "name": "punctuation.definition.attribute.end.ocaml"
+            }
+          }
+        },
+        {
+          "match": "(\\(\\*\\s*)(lyn:(?:route|service|auth|ratelimit|rate_limit|middleware|admin|permission|server))\\b(.*?)(\\*\\))",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.ocaml"
+            },
+            "2": {
+              "name": "storage.modifier.directive.lyno"
+            },
+            "3": {
+              "name": "string.unquoted.directive.lyno"
+            },
+            "4": {
+              "name": "punctuation.definition.comment.ocaml"
+            }
+          }
+        }
+      ]
+    },
+    "comments": {
+      "name": "comment.block.ocaml",
+      "begin": "\\(\\*",
+      "end": "\\*\\)"
+    },
+    "component-declaration": {
+      "match": "\\b(let)(?:\\[[^\\]]*\\])?\\s+(?:(rec)\\s+)?([A-Z][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.ocaml"
+        },
+        "2": {
+          "name": "keyword.other.ocaml"
+        },
+        "3": {
+          "name": "entity.name.type.class.component.lyno"
+        }
+      }
+    },
+    "lyn-hooks": {
+      "patterns": [
+        {
+          "match": "\\b(state|context|live|live_channel|call|navigate|is_allowed|isAllowed|z_index|z_index_next|z_index_current|z_index_release|raw_html)(?=\\s*\\()",
+          "name": "support.function.builtin.lyno"
+        },
+        {
+          "match": "\\b(Page|Auth|Session|Permissions|Db|Storage|Cache|Mail|Queue|Schedule)\\.(title|head|status|redirect|user|check|can|query|dispatch)\\b",
+          "captures": {
+            "1": {
+              "name": "support.class.lyno"
+            },
+            "2": {
+              "name": "support.function.builtin.lyno"
+            }
+          }
+        }
+      ]
+    },
+    "ocaml-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.ocaml",
+          "match": "\\b(if|then|else|match|with|try|when|for|to|downto|while|do|done|begin|end|raise|exception)\\b"
+        },
+        {
+          "name": "keyword.other.ocaml",
+          "match": "\\b(let|rec|in|and|fun|function|open|include|module|struct|sig|type|val|of|as|not|mod|land|lor|lxor|lsl|lsr|asr|ref)\\b"
+        }
+      ]
+    },
+    "ocaml-constants": {
+      "name": "constant.language.ocaml",
+      "match": "\\b(true|false|None|Some|Ok|Error|null)\\b"
+    },
+    "ocaml-strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ocaml",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.ocaml",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.char.ocaml",
+          "match": "'(?:\\\\.|[^'\\\\])'"
+        }
+      ]
+    },
+    "ocaml-numbers": {
+      "name": "constant.numeric.ocaml",
+      "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\\d[\\d_]*(?:\\.\\d[\\d_]*)?)\\b"
+    },
+    "ocaml-operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.lyno",
+          "match": "->|:=|\\|>|::|\\^"
+        },
+        {
+          "name": "keyword.operator.comparison.ocaml",
+          "match": "==|!=|<>|<=|>="
+        },
+        {
+          "name": "keyword.operator.logical.ocaml",
+          "match": "&&|\\|\\|"
+        }
+      ]
+    },
+    "ocaml-calls": {
+      "match": "\\b([a-z_][a-zA-Z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.ocaml"
+        }
+      }
+    },
+    "jsx": {
+      "patterns": [
+        {
+          "include": "#jsx-fragment"
+        },
+        {
+          "include": "#jsx-component"
+        },
+        {
+          "include": "#jsx-void"
+        },
+        {
+          "include": "#jsx-html"
+        }
+      ]
+    },
+    "jsx-fragment": {
+      "name": "meta.jsx.fragment.lyno",
+      "begin": "<>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.begin.lyno"
+        }
+      },
+      "end": "</>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyno"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-children"
+        }
+      ]
+    },
+    "jsx-component": {
+      "name": "meta.tag.component.lyno",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyno"
+        },
+        "2": {
+          "name": "support.class.component.lyno"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyno"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyno"
+        },
+        "3": {
+          "name": "support.class.component.lyno"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyno"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyno"
+            }
+          },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-html": {
+      "name": "meta.tag.html.lyno",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyno"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyno"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyno"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyno"
+        },
+        "3": {
+          "name": "entity.name.tag.html.lyno"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyno"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyno"
+            }
+          },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-attributes": {
+      "patterns": [
+        {
+          "match": "\\b(on[A-Z][a-zA-Z0-9_]*)\\b",
+          "name": "entity.other.attribute-name.event.lyno"
+        },
+        {
+          "match": "\\b(permission)\\b(?=\\s*=)",
+          "name": "entity.other.attribute-name.permission.lyno"
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_:-]*)\\b(?=\\s*=|\\s|/?>)",
+          "name": "entity.other.attribute-name.lyno"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.lyno"
+        },
+        {
+          "include": "#ocaml-strings"
+        },
+        {
+          "include": "#jsx-expression"
+        }
+      ]
+    },
+    "jsx-children": {
+      "patterns": [
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#jsx-expression"
+        },
+        {
+          "name": "constant.character.entity.html.lyno",
+          "match": "&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#x[0-9a-fA-F]+);"
+        }
+      ]
+    },
+    "jsx-expression": {
+      "name": "meta.embedded.expression.lyno",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.lyno"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.lyno"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#ocaml-body"
+        }
+      ]
+    },
+    "brace-balance": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#ocaml-body"
+        }
+      ]
+    },
+    "jsx-void": {
+      "name": "meta.tag.void.html.lyno",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyno"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyno"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyno"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    }
+  }
+}
