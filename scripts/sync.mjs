@@ -1,4 +1,4 @@
-// node scripts/sync.mjs [../lyn-vscode]: takes the grammars, snippets, icons and words from the VS Code extension,
+// node scripts/sync.mjs [vscode]: takes the grammars, snippets, icons and words from the VS Code extension,
 // which is where they are kept. Writes data/languages.json, data/syntaxes, data/snippets and data/icons.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const from = path.resolve(process.argv[2] || path.join(root, '../lyn-vscode'));
+const from = path.resolve(process.argv[2] || path.join(root, 'vscode'));
 const { LANGUAGES } = createRequire(import.meta.url)(path.join(from, 'multilang.js'));
 const hosts = JSON.parse(fs.readFileSync(path.join(root, 'data/hosts.json')));
 const version = JSON.parse(fs.readFileSync(path.join(from, 'package.json'))).version;
@@ -64,6 +64,6 @@ const languages = Object.values(LANGUAGES).map((spec) => {
     ...hosts[id], words: collect(grammar),
   };
 });
-fs.writeFileSync(path.join(root, 'data/languages.json'), JSON.stringify({ from: `lyn-vscode ${version}`, languages }, null, 2) + '\n');
-console.log(`${languages.length} languages from lyn-vscode ${version}`);
+fs.writeFileSync(path.join(root, 'data/languages.json'), JSON.stringify({ from: `vscode ${version}`, languages }, null, 2) + '\n');
+console.log(`${languages.length} languages from vscode ${version}`);
 for (const l of languages) console.log(l.id.padEnd(7), Object.entries(l.words).map(([k, v]) => `${k} ${v.length}`).join(', '));

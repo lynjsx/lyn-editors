@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const extDir = path.resolve(__dirname, '..');
-const devRoot = path.resolve(extDir, '..');
+const devRoot = path.resolve(extDir, '..', '..');
 
 const multilang = require(path.join(extDir, 'multilang.js'));
 const intel = require(path.join(extDir, 'intel.js'));
@@ -33,9 +33,9 @@ async function test(name, fn) {
 console.log('=== Lyn Unified 20-Language VS Code Extension Verification ===');
 
 // 1. package.json manifest & all referenced files
-await test('package.json v0.9.4 registers all 20 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
+await test('package.json v0.9.5 registers all 20 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(extDir, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.9.4');
+  assert.equal(pkg.version, '0.9.5');
 
   const lynLangs = pkg.contributes.languages.filter((l) => EXPECTED_LANGS.includes(l.id));
   assert.deepEqual(lynLangs.map((l) => l.id), EXPECTED_LANGS);

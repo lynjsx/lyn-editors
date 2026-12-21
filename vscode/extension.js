@@ -192,8 +192,8 @@ function findLynRoot(docUri) {
   for (const folder of vscode.workspace.workspaceFolders || []) {
     candidates.push(folder.uri.fsPath, path.join(folder.uri.fsPath, 'vendor', 'lyn', 'lyn'));
   }
-  // Fallback: two levels above editors/vscode
-  candidates.push(path.resolve(__dirname, '..', '..'));
+  // Fallback: a lyn-php checkout next to lyn-editors (folder phpeir or lyn-php)
+  candidates.push(path.resolve(__dirname, '..', '..', 'phpeir'), path.resolve(__dirname, '..', '..', 'lyn-php'));
 
   for (const dir of candidates) {
     if (fs.existsSync(path.join(dir, 'src', 'Autoloader.php'))) {

@@ -600,9 +600,8 @@ function resolveLanguageCli(langId, docFsPath, workspacePaths = [], config = {})
     addDir(wf);
     addDir(path.join(path.dirname(wf), spec.siblingRepo));
   }
-  // Sibling checkout next to this extension (standalone lyn-vscode/ or phpeir/editors/vscode/)
-  addDir(path.join(path.resolve(__dirname, '..'), spec.siblingRepo));
-  addDir(path.join(path.resolve(__dirname, '..', '..', '..'), spec.siblingRepo));
+  // A framework checkout next to lyn-editors/ (this extension is lyn-editors/vscode/)
+  addDir(path.join(path.resolve(__dirname, '..', '..'), spec.siblingRepo));
 
   const isWin = process.platform === 'win32';
   for (const d of searchDirs) {

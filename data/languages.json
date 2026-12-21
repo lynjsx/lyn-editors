@@ -1,5 +1,5 @@
 {
-  "from": "lyn-vscode 0.9.4",
+  "from": "vscode 0.9.5",
   "languages": [
     {
       "id": "lyn",

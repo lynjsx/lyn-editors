@@ -1,12 +1,13 @@
 # Lyn for every editor
 
-[Lyn](https://lynjsx.com) is JSX in 20 backend languages. This repository holds its plugins for every editor except VS Code.
-VS Code uses the [Lyn extension](https://marketplace.visualstudio.com/items?itemName=lyn-framework.lyn-vscode). In Cursor, Windsurf and
-VSCodium, download the `.vsix` file of its [latest release](https://github.com/lynjsx/lyn-vscode/releases/latest) and run
+[Lyn](https://lynjsx.com) is JSX in 20 backend languages. This repository holds its plugins for every editor.
+The VS Code extension is in [`vscode/`](vscode). In VS Code, Cursor, Windsurf and VSCodium, download the `.vsix` file of its
+[latest release](https://github.com/lynjsx/lyn-editors/releases?q=vscode-v&expanded=true) (tagged `vscode-v…`) and run
 "Extensions: Install from VSIX".
 
 | Editor | Colors | Comments | Snippets | Outline | Language server | Folder |
 |---|---|---|---|---|---|---|
+| VS Code, Cursor, Windsurf, VSCodium | ✓ | ✓ | ✓ | ✓ | ✓ | `vscode` |
 | JetBrains IDEs, 2025.3 and later | ✓ | ✓ | – | from the server | ✓ with LSP4IJ | `jetbrains` |
 | Zed | ✓ | ✓ | ✓ | ✓ | ✓ | `zed` |
 | Neovim 0.11+ | ✓ | ✓ | – | from the server | ✓ | `vim` |
@@ -122,7 +123,7 @@ Most files here are made by scripts, and say so in their first line. Change the 
 
 | Change | Then run |
 |---|---|
-| Words, snippets, icons: in [lyn-vscode](https://github.com/lynjsx/lyn-vscode), cloned next to this repository | `node scripts/sync.mjs && node scripts/build.mjs` |
+| Words, snippets, icons: in the VS Code extension, [`vscode/`](vscode) | `node scripts/sync.mjs && node scripts/build.mjs` |
 | Comments and strings of a language: `data/hosts.json` | the same, and `node scripts/tree-sitter.mjs` |
 | The parser: `tree-sitter/common` | `node scripts/tree-sitter.mjs` |
 | How an editor's files look: `scripts/build.mjs` | `node scripts/build.mjs` |

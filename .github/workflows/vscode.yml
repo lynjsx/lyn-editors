@@ -1,14 +1,20 @@
-name: CI & Release
+name: VS Code extension
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    paths: ['vscode/**', '.github/workflows/vscode.yml']
+    tags: ['vscode-v*']
   pull_request:
+    paths: ['vscode/**', '.github/workflows/vscode.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: vscode
 
 jobs:
   test-and-package:
@@ -26,10 +32,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lyn-vscode-vsix
-          path: '*.vsix'
+          path: 'vscode/*.vsix'
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/vscode-v')
     needs: test-and-package
     runs-on: ubuntu-latest
     permissions:
@@ -45,7 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Lyn VS Code $GITHUB_REF_NAME" --generate-notes
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Lyn VS Code ${GITHUB_REF_NAME#vscode-v}" --notes "The Lyn extension for VS Code, Cursor, Windsurf and VSCodium. Download the .vsix and run Extensions: Install from VSIX. Changes: vscode/CHANGELOG.md." --latest=false
           gh release upload "$GITHUB_REF_NAME" lyn-vscode-*.vsix --clobber
       - name: Publish to VS Code Marketplace (if VSCE_PAT secret is set)
         env:

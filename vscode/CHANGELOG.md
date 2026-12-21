@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5
+- The extension moved into [lynjsx/lyn-editors](https://github.com/lynjsx/lyn-editors) (folder `vscode/`), with its history; its repository and issue links point there. Releases are tagged `vscode-v…` there.
+- Working from source, it finds framework checkouts next to `lyn-editors/` (and Lyn PHP as `phpeir` or `lyn-php`).
+
 ## 0.9.4
 - **Lyn Go (`.lyng`) follows lyn-go v0.8.0:**
   - A plain tag such as `<StatBadge />` leads to the component of any package of the project: the file's own, then its package's, then the others. Tag suggestions after `<` list the components of every package, the open file's package first, and a tag's props come from the component it means.
