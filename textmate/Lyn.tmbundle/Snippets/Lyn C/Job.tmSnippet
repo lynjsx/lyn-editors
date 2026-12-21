@@ -3,19 +3,17 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Background Job</string>
+  <string>Job</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
   <string>cjob</string>
   <key>content</key>
   <string>// @Job(&quot;${1:export_csv}&quot;)
-LynVal *job_${1:export_csv}(LynReqCtx *rc, const LynVal *payload, int64_t job_id, const char *lease) {
-    (void)rc;
-    queue_progress(job_id, lease, 100, &quot;Done&quot;);
-    ${0:return lyn_obj();}
+void ${2:export_csv}(const LynVal *payload, int64_t job_id, const char *lease) {
+    ${0:queue_progress(job_id, lease, 100, lyn_obj_get_str(payload, &quot;name&quot;, &quot;Done&quot;));}
 }</string>
   <key>uuid</key>
-  <string>8251865D-8AC5-46C9-A2CD-2C3920352487</string>
+  <string>3601BA0D-3E35-4EFD-A63D-366932653E11</string>
 </dict>
 </plist>

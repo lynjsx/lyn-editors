@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Component</string>
+  <key>scope</key>
+  <string>source.lync</string>
+  <key>tabTrigger</key>
+  <string>ccomp</string>
+  <key>content</key>
+  <string>LynNode ${1:Card}(LynVal *props, const char *children) {
+    const char *title = lyn_prop_str(props, &quot;title&quot;, &quot;${2:Hello}&quot;);
+    return (
+        &lt;section class=&quot;${3:card}&quot;&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            {children}$0
+        &lt;/section&gt;
+    );
+}</string>
+  <key>uuid</key>
+  <string>76C172CD-7E75-4EB5-A67D-FE297225F6D9</string>
+</dict>
+</plist>

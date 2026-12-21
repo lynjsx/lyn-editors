@@ -3,14 +3,17 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Live</string>
+  <string>Endpoint</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
-  <string>clive</string>
+  <string>cendpoint</string>
   <key>content</key>
-  <string>LynVal *${1:items} = live(&quot;${2:channel}&quot;, ${0:db_query(&quot;SELECT * FROM items&quot;, NULL)});</string>
+  <string>// @Endpoint(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
+LynVal *${3:api_items}(void) {
+    ${0:return lyn_arr();}
+}</string>
   <key>uuid</key>
-  <string>7A2D3A65-FAD7-4653-A2DF-DC2B58AF5C51</string>
+  <string>92899685-1233-4A7B-AA3B-38C370833035</string>
 </dict>
 </plist>

@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C State</string>
+  <string>Context</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
-  <string>cstate</string>
+  <string>cctx</string>
   <key>content</key>
-  <string>LynVal *${1:value} = state(${0:0});</string>
+  <string>    LynVal *${1:cart} = context(&quot;${2:cart}&quot;, ${0:lyn_obj()});</string>
   <key>uuid</key>
-  <string>84954CD5-0407-480B-AC0F-C0578817C8E7</string>
+  <string>BE89BA0D-B6BD-4EFD-AEB5-3669BAED3E19</string>
 </dict>
 </plist>

@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C Context</string>
+  <string>Live</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
-  <string>cctx</string>
+  <string>clive</string>
   <key>content</key>
-  <string>LynVal *${1:shared} = context(&quot;${2:key}&quot;, ${0:lyn_arr()});</string>
+  <string>    LynVal *${1:score} = live(&quot;${2:score}&quot;, ${0:0});</string>
   <key>uuid</key>
-  <string>A039AC35-202B-48E3-A823-203F2CBB288B</string>
+  <string>4A5D0215-CA41-4EC5-AAC1-24FD28792C4F</string>
 </dict>
 </plist>

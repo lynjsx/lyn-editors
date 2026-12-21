@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Lyn-C REST Endpoint</string>
+  <string>At the start</string>
   <key>scope</key>
   <string>source.lync</string>
   <key>tabTrigger</key>
-  <string>cendpoint</string>
+  <string>cinit</string>
   <key>content</key>
-  <string>// @Endpoint(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
-LynVal *${3:api_items}(void) {
-    ${0:return lyn_p(lyn_obj());}
+  <string>// @Init
+void ${1:start}(LynApp *app) {
+    ${0:(void)app;}
 }</string>
   <key>uuid</key>
-  <string>A431A83D-ACAF-4CEF-AC2F-60F3E4FFE0CB</string>
+  <string>4E91C215-CE01-4A85-AE81-24BD28B1A487</string>
 </dict>
 </plist>
