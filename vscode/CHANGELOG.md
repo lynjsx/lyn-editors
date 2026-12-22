@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- **Suggestions, hover and go-to-definition find more local variables**, in every language:
+  - Each language has its own list of reserved words. One list for all of them hid ordinary names: `actor` (Python, Dart, Elixir, Swift), `done` (Lua, Rust), `type`, `record`, `default`, `set` and others, and with them the functions and parameters that use them.
+  - Names a pattern binds: `let (a, b) =`, `Ok((id, at)) =>` and other match arms, `if let` / `while let` (Rust); `{:ok, value} ->`, `fn {u, i} ->`, `%{name: nm} =`, `x <- ...` (Elixir); `{H, M, S} =`, case clauses, `fun({K, V}) ->` (Erlang); `| Some found ->`, `with Failure why ->`, `fun (e : t) ->`, local functions (OCaml); `let #(a, b) =`, case arms, `use x <-` (Gleam); `let (a, b) =`, `case .some(let x)`, a catch block's `error` (Swift); records `var (a, b) =` (Dart, C#).
+  - More declarations: `int a = 1, b = 2;` (Java, C#, C, C++); `for (const auto& x : xs)`, `auto [a, b]`, `catch (const std::exception& e)` (C++); `x is T name` (C#); `foreach ($rows as $key => $row)`, `[$a, $b] =`, `list(...) =`, `global`, `preg_match(..., $m)` (PHP); `x := ...` (Python); `catch |err|` (Zig); `foreach`, `lassign`, `dict for` (Tcl); a `var ( ... )` block (Go); `late final int x;` (Dart); `catch (err)` in browser code (C, Gleam).
+  - Tests or expressions before `->` (an Elixir `cond`, a comparison, markup with `fun() ->`) are not taken for declarations.
+
 ## 0.9.5
 - The extension moved into [lynjsx/lyn-editors](https://github.com/lynjsx/lyn-editors) (folder `vscode/`), with its history; its repository and issue links point there. Releases are tagged `vscode-v…` there.
 - Working from source, it finds framework checkouts next to `lyn-editors/` (and Lyn PHP as `phpeir` or `lyn-php`).

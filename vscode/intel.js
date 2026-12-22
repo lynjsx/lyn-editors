@@ -16,7 +16,7 @@ const HTML_TAGS = ['a', 'article', 'aside', 'button', 'code', 'details', 'dialog
   'optgroup', 'option', 'p', 'pre', 'progress', 'section', 'select', 'small', 'span', 'strong', 'summary', 'svg',
   'table', 'tbody', 'td', 'textarea', 'tfoot', 'th', 'thead', 'tr', 'ul', 'video'];
 
-const C_TYPE = String.raw`(?:(?:var|int|long|short|byte|char|bool|boolean|double|float|decimal|string|object|dynamic|[A-Z][\w.]*)(?:<[^;=(){}]*>)?(?:\[\]|\?)*)`;
+const C_TYPE = String.raw`(?:(?:var|int|long|short|byte|char|bool|boolean|double|float|decimal|string|object|dynamic|(?:[a-z_]\w*\.)*[A-Z][\w.]*)(?:<[^;=(){}]*>)?(?:\[\]|\?)*)`;
 const C_MODS = String.raw`(?:(?:public|private|protected|internal|static|final|synchronized|abstract|sealed|override|virtual|async|readonly|partial|default|const|volatile|new)\s+)`;
 
 /**
@@ -31,7 +31,11 @@ const SPECS = {
     functions: [/\bfunction\s+&?(?<name>\w+)\s*\(/g],
     classes: [/\b(?:class|interface|trait|enum)\s+(?<name>[A-Z]\w*)/g],
     fields: [/\b(?:public|private|protected)\s+(?:static\s+)?(?:readonly\s+)?(?<type>\??[\w\\|]+\s+)?(?<name>\$\w+)/g, /\bconst\s+(?:\w+\s+)?(?<name>[A-Z_]\w*)\s*=/g],
-    vars: [{ re: /(?<names>\$\w+)\s*(?:\?\?)?=(?![=>])/g, first: true }, { re: /\bas\s+(?:\$\w+\s*=>\s*)?(?<names>&?\$\w+)/g }],
+    vars: [{ re: /(?<names>\$\w+)\s*(?:\?\?)?=(?![=>])/g, first: true }, { re: /\bas\s+(?:\$\w+\s*=>\s*)?(?<names>&?\$\w+)/g },
+      { re: /\bas\s+(?<names>\$\w+)\s*=>/g },
+      { re: /(?:\blist\s*\(|(?<![\w\])}$>])\[)(?<names>\s*&?\$\w+(?:\s*,\s*&?\$\w+)*\s*)[\])]\s*=(?![=>])/g, first: true },
+      { re: /\bglobal\s+(?<names>\$\w+(?:\s*,\s*\$\w+)*)/g },
+      { re: /\bpreg_match(?:_all)?\s*\((?:[^,()]|\([^()]*\))*,(?:[^,()]|\([^()]*\))*,\s*(?<names>\$\w+)/g, first: true }],
     inner: [/\b(?:fn|function)\s*\((?<names>[^()]*)\)/g, /(?<=[{(=,]\s*)\((?<names>\$?\w+(?:\s*,\s*\$?\w+)*)\)\s*=>/g, /\bcatch\s*\([\w\\| ]+(?<names>\$\w+)\)/g],
   },
   lyng: {
@@ -39,7 +43,8 @@ const SPECS = {
     functions: [/^func\s+(?:\(\s*\w*\s*\*?(?<owner>\w+)(?:\[[^\]]*\])?\s*\)\s*)?(?<name>\w+)(?:\[[^\]]*\])?\s*\(/gm],
     classes: [/^type\s+(?<name>\w+)(?:\[[^\]]*\])?\s+(?:struct|interface)\b/gm],
     consts: [/^(?:var|const)\s+(?<name>\w+)/gm],
-    vars: [{ re: /(?<names>\b[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*:=/g }, { re: /^\s+var\s+(?<names>\w+)(?:\s+(?<type>[^\s=]+))?/gm }],
+    vars: [{ re: /(?<names>\b[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*:=/g }, { re: /^\s+var\s+(?<names>\w+)(?:\s+(?<type>[^\s=]+))?/gm },
+      { re: /(?<=^[ \t]+var\s*\(\s*\n(?:[^()]*\n)?)^[ \t]*(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)(?:\s+(?<type>[^\s=]+))?/gm }],
     inner: [/\bfunc\s*\((?<names>[^()]*)\)/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*=>/g],
   },
   lynr: {
@@ -65,7 +70,7 @@ const SPECS = {
     vars: [
       { re: /^[ \t]+(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*(?::\s*(?<type>[^=\n]+?)\s*)?=(?!=)/gm, first: true },
       { re: /\bfor\s+\(?(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)?\s+in\b/g },
-      { re: /\b(?:with|except)\b[^\n:]*\bas\s+(?<names>\w+)/g }],
+      { re: /\b(?:with|except)\b[^\n:]*\bas\s+(?<names>\w+)/g }, { re: /(?<names>\b[A-Za-z_]\w*)\s*:=/g, first: true }],
     inner: [/\blambda\s+(?<names>[\w\s,*=]+?)\s*:/g],
   },
   lynj: {
@@ -73,7 +78,7 @@ const SPECS = {
     functions: [new RegExp(String.raw`^[ \t]*${C_MODS}+(?:<[^>()]*>\s*)?(?<type>[\w.]+(?:<[^;=(){}]*>)?(?:\[\])*)\s+(?<name>\w+)\s*\(`, 'gm')],
     classes: [/\b(?:class|interface|enum|record)\s+(?<name>[A-Z]\w*)/g],
     fields: [new RegExp(String.raw`^[ \t]*${C_MODS}+(?<type>[\w.]+(?:<[^;=(){}]*>)?(?:\[\])*)\s+(?<name>\w+)\s*(?=[=;])`, 'gm')],
-    vars: [{ re: new RegExp(String.raw`(?:^|[;{(])[ \t]*(?:final\s+)?(?<type>${C_TYPE})\s+(?<names>[A-Za-z_]\w*)\s*(?=[;:]|=(?!=))`, 'gm') }],
+    vars: [{ re: new RegExp(String.raw`(?:^|[;{(])[ \t]*(?:final\s+)?(?<type>${C_TYPE})\s+(?<names>[A-Za-z_]\w*)\s*(?=[;:,]|=(?!=))`, 'gm'), multi: true }],
     inner: [/(?<names>\b\w+)\s*->/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*->/g, /\bcatch\s*\(\s*(?:final\s+)?[\w.| ]+\s(?<names>\w+)\)/g],
   },
   lyncs: {
@@ -82,7 +87,9 @@ const SPECS = {
     classes: [/\b(?:class|interface|enum|record|struct)\s+(?<name>[A-Z]\w*)/g],
     fields: [new RegExp(String.raw`^[ \t]*${C_MODS}+(?<type>[\w.]+(?:<[^;=(){}]*>)?(?:\[\]|\?)*)\s+(?<name>\w+)\s*(?=[=;{])`, 'gm')],
     vars: [
-      { re: new RegExp(String.raw`(?:^|[;{(])[ \t]*(?:const\s+)?(?<type>${C_TYPE})\s+(?<names>[A-Za-z_]\w*)\s*(?=;|=(?![=>]))`, 'gm') },
+      { re: new RegExp(String.raw`(?:^|[;{(])[ \t]*(?:const\s+)?(?<type>${C_TYPE})\s+(?<names>[A-Za-z_]\w*)\s*(?=[;,]|=(?![=>]))`, 'gm'), multi: true },
+      { re: /\bvar\s*(?<names>\([^)\n]*\))\s*=(?![=>])/g, style: 'pattern' },
+      { re: /\bis\s+(?!not\b|null\b)[A-Za-z_][\w.<>?]*\s+(?<names>[a-z_]\w*)\b/g },
       { re: new RegExp(String.raw`\bforeach\s*\(\s*(?<type>${C_TYPE})\s+(?<names>\w+)\s+in\b`, 'g') },
       { re: new RegExp(String.raw`\bout\s+(?<type>${C_TYPE})\s+(?<names>\w+)`, 'g') }],
     inner: [/(?<names>\b\w+)\s*=>/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*=>/g, /\bcatch\s*\(\s*[\w.]+\s+(?<names>\w+)\s*\)/g],
@@ -100,7 +107,7 @@ const SPECS = {
     classes: [/\bconst\s+(?<name>[A-Z]\w*)\s*=\s*(?:packed\s+|extern\s+)?(?:struct|enum|union)\b/g],
     consts: [/^(?:pub\s+)?(?:const|var)\s+(?<name>\w+)\s*(?::[^=]+)?=/gm],
     vars: [{ re: /^[ \t]+(?:const|var)\s+(?<names>\w+)(?:\s*:\s*(?<type>[^=\n]+?))?\s*=/gm }],
-    inner: [/\)\s*\|(?<names>[^|\n]*)\|/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*=>/g],
+    inner: [/(?:\)|\bcatch|\belse)\s*\|(?<names>[^|\n]*)\|/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*=>/g],
   },
   lynrs: {
     exts: ['.lynrs', '.rs'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'plain',
@@ -109,8 +116,10 @@ const SPECS = {
     consts: [/^(?:pub(?:\([^)]*\))?\s+)?(?:const|static)\s+(?<name>\w+)\s*(?::[^=]+)?=/gm],
     vars: [
       { re: /\blet\s+(?:mut\s+)?(?<names>[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\n;]+?))?\s*=/g },
-      { re: /\bfor\s+(?<names>[A-Za-z_]\w*)\s+in\b/g },
-      { re: /\bif\s+let\s+(?:Some|Ok|Err)\(\s*(?<names>[A-Za-z_]\w*)\s*\)/g },
+      { re: /\bfor\s+(?<names>[A-Za-z_]\w*|\([^)\n]*\))\s+in\b/g, style: 'pattern' },
+      { re: /\blet\s+(?<names>[(\[A-Z][^=;\n]*?[)\]}]|[A-Z][\w:]*)\s*(?::\s*[^=;\n]+?)?\s*=(?![=>])/g, style: 'pattern' },
+      // match arms: `Ok((id, at)) =>`, `Err(err) if ... =>`, `Point { x, .. } =>`, `Some(a) | None =>`
+      { re: /(?:^|[{,])[ \t]*(?<names>(?:[A-Z][\w:]*\s*(?:\([^\n]*?\)|\{[^\n]*?\})|\([^\n]*?\)|[a-z_]\w*)(?:\s*\|\s*[^\n=]*?)?)\s*(?:\bif\b[^\n]*?)?=>/gm, style: 'pattern' },
     ],
     inner: [/(?<!\|)\|(?!\|)\s*(?<names>[A-Za-z_]\w*(?:\s*:\s*[^,|]+)?(?:\s*,\s*[A-Za-z_]\w*(?:\s*:\s*[^,|]+)?)*)\s*\|(?!\|)/g],
   },
@@ -120,7 +129,8 @@ const SPECS = {
     classes: [/\b(?:abstract\s+|sealed\s+|base\s+|final\s+|mixin\s+)?(?:class|mixin|enum|extension)\s+(?<name>[A-Z]\w*)/g],
     consts: [/^(?:final|const|var|late)\s+(?:[A-Z][\w<>?,\s]*?\s+)?(?<name>[A-Za-z_]\w*)\s*=/gm],
     vars: [
-      { re: /\b(?:final|var|const|late)\s+(?:(?<type>[A-Z][\w<>?,\s]*?)\s+)?(?<names>[A-Za-z_]\w*)\s*(?=[=;]|in\b)/g },
+      { re: /\b(?:final|var|const|late)\s+(?:final\s+)?(?:(?<type>[A-Za-z_][\w.]*(?:<[^;=()]*>)?\??)\s+)?(?<names>[A-Za-z_]\w*)\s*(?=[=;]|in\b)/g },
+      { re: /\b(?:final|var)\s*(?<names>\([^)\n]*\))\s*=(?!=)/g, style: 'pattern' },
       { re: new RegExp(String.raw`(?:^|[;{(])[ \t]*(?<type>${C_TYPE})\s+(?<names>[A-Za-z_]\w*)\s*(?=;|=(?![=>]))`, 'gm') },
     ],
     inner: [/(?<names>\b[A-Za-z_]\w*)\s*=>/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /\(\s*(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*\)\s*\{/g],
@@ -131,23 +141,34 @@ const SPECS = {
     classes: [/^[ \t]*defmodule\s+(?<name>[A-Z][\w.]*)/gm],
     vars: [
       { re: /(?:^|[;(]|\bdo\b)[ \t]*(?<names>[a-z_]\w*(?:\s*,\s*[a-z_]\w*)*)\s*=(?![=>~])/gm, first: true },
-      { re: /\bfor\s+(?<names>[a-z_]\w*)\s*<-/g },
+      { re: /(?:^|[;(]|\bdo\b)[ \t]*(?<names>[{%\[](?:[^\n=]|=>)*?[}\]])\s*=(?![=>~])/gm, first: true, style: 'pattern' },
+      { re: /(?<names>[{%\[][^\n<]*?[}\]]|\b[a-z_]\w*)\s*<-/g, style: 'pattern' },
     ],
-    inner: [/\bfn\s+\(?(?<names>[a-z_]\w*(?:\s*,\s*[a-z_]\w*)*)\)?\s*->/g],
+    inner: [{ re: /\bfn\s+(?<names>[^\n]*?)\s*->/g, style: 'pattern' },
+      // the clauses of case, receive, cond and with ... else: `{:ok, value} ->`, `fv ->`, `x when x > 1 ->`
+      { re: /^[ \t]*(?!fn\b)(?<names>[^\n]*?)\s*->/gm, style: 'pattern' }],
   },
   lyne: {
     exts: ['.lyne', '.erl'], line: ['%'], body: 'dot', params: 'plain',
     functions: [/^[ \t]*(?<name>[A-Za-z_]\w*)\s*\((?=[^()\n]*\)\s*(?:when\b[^\n]*?)?->)/gm],
     classes: [/^-module\(\s*(?<name>[a-z_]\w*)\s*\)/gm],
-    vars: [{ re: /(?:^|[;,(\[]|->|\bof\b)[ \t]*(?<names>[A-Z][A-Za-z0-9_]*)\s*=(?![=>/:])/gm, first: true }],
-    inner: [/\bfun\s*\((?<names>[^()]*)\)\s*->/g, /(?<names>[A-Z][A-Za-z0-9_]*)\s*<-/g],
+    vars: [{ re: /(?:^|[;,(\[]|->|\bof\b)[ \t]*(?<names>[A-Z][A-Za-z0-9_]*)\s*=(?![=>/:<])/gm, first: true },
+      { re: /(?:^|[;,(]|->|\bof\b)[ \t]*(?<names>[{\[#](?:[^\n=]|:=|=>)*?[}\]])\s*=(?![=>/:<])/gm, first: true, style: 'pattern' }],
+    inner: [{ re: /\bfun\s*\((?<names>[^\n]*?)\)\s*(?:when\b[^\n]*?)?->/g, style: 'pattern' },
+      { re: /(?<names>[{\[][^\n<]*?[}\]]|\b[A-Z][A-Za-z0-9_]*)\s*<-/g, style: 'pattern' },
+      // case, receive and try clauses: `{ok, Value} ->`, `[H | T] when ... ->`
+      { re: /(?:^|;|\bof\b)[ \t]*(?<names>[^\n;]*?)\s*->/gm, style: 'pattern' }],
   },
   lyno: {
     exts: ['.lyno', '.ml'], line: [], block: ['(*', '*)'], charQuote: true, body: 'ocaml', params: 'space',
     functions: [/^let(?:\[[^\]]*\])?\s+(?:rec\s+)?(?<name>[A-Za-z_]\w*)[ \t]+(?<rawparams>(?:\(\)|[a-z_]\w*(?:[ \t]+[a-z_]\w*)*|\([^()]+\)))\s*=/gm],
     classes: [/^(?:module|type)\s+(?<name>[A-Za-z_]\w*)/gm],
-    vars: [{ re: /^[ \t]+let\s+(?:rec\s+)?(?<names>[a-z_]\w*(?:\s*,\s*[a-z_]\w*)*)\s*=(?![=>])/gm }],
-    inner: [/\bfun\s+(?<names>[a-z_]\w*(?:[ \t]+[a-z_]\w*)*)\s*->/g],
+    vars: [{ re: /^[ \t]+let\s+(?:rec\s+)?(?<names>[a-z_]\w*(?:\s*,\s*[a-z_]\w*)*)\s*=(?![=>])/gm },
+      { re: /^[ \t]+let\s+(?:rec\s+)?(?<names>[a-z_]\w*)(?=[ \t]+[~?(a-z_])/gm },
+      { re: /^[ \t]+let\s+(?<names>\([^\n=]*\))\s*=(?!=)/gm, style: 'pattern' }],
+    inner: [{ re: /\bfun\s+(?<names>[^\n]*?)\s*->/g, style: 'pattern' },
+      // match, function and try ... with arms: `| Some found ->`, `with Failure why ->`
+      { re: /(?:\||\bwith\b|\bfunction\b)[ \t]*(?<names>[^\n|]*?)\s*->/g, style: 'pattern' }],
   },
   lyncb: {
     exts: ['.lyncb', '.cob', '.cbl'], line: ['*>'], body: 'cobol', params: 'plain',
@@ -162,8 +183,11 @@ const SPECS = {
     consts: [/^(?:public\s+|private\s+|internal\s+)?(?:let|var)\s+(?<name>\w+)\s*(?::[^=\n]+)?=/gm],
     vars: [
       { re: /\b(?:let|var)\s+(?<names>[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\n]+?))?\s*=(?![=>])/g },
-      { re: /\bfor\s+(?<names>[A-Za-z_]\w*)\s+in\b/g },
+      { re: /\bfor\s+(?:case\s+)?(?<names>[A-Za-z_]\w*|\([^)\n]*\))\s+in\b/g, style: 'pattern' },
+      { re: /\b(?:let|var)\s+(?<names>\([^)=\n]*\))\s*(?::[^=\n]+)?=(?!=)/g, style: 'pattern' },
+      { re: /\bcase\s+(?<names>[^\n:=]*\b(?:let|var)\b[^\n:=]*?)\s*[:=]/g, style: 'pattern' },
     ],
+    implicit: [{ re: /\bcatch\s*\{/g, name: 'error', type: 'Error' }], // a catch without a pattern has `error`
     inner: [/\{\s*(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s+in\b/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lynt: {
@@ -171,6 +195,9 @@ const SPECS = {
     functions: [/\b(?:proc|fn)\s+(?<name>(?:::)?[A-Za-z_][\w:]*)\s+\{(?<rawparams>[^{}]*)\}/g],
     vars: [
       { re: /\bset\s+(?<names>[A-Za-z_]\w*)\b/g, first: true },
+      { re: /\b(?:foreach|lmap)\s+(?<names>[A-Za-z_]\w*|\{[^}\n]*\})\s/g, style: 'space' },
+      { re: /\blassign\s+\S+\s+(?<names>[A-Za-z_]\w*(?:[ \t]+[A-Za-z_]\w*)*)/g, style: 'space' },
+      { re: /\bdict\s+(?:for|map)\s+\{(?<names>[^}\n]*)\}/g, style: 'space' },
       { re: /\b(?:const|let|var)\s+(?<names>[A-Za-z_]\w*)\s*=/g },
     ],
     inner: [/\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
@@ -180,8 +207,11 @@ const SPECS = {
     functions: [/\b(?:pub\s+)?fn\s+(?<name>[A-Za-z_]\w*)\s*\(/g],
     classes: [/\b(?:pub\s+)?(?:opaque\s+)?type\s+(?<name>[A-Z]\w*)/g],
     consts: [/^(?:pub\s+)?const\s+(?<name>\w+)\s*(?::[^=\n]+)?=/gm],
-    vars: [{ re: /\b(?:let|const|var)\s+(?:assert\s+)?(?<names>[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\n]+?))?\s*=(?![=>])/g }],
-    inner: [/\bfn\s*\((?<names>[^()]*)\)/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
+    vars: [{ re: /\b(?:let|const|var)\s+(?:assert\s+)?(?<names>[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\n]+?))?\s*=(?![=>])/g },
+      { re: /\blet\s+(?:assert\s+)?(?<names>[#(\[A-Z][^\n=]*?)\s*=(?![=>])/g, style: 'pattern' },
+      { re: /\buse\s+(?<names>[^\n<]*?)\s*<-/g, style: 'pattern' },
+      { re: /\bcatch\s*\(\s*(?<names>[A-Za-z_]\w*)\s*\)/g }],
+    inner: [{ re: /^[ \t]*(?<names>[^\n]*?)\s*(?:\bif\b[^\n]*?)?->/gm, style: 'pattern' }, /\bfn\s*\((?<names>[^()]*)\)/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lync: {
     exts: ['.lync', '.c', '.h'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'typed',
@@ -189,8 +219,9 @@ const SPECS = {
     classes: [/\b(?:typedef\s+)?(?:struct|enum|union)\s+(?<name>[A-Z]\w*)/g],
     consts: [/^[ \t]*#define\s+(?<name>[A-Z_][A-Z0-9_]*)\b/gm],
     vars: [
-      { re: /(?:^|[;{(])[ \t]*(?:const\s+|static\s+)?(?:struct\s+)?(?<type>(?:LynVal|LynNode|LynApp|LynReqCtx|char|int|long|short|int64_t|uint64_t|size_t|double|float|bool|[A-Z]\w*)(?:\s*\*+)?)(?:\s+|\s*\*\s*)(?<names>[A-Za-z_]\w*)\s*(?=;|=(?![=>]))/gm },
-      { re: /\b(?:let|var)\s+(?<names>[A-Za-z_]\w*)\s*=(?![=>])/g },
+      { re: /(?:^|[;{(])[ \t]*(?:const\s+|static\s+)?(?:struct\s+)?(?<type>(?:LynVal|LynNode|LynApp|LynReqCtx|char|int|long|short|int64_t|uint64_t|size_t|double|float|bool|[A-Z]\w*)(?:\s*\*+)?)(?:\s+|\s*\*\s*)(?<names>[A-Za-z_]\w*)\s*(?=[;,]|=(?![=>]))/gm, multi: true },
+      { re: /\b(?:let|var|const)\s+(?<names>[A-Za-z_]\w*)\s*=(?![=>])/g },
+      { re: /\bcatch\s*\(\s*(?<names>[A-Za-z_]\w*)\s*\)/g },
     ],
     inner: [/\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
@@ -200,7 +231,9 @@ const SPECS = {
     classes: [/\b(?:struct|class|enum(?:\s+class)?|namespace)\s+(?<name>[A-Z]\w*)/g],
     consts: [/^[ \t]*(?:static\s+)?(?:constexpr|const)\s+[A-Za-z_][\w:<>]*\s*[&*]?\s*(?<name>[A-Za-z_]\w*)\s*=/gm],
     vars: [
-      { re: /(?:^|[;{(])[ \t]*(?:const\s+|static\s+|constexpr\s+)?(?<type>(?:auto|std::[\w:<>]+|lyn::[\w:<>]+|char|int|long|short|int64_t|uint64_t|size_t|double|float|bool|[A-Z][\w:<>]*)(?:\s*[&*]+)?)(?:\s+|\s*[&*]+\s*)(?<names>[A-Za-z_]\w*)\s*(?=;|=(?![=>]))/gm },
+      { re: /(?:^|[;{(])[ \t]*(?:const\s+|static\s+|constexpr\s+)?(?<type>(?:auto|std::[\w:<>]+|lyn::[\w:<>]+|char|int|long|short|int64_t|uint64_t|size_t|double|float|bool|[A-Z][\w:<>]*)(?:\s*[&*]+)?)(?:\s+|\s*[&*]+\s*)(?<names>[A-Za-z_]\w*)\s*(?=[;,{]|=(?![=>])|:(?!:))/gm, multi: true },
+      { re: /\bauto\s*[&*]*\s*\[(?<names>[^\]\n]*)\]/g },
+      { re: /\bcatch\s*\(\s*(?:const\s+)?[\w:<>]+\s*[&*]*\s*(?<names>[A-Za-z_]\w*)\s*\)/g },
     ],
     inner: [/\[[^\]\n]*\]\s*\((?<names>[^()\n]*)\)/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g],
   },
@@ -229,13 +262,68 @@ const FRAMEWORK_FILES = {
 };
 const HELPER_FILE = /^(?:LynBase\.(?:cs|java)|helpers\.(?:py|rb|lua)|Helpers\.pm)$/;
 
-const KEYWORDS = new Set(('abstract actor and andalso as async await begin break case catch class const continue def defcomponent defmodule '
-  + 'defp default defer del do done echo else elseif elsif end ensure enum except export extends false final finally fn for foreach from '
-  + 'fun func function global goto guard if impl implements import in interface is lambda let local loop match mut my namespace new nil '
-  + 'none not null of opaque or orelse our package panic pass private proc protected protocol pub public raise readonly rec record repeat '
-  + 'require rescue return sealed self set static struct sub super switch then this throw throws todo trait true try type typeof union '
-  + 'unless until use using var void when where while with yield FILLER')
-  .split(' '));
+/** Words of JavaScript that also stand in the browser code some ports allow inside a page. */
+const JS_WORDS = 'async await break case catch class const continue debugger default delete do else export extends false finally for '
+  + 'function if import in instanceof let new null return super switch this throw true try typeof undefined var void while with yield';
+
+/**
+ * Each language's reserved words: never a variable, a parameter or a function. A word that is reserved in one language is
+ * an ordinary name in another (`actor`, `done`, `type`, `set`, `record`, `default`), so every language has its own list.
+ */
+const RESERVED = {
+  lyn: 'abstract and array as break callable case catch class clone const continue declare default do echo else elseif empty '
+    + 'enddeclare endfor endforeach endif endswitch endwhile enum eval exit extends false final finally fn for foreach function global '
+    + 'goto if implements include include_once instanceof insteadof interface isset list match namespace new null or print private '
+    + 'protected public readonly require require_once return self parent static switch throw trait true try unset use var while xor yield',
+  lyng: 'break case chan const continue default defer else fallthrough false for func go goto if import interface iota map nil '
+    + 'package range return select struct switch true type var',
+  lynr: 'alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or redo rescue '
+    + 'retry return self super then true undef unless until when while yield __method__ __FILE__ __LINE__',
+  lynp: 'my our local state sub package use no require if elsif else unless while until for foreach last next redo return do eval '
+    + 'and or not xor eq ne lt gt le ge cmp undef qw q qq',
+  lynpy: 'False None True and as assert async await break class continue def del elif else except finally for from global if '
+    + 'import in is lambda nonlocal not or pass raise return try while with yield',
+  lynj: 'abstract assert boolean break byte case catch char class const continue default do double else enum extends false final '
+    + 'finally float for goto if implements import instanceof int interface long native new null package private protected public '
+    + 'return short static strictfp super switch synchronized this throw throws transient true try var void volatile while',
+  lyncs: 'abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else '
+    + 'enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long '
+    + 'namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof '
+    + 'stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void '
+    + 'volatile while async await',
+  lynl: 'and break do else elseif end false for function goto if in local nil not or repeat return then true until while',
+  lynz: 'addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else '
+    + 'enum errdefer error export extern false fn for if inline noalias noinline nosuspend null opaque or orelse packed pub resume '
+    + 'return linksection struct suspend switch test threadlocal true try undefined union unreachable usingnamespace var volatile while',
+  lynrs: 'as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub '
+    + 'ref return self Self static struct super trait true type unsafe use where while',
+  lynd: 'abstract as assert async await break case catch class const continue default do dynamic else enum extends false final '
+    + 'finally for if implements import in is late new null required rethrow return super switch this throw true try var void while '
+    + 'with yield',
+  lynx: 'after alias and case catch cond def defmacro defmodule defp defstruct do else end false fn for if import in nil not or '
+    + 'quote raise receive require rescue true try unless unquote use when with',
+  lyne: 'after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse receive rem try when xor',
+  lyno: 'and as assert begin class constraint do done downto else end exception external false for fun function functor if in '
+    + 'include inherit initializer lazy let match method module mutable new nonrec object of open or private rec sig struct then to '
+    + 'true try type val virtual when while with',
+  lyncb: `FILLER ${JS_WORDS}`,
+  lyns: 'associatedtype class deinit enum extension fileprivate func import init inout internal let open operator private protocol '
+    + 'public rethrows static struct subscript typealias var break case continue default defer do else fallthrough for guard if in '
+    + 'repeat return switch where while as catch false is nil super self Self throw throws true try await async',
+  lynt: `proc set if else elseif then for foreach while return expr namespace global variable upvar switch break continue catch try `
+    + `finally ${JS_WORDS}`,
+  lyngl: `as assert auto case const delegate derive echo else fn if implement import let macro opaque panic pub test todo type use ${JS_WORDS}`,
+  lync: `auto break case char const continue default do double else enum extern float for goto if inline int long register restrict `
+    + `return short signed sizeof static struct switch typedef union unsigned void volatile while bool true false NULL ${JS_WORDS}`,
+  lyncpp: 'alignas alignof and asm auto bool break case catch char class const constexpr const_cast continue decltype default '
+    + 'delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable '
+    + 'namespace new noexcept nullptr operator or private protected public register reinterpret_cast return short signed sizeof '
+    + 'static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union '
+    + 'unsigned using virtual void volatile while co_await co_return co_yield concept requires',
+};
+const KEYWORDS_OF = Object.fromEntries(Object.entries(RESERVED).map(([id, words]) => [id, new Set(words.split(/\s+/))]));
+/** The reserved words of a language; a language added later without a list gets those of JavaScript. */
+const keywordsOf = (langId) => KEYWORDS_OF[langId] || (KEYWORDS_OF[langId] = new Set(JS_WORDS.split(' ')));
 
 const CODE = 0;
 const LITERAL = 1; // strings and comments
@@ -563,12 +651,13 @@ function docAbove(spec, lines, line, langId) {
 }
 
 /** Parameter names (with their types where the language writes them) in a parameter list. */
-function parseParams(style, list, offset) {
+function parseParams(style, list, offset, keywords = keywordsOf('')) {
   const out = [];
+  if (style.startsWith('pattern:')) return patternNames(style.slice(8), list, offset, keywords);
   if (style === 'space') {
     for (const m of list.matchAll(/\b(?<name>[A-Za-z_]\w*)\b/g)) {
       const name = m.groups.name;
-      if (!KEYWORDS.has(name) && name !== '_') out.push({ name, type: '', start: offset + m.index });
+      if (!keywords.has(name) && name !== '_') out.push({ name, type: '', start: offset + m.index });
     }
     return out;
   }
@@ -597,9 +686,67 @@ function parseParams(style, list, offset) {
       const searchFrom = style === 'typed' || style === 'php' ? (m.groups.type || '').length
         : style === 'swift' ? m[0].lastIndexOf(name, m[0].indexOf(':') >= 0 ? m[0].indexOf(':') : m[0].length) : 0;
       const at = part.indexOf(name, Math.max(0, searchFrom));
-      if (!KEYWORDS.has(name) && name !== '_') out.push({ name, type: (m.groups.type || '').trim(), start: offset + from + leadShift + Math.max(0, at) });
+      if (!keywords.has(name) && name !== '_') out.push({ name, type: (m.groups.type || '').trim(), start: offset + from + leadShift + Math.max(0, at) });
     }
     from = i + 1;
+  }
+  return out;
+}
+
+/** After the first name of a declaration, the names that follow it in the same statement, separated by commas at depth 0. */
+function moreDeclarators(code, at) {
+  const out = [];
+  let d = 0;
+  for (let i = at; i < code.length; i++) {
+    const c = code[i];
+    if ('([{'.includes(c)) d++;
+    else if (')]}'.includes(c)) { if (--d < 0) break; }
+    else if (d === 0 && c === ';') break;
+    else if (d === 0 && c === ',') {
+      const m = /^\s*[*&]*\s*([A-Za-z_]\w*)\s*(?=[=;,\[])/.exec(code.slice(i + 1, i + 200));
+      if (m) out.push({ name: m[1], start: i + 1 + m[0].lastIndexOf(m[1]) });
+    }
+  }
+  return out;
+}
+
+/**
+ * The names a destructuring pattern binds: `(a, b)`, `Ok((id, at))`, `{:ok, value}`, `{H, M, S}`, `#(x, y)`,
+ * `Point { x: px }`, `%{name: nm}`, `[first | rest]`. Not constructors, modules, atoms, field labels or calls.
+ */
+function patternNames(langId, list, offset, keywords) {
+  const out = [];
+  let text = list;
+  // A guard is not part of the pattern; an OCaml or Swift type annotation names no variable.
+  const guard = /\s(?:when|if)\s/.exec(text);
+  if (guard && langId !== 'lyns') text = text.slice(0, guard.index);
+  if (langId === 'lyno' || langId === 'lyns') text = text.replace(/:[^,()\[\]{}]*/g, (t) => ' '.repeat(t.length));
+  // On a line such as `{Enum.map(items, fn item ->` or `case X of {ok, V} ->` the pattern is what follows the last opener.
+  const opener = /(?:\b(?:fn|fun|function|of|with|case|do)\b|->|;)/g;
+  let cut = 0;
+  for (const m of text.matchAll(opener)) cut = m.index + m[0].length;
+  if (cut) {
+    offset += cut;
+    text = text.slice(cut);
+  }
+  // A pattern holds no call, comparison or markup: then this was an expression (a cond test, an if), not a pattern.
+  if ((langId !== 'lyns' && /(?<![.\w:#?])[a-z_]\w*[?!]?\s*\(/.test(text)) || /\.[a-z_]\w*[?!]?\s*\(/.test(langId === 'lyns' ? '' : text)
+    || /=:=|==|\/=|=<|>=|!=|&&|\|\||<[A-Za-z/]|\w\s*\[|\band(?:also)?\b|\bor(?:else)?\b|\bnot\b/.test(text)
+    || (langId === 'lynx' && /\bin\b/.test(text))) return out;
+  const isVar = langId === 'lyne' ? /^[A-Z_]/ : /^[a-z_]/;
+  for (const m of text.matchAll(/[A-Za-z_]\w*/g)) {
+    const name = m[0];
+    const before = text.slice(0, m.index).replace(/\s+$/, '');
+    const after = text.slice(m.index + name.length).replace(/^\s+/, '');
+    if (!isVar.test(name) || name === '_' || keywords.has(name)) continue;
+    if (langId === 'lyne' && name.startsWith('_')) continue;
+    if (/\d$/.test(text.slice(0, m.index))) continue; // the rest of a number: `0x1F`
+    const prev = before.slice(-1);
+    if (text[m.index - 1] === ':' || /[?#^@'$]/.test(prev) || (prev === '.' && !before.endsWith('..'))) continue; // an atom, path, macro, record, pin or member
+    if (/^(?:\(|\.(?!\.)|::|!)/.test(after)) continue; // a call, a module or a path
+    if (/^\{/.test(after) && langId !== 'lyne') continue; // a struct's name
+    if (/^:(?![:=])/.test(after) && langId !== 'lyno') continue; // a field label: `x: px`, `name: nm`
+    out.push({ name, type: '', start: offset + m.index });
   }
   return out;
 }
@@ -610,6 +757,7 @@ function parseParams(style, list, offset) {
  */
 function indexText(langId, text, file = '') {
   const spec = SPECS[langId];
+  const KEYWORDS = keywordsOf(langId);
   const scanned = scan(langId, text);
   const { code } = scanned;
   const lines = text.split('\n');
@@ -658,14 +806,14 @@ function indexText(langId, text, file = '') {
       if (m.groups.rawparams !== undefined) {
         const rpOff = m.index + m[0].lastIndexOf(m.groups.rawparams);
         paramText = text.slice(rpOff, rpOff + m.groups.rawparams.length).replace(/\s+/g, ' ').trim();
-        params = parseParams(spec.params, m.groups.rawparams, rpOff);
+        params = parseParams(spec.params, m.groups.rawparams, rpOff, KEYWORDS);
       } else {
         const paren = code[after - 1] === '(' ? after - 1 : /^\s*\(/.test(code.slice(after, after + 20)) ? code.indexOf('(', after) : -1;
         if (paren >= 0) {
           const end = matchClose(code, paren, '(', ')');
           if (end > 0) {
             paramText = text.slice(paren + 1, end).replace(/\s+/g, ' ').trim();
-            params = parseParams(spec.params, code.slice(paren + 1, end), paren + 1);
+            params = parseParams(spec.params, code.slice(paren + 1, end), paren + 1, KEYWORDS);
             after = end + 1;
           }
         }
@@ -703,15 +851,16 @@ function indexText(langId, text, file = '') {
   }
 
   const locals = new Set(symbols.map((s) => s.start));
-  const addNames = (m, scopeFns, first) => {
+  const addNames = (m, scopeFns, first, as) => {
     const base = groupStart(m, 'names');
-    const style = m.groups.names.includes('$') && langId === 'lyn' ? 'php'
+    const style = as ? (as === 'pattern' ? `pattern:${langId}` : as)
+      : m.groups.names.includes('$') && langId === 'lyn' ? 'php'
       : langId === 'lyng' ? 'go'
         : langId === 'lyncb' ? 'cobol'
           : langId === 'lyncpp' ? 'typed'
             : (langId === 'lyno' && !m.groups.names.includes(',')) ? 'space' : 'plain';
     const inner = m.groups.names.replace(/^\(/, ' ').replace(/\)$/, ' ');
-    for (const p of parseParams(style, inner, base)) {
+    for (const p of parseParams(style, inner, base, KEYWORDS)) {
       if (locals.has(p.start) || p.name === '_') continue;
       // In languages without a declaration keyword a later `x = ...`, also in a nested handler, sets the same name.
       const scope = first ? scopeFns[0] : scopeFns[scopeFns.length - 1];
@@ -720,18 +869,38 @@ function indexText(langId, text, file = '') {
       add({ name: p.name, kind: 'variable', type: (m.groups.type || p.type || '').trim(), start: p.start, from: scope.decl, to: scope.to });
     }
   };
-  for (const { re, first } of spec.vars) {
+  for (const { re, first, style, multi } of spec.vars) {
     for (const m of code.matchAll(re)) {
       const fns = within(groupStart(m, 'names'));
-      if (fns.length && !KEYWORDS.has(m.groups.names.trim()) && !/^(?:return|new|else|throw|await|yield)\b/.test(m.groups.type || '')) addNames(m, fns, first);
+      if (fns.length && !KEYWORDS.has(m.groups.names.trim()) && !/^(?:return|new|else|throw|await|yield)\b/.test(m.groups.type || '')) {
+        addNames(m, fns, first, style);
+        if (multi) {
+          // `int a = 1, b = 2;` and `char *x = NULL, *y = NULL;`: the other names of the same statement
+          const scope = fns[fns.length - 1];
+          for (const d of moreDeclarators(code, m.index + m[0].length)) {
+            if (locals.has(d.start) || KEYWORDS.has(d.name)) continue;
+            locals.add(d.start);
+            add({ name: d.name, kind: 'variable', type: (m.groups.type || '').trim(), start: d.start, from: scope.decl, to: scope.to });
+          }
+        }
+      }
     }
   }
-  for (const re of spec.inner) {
+  // Names a block declares without writing them: Swift's `catch { ... error ... }`
+  for (const { re, name, type } of spec.implicit || []) {
+    for (const m of code.matchAll(re)) {
+      const open = m.index + m[0].length - 1;
+      const close = matchClose(code, open, '{', '}');
+      if (close > 0 && within(m.index).length) add({ name, kind: 'variable', type, start: m.index, from: open, to: close });
+    }
+  }
+  for (const entry of spec.inner) {
+    const { re, style } = entry instanceof RegExp ? { re: entry } : entry;
     for (const m of code.matchAll(re)) {
       const fns = within(groupStart(m, 'names'));
       if (!fns.length) continue;
       const before = symbols.length;
-      addNames(m, fns, false);
+      addNames(m, fns, false, style);
       for (const s of symbols.slice(before)) s.kind = 'lambda';
     }
   }
@@ -993,6 +1162,7 @@ function completeAt(project, file, text, at, others = new Map()) {
   const open = new Map(others).set(file, text);
   const doc = project.file(file, text);
   const { langId } = project;
+  const KEYWORDS = keywordsOf(langId);
   let from = at;
   while (from > 0 && (/\w/.test(text[from - 1]) || (langId === 'lyncb' && text[from - 1] === '-'))) from--;
   const dedupe = (list) => {
@@ -1019,7 +1189,7 @@ function completeAt(project, file, text, at, others = new Map()) {
     if (!tag || !/\s$/.test(before)) return reply('none', []);
     if (!/^[A-Z]/.test(lastPart(tag.name))) return reply('attributes', []);
     const comp = pickComponent(project.all(open).flatMap((f) => f.symbols).filter((s) => s.kind === 'component' && s.name === lastPart(tag.name)), file);
-    const params = comp ? parseParams(SPECS[langId].params, comp.params, 0) : [];
+    const params = comp ? parseParams(SPECS[langId].params, comp.params, 0, keywordsOf(langId)) : [];
     return reply('props', params.filter((p) => !/^\$?children$/i.test(p.name)).map((p) => ({ name: p.name.replace(/^\$/, ''), kind: 'prop', type: p.type })));
   }
   if (kind === TEXT || (kind === LITERAL && !sigil)) return reply('none', []);
@@ -1061,4 +1231,4 @@ function describe(index, s) {
   return line.length > 160 ? `${line.slice(0, 157)}...` : line || s.name;
 }
 
-module.exports = { SPECS, scan, tagProblems, indexText, ProjectIndex, resolveAt, completeAt, describe, qualifierAt };
+module.exports = { SPECS, keywordsOf, scan, tagProblems, indexText, ProjectIndex, resolveAt, completeAt, describe, qualifierAt };
