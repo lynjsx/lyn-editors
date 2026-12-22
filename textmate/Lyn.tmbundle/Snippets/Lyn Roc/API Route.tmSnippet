@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>API Route</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocroute</string>
+  <key>content</key>
+  <string># @Route(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
+${3:api_items}! : Str =&gt; Str
+${3:api_items}! = |_req| {
+    Lyn.obj([(&quot;ok&quot;, Lyn.bool(True))]$0)
+}</string>
+  <key>uuid</key>
+  <string>20712C7D-2867-4CE3-A06F-2877E8B720CB</string>
+</dict>
+</plist>

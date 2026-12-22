@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>paadmin</string>
+  <key>content</key>
+  <string>// @Rpc
+// @Admin(group='${1:Dashboard}', type='${2:table}', title='${3:Overview}', order=${4:10})
+function ${5:adminOverview}: TLynVal;
+begin
+  Result := LynArr$0;
+end;</string>
+  <key>uuid</key>
+  <string>5209DE8D-5A3F-4AF7-AABF-340FFC4FB4FD</string>
+</dict>
+</plist>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Interactive Component</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocscomp</string>
+  <key>content</key>
+  <string># @Page(&quot;/${1:counter}&quot;)
+${2:Counter}! : Str =&gt; Str
+${2:Counter}! = |_props| {
+    ${3:count} = State.use!(&quot;${3:count}&quot;, Lyn.int(${4:0}))
+    &lt;section&gt;
+        &lt;button type=&quot;button&quot; onClick={|| { $${3:count} = $${3:count} + 1 }}&gt;
+            Count: {${3:count}}$0
+        &lt;/button&gt;
+    &lt;/section&gt;
+}</string>
+  <key>uuid</key>
+  <string>C4550495-4447-48C3-AC4F-8817C8D780A7</string>
+</dict>
+</plist>

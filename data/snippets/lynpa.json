@@ -1,0 +1,148 @@
+{
+  "Component": {
+    "prefix": "pacomp",
+    "body": [
+      "// @Component",
+      "function ${1:Card}(props: TLynVal): TLynNode;",
+      "begin",
+      "  Result := (",
+      "    <section class=\"${2:card}\">",
+      "      <h2>{props['title']}</h2>",
+      "      {props['children']}$0",
+      "    </section>",
+      "  );",
+      "end;"
+    ],
+    "description": "A zero-JS SSR component in Lyn Pascal"
+  },
+  "Interactive Component": {
+    "prefix": "pascomp",
+    "body": [
+      "// @Component",
+      "function ${1:Counter}(props: TLynVal): TLynNode;",
+      "var",
+      "  ${2:count}: TLynVal;",
+      "begin",
+      "  ${2:count} := state(${3:0});",
+      "  Result := (",
+      "    <button type=\"button\" onClick={procedure begin ${2:count} := ${2:count} + 1; end}>",
+      "      {${2:count}}$0",
+      "    </button>",
+      "  );",
+      "end;"
+    ],
+    "description": "An interactive reactive island component"
+  },
+  "Page": {
+    "prefix": "papage",
+    "body": [
+      "// @Page('/${1:items}')",
+      "function ${2:ItemsPage}(props: TLynVal): TLynNode;",
+      "begin",
+      "  LynPageTitle('${3:Items}');",
+      "  Result := (",
+      "    <main>",
+      "      <h1>${0:Items}</h1>",
+      "    </main>",
+      "  );",
+      "end;"
+    ],
+    "description": "A routed page component"
+  },
+  "Layout": {
+    "prefix": "palayout",
+    "body": [
+      "// @Layout",
+      "function ${1:Layout}(props: TLynVal): TLynNode;",
+      "begin",
+      "  LynPageTitle('${2:App}');",
+      "  LynPageHead('<link rel=\"stylesheet\" href=\"/style.css\">');",
+      "  Result := (",
+      "    <main>{props['children']}$0</main>",
+      "  );",
+      "end;"
+    ],
+    "description": "A page layout wrapper"
+  },
+  "State": {
+    "prefix": "pastate",
+    "body": [
+      "${1:value} := state(${0:0});"
+    ],
+    "description": "Reactive client state variable"
+  },
+  "Context": {
+    "prefix": "pactx",
+    "body": [
+      "${1:cart} := context('${2:cart}', ${0:LynObj});"
+    ],
+    "description": "Shared cross-island reactive context"
+  },
+  "Live": {
+    "prefix": "palive",
+    "body": [
+      "${1:feed} := live('${2:channel}', ${0:LynArr});"
+    ],
+    "description": "Server-pushed SSE live binding"
+  },
+  "Server RPC": {
+    "prefix": "parpc",
+    "body": [
+      "// @Rpc",
+      "// @Public",
+      "function ${1:saveItem}(const ${2:name}: AnsiString): TLynVal;",
+      "begin",
+      "  if Trim(${2:name}) = '' then LynThrow(400, '${3:Name is required}');",
+      "  Result := LynObj([LynStr('ok'), LynBool(True), LynStr('name'), LynStr(${2:name})])$0;",
+      "end;"
+    ],
+    "description": "Server-side RPC function callable from event handlers"
+  },
+  "API Route": {
+    "prefix": "paroute",
+    "body": [
+      "// @Route('${1|GET,POST,PUT,PATCH,DELETE|}', '/api/${2:items}')",
+      "function ${3:ApiItems}(const Req: TLynRequest): TLynResponse;",
+      "begin",
+      "  Result := LynResJson(LynArr)$0;",
+      "end;"
+    ],
+    "description": "JSON REST API endpoint"
+  },
+  "Admin Panel": {
+    "prefix": "paadmin",
+    "body": [
+      "// @Rpc",
+      "// @Admin(group='${1:Dashboard}', type='${2|table,stats,chart,log,detail,form,action,import|}', title='${3:Overview}', order=${4:10})",
+      "function ${5:adminOverview}: TLynVal;",
+      "begin",
+      "  Result := LynArr$0;",
+      "end;"
+    ],
+    "description": "Auto-discovered Admin Console panel"
+  },
+  "Permission Gate": {
+    "prefix": "paperm",
+    "body": [
+      "// @Rpc",
+      "// @Permission('${1:items.manage}', '${2:Manage Items}', '${3:Items}')",
+      "function ${4:deleteItem}(id: Int64): TLynVal;",
+      "begin",
+      "  LynDbExec('DELETE FROM items WHERE id = ?', [LynInt(id)]);",
+      "  Result := LynBool(True)$0;",
+      "end;"
+    ],
+    "description": "RBAC permission-gated server action"
+  },
+  "Scheduled Task": {
+    "prefix": "pasched",
+    "body": [
+      "// @Schedule('${1:*/5 * * * *}')",
+      "procedure ${2:periodicJob};",
+      "begin",
+      "  $0",
+      "end;"
+    ],
+    "description": "5-field Vixie cron scheduled task"
+  }
+}

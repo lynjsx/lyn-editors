@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Component</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>pacomp</string>
+  <key>content</key>
+  <string>// @Component
+function ${1:Card}(props: TLynVal): TLynNode;
+begin
+  Result := (
+    &lt;section class=&quot;${2:card}&quot;&gt;
+      &lt;h2&gt;{props['title']}&lt;/h2&gt;
+      {props['children']}$0
+    &lt;/section&gt;
+  );
+end;</string>
+  <key>uuid</key>
+  <string>FEA9FA2D-F6DF-4A5B-AED7-98EB946F9095</string>
+</dict>
+</plist>

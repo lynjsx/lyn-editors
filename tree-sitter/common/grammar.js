@@ -16,7 +16,10 @@ function between(open, close) {
 
 // "a ${m["b"]} c": quotes inside an interpolation don't end the string. Two levels of brackets are enough in practice.
 const INTERPOLATION = { lynr: ['#', '\\{', '\\}'], lynx: ['#', '\\{', '\\}'], lynd: ['\\$', '\\{', '\\}'], lyns: ['\\\\', '\\(', '\\)'] };
+// Pascal has no backslash escapes: 'C:\' ends at its second quote, and '' inside a string is two strings side by side.
+const NO_ESCAPES = ['lynpa'];
 function quoted(q, id) {
+  if (NO_ESCAPES.includes(id)) return new RegExp(`${q}[^${q}\\n]*${q}`);
   const [sign, open, close] = INTERPOLATION[id] || [];
   if (!sign) return new RegExp(`${q}([^${q}\\\\]|\\\\(.|\\n))*${q}`);
   const text = `"([^"\\\\]|\\\\.)*"|'([^'\\\\\\n]|\\\\.)*'`, not = `[^"'${open}${close}]`;

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Interactive Component</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>pascomp</string>
+  <key>content</key>
+  <string>// @Component
+function ${1:Counter}(props: TLynVal): TLynNode;
+var
+  ${2:count}: TLynVal;
+begin
+  ${2:count} := state(${3:0});
+  Result := (
+    &lt;button type=&quot;button&quot; onClick={procedure begin ${2:count} := ${2:count} + 1; end}&gt;
+      {${2:count}}$0
+    &lt;/button&gt;
+  );
+end;</string>
+  <key>uuid</key>
+  <string>B6693AED-BE1F-4213-A617-D8AB5C2FD05D</string>
+</dict>
+</plist>

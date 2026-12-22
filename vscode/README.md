@@ -1,6 +1,6 @@
 # Lyn for VS Code (Multi-Language JSX)
 
-Unified language support for the entire **LynJSx ecosystem** across all **20 languages**:
+Unified language support for the entire **LynJSx ecosystem** across all **22 languages**:
 
 | Language | Extension | CLI / LSP | Directives / Attributes |
 | --- | --- | --- | --- |
@@ -24,16 +24,18 @@ Unified language support for the entire **LynJSx ecosystem** across all **20 lan
 | **Lyn Gleam** | `.lyngl` | `lyngl lsp` | `// @Route`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @RateLimit` |
 | **Lyn C** | `.lync` | `lync lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @Job` |
 | **Lyn C++** | `.lyncpp` | `lyncpp lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Public`, `// @Auth`, `// @Job`, `// @Init` |
+| **Lyn Pascal** | `.lynpa` | `lynpa lsp` | `// @Page`, `// @Route`, `// @Layout`, `// @Component`, `// @Rpc`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Schedule` |
+| **Lyn Roc** | `.lynroc` | `lynroc lsp` | `# @Page`, `# @Layout`, `# @NotFound`, `# @Rpc`, `# @Route`, `# @Admin`, `# @Permission`, `# @Auth`, `# @Schedule`, `# @Module` |
 
 ## Features
 
-- **Native Host + JSX Syntax Highlighting** for all 20 languages, including capitalized component declarations, `<Component />` tags, reactive primitives (`state`, `context`, `live`, `call`, `isAllowed`/`is_allowed`), directives/attributes, `on*` event attributes, and `permission="..."` RBAC attributes.
-- **42 Custom Light/Dark SVG File Icons** (one pair per extension, plus native `.tcl`).
+- **Native Host + JSX Syntax Highlighting** for all 22 languages, including capitalized component declarations, `<Component />` tags, reactive primitives (`state`, `context`, `live`, `call`, `isAllowed`/`is_allowed`), directives/attributes, `on*` event attributes, and `permission="..."` RBAC attributes.
+- **46 Custom Light/Dark SVG File Icons** (one pair per extension, plus native `.tcl`).
 - **Zero-Dependency Built-in LSP 3.17 Client** automatically connecting to each language CLI (`<cli> lsp`) for live diagnostics, hover cards, completions, go-to-definition, and document outline symbols.
-- **Project-Wide Code Intelligence** across all 20 languages: hover, go-to-definition, and completions for local variables, parameters, functions, components, props, and classes—even while a file doesn't compile.
+- **Project-Wide Code Intelligence** across all 22 languages: hover, go-to-definition, and completions for local variables, parameters, functions, components, props, and classes—even while a file doesn't compile.
 - **Missing Tags Marked Where They Open**: unclosed JSX elements are underlined at their opening tag.
-- **Auto-Closing JSX Tags** across all 20 languages (`lyn.autoCloseTags`).
-- **Idiomatic Snippets** for all 20 languages (components, stateful islands, `state`, `context`, `live`, `call`, `route`, `admin`, `permission`).
+- **Auto-Closing JSX Tags** across all 22 languages (`lyn.autoCloseTags`).
+- **Idiomatic Snippets** for all 22 languages (components, stateful islands, `state`, `context`, `live`, `call`, `route`, `admin`, `permission`).
 - **Multi-Language Commands**:
   - `Lyn: Compile & Preview Host Code + JS`
   - `Lyn: Build / Precompile Project`
@@ -45,7 +47,7 @@ Unified language support for the entire **LynJSx ecosystem** across all **20 lan
 ## Installation
 
 ```bash
-code --install-extension lyn-vscode-0.9.5.vsix --force
+code --install-extension lyn-vscode-0.9.8.vsix --force
 ```
 
 Override any CLI binary path in settings (`lyn.<lang>.binPath` or `lyn.phpPath`) if it is not in your project directory, sibling repo, or on `PATH`.

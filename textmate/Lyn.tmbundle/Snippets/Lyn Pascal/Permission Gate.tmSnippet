@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Permission Gate</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>paperm</string>
+  <key>content</key>
+  <string>// @Rpc
+// @Permission('${1:items.manage}', '${2:Manage Items}', '${3:Items}')
+function ${4:deleteItem}(id: Int64): TLynVal;
+begin
+  LynDbExec('DELETE FROM items WHERE id = ?', [LynInt(id)]);
+  Result := LynBool(True)$0;
+end;</string>
+  <key>uuid</key>
+  <string>4E5D0E9D-46C5-4A41-AECD-64B9E03DE487</string>
+</dict>
+</plist>

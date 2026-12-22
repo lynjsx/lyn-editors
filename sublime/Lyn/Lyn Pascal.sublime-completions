@@ -1,0 +1,77 @@
+{
+  "scope": "source.lynpa",
+  "completions": [
+    {
+      "trigger": "pacomp",
+      "contents": "// @Component\nfunction ${1:Card}(props: TLynVal): TLynNode;\nbegin\n  Result := (\n    <section class=\"${2:card}\">\n      <h2>{props['title']}</h2>\n      {props['children']}$0\n    </section>\n  );\nend;",
+      "details": "A zero-JS SSR component in Lyn Pascal",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "pascomp",
+      "contents": "// @Component\nfunction ${1:Counter}(props: TLynVal): TLynNode;\nvar\n  ${2:count}: TLynVal;\nbegin\n  ${2:count} := state(${3:0});\n  Result := (\n    <button type=\"button\" onClick={procedure begin ${2:count} := ${2:count} + 1; end}>\n      {${2:count}}$0\n    </button>\n  );\nend;",
+      "details": "An interactive reactive island component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "papage",
+      "contents": "// @Page('/${1:items}')\nfunction ${2:ItemsPage}(props: TLynVal): TLynNode;\nbegin\n  LynPageTitle('${3:Items}');\n  Result := (\n    <main>\n      <h1>${0:Items}</h1>\n    </main>\n  );\nend;",
+      "details": "A routed page component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "palayout",
+      "contents": "// @Layout\nfunction ${1:Layout}(props: TLynVal): TLynNode;\nbegin\n  LynPageTitle('${2:App}');\n  LynPageHead('<link rel=\"stylesheet\" href=\"/style.css\">');\n  Result := (\n    <main>{props['children']}$0</main>\n  );\nend;",
+      "details": "A page layout wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "pastate",
+      "contents": "${1:value} := state(${0:0});",
+      "details": "Reactive client state variable",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "pactx",
+      "contents": "${1:cart} := context('${2:cart}', ${0:LynObj});",
+      "details": "Shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "palive",
+      "contents": "${1:feed} := live('${2:channel}', ${0:LynArr});",
+      "details": "Server-pushed SSE live binding",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "parpc",
+      "contents": "// @Rpc\n// @Public\nfunction ${1:saveItem}(const ${2:name}: AnsiString): TLynVal;\nbegin\n  if Trim(${2:name}) = '' then LynThrow(400, '${3:Name is required}');\n  Result := LynObj([LynStr('ok'), LynBool(True), LynStr('name'), LynStr(${2:name})])$0;\nend;",
+      "details": "Server-side RPC function callable from event handlers",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "paroute",
+      "contents": "// @Route('${1:GET}', '/api/${2:items}')\nfunction ${3:ApiItems}(const Req: TLynRequest): TLynResponse;\nbegin\n  Result := LynResJson(LynArr)$0;\nend;",
+      "details": "JSON REST API endpoint",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "paadmin",
+      "contents": "// @Rpc\n// @Admin(group='${1:Dashboard}', type='${2:table}', title='${3:Overview}', order=${4:10})\nfunction ${5:adminOverview}: TLynVal;\nbegin\n  Result := LynArr$0;\nend;",
+      "details": "Auto-discovered Admin Console panel",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "paperm",
+      "contents": "// @Rpc\n// @Permission('${1:items.manage}', '${2:Manage Items}', '${3:Items}')\nfunction ${4:deleteItem}(id: Int64): TLynVal;\nbegin\n  LynDbExec('DELETE FROM items WHERE id = ?', [LynInt(id)]);\n  Result := LynBool(True)$0;\nend;",
+      "details": "RBAC permission-gated server action",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "pasched",
+      "contents": "// @Schedule('${1:*/5 * * * *}')\nprocedure ${2:periodicJob};\nbegin\n  $0\nend;",
+      "details": "5-field Vixie cron scheduled task",
+      "kind": "snippet"
+    }
+  ]
+}

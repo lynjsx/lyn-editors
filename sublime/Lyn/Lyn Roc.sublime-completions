@@ -1,0 +1,83 @@
+{
+  "scope": "source.lynroc",
+  "completions": [
+    {
+      "trigger": "rocpage",
+      "contents": "# @Page(\"/${1:items}\")\n${2:Items}! : Str => Str\n${2:Items}! = |_props| {\n    Lyn.page_title!(\"${3:Items}\")\n    <main>\n        <h1>${0:Items}</h1>\n    </main>\n}",
+      "details": "A routed page component in Lyn Roc",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "roclayout",
+      "contents": "# @Layout\n${1:Layout}! : Str => Str\n${1:Layout}! = |props| {\n    Lyn.page_title!(\"${2:App}\")\n    Lyn.page_head!(\"<link rel=\\\"stylesheet\\\" href=\\\"/style.css\\\">\")\n    children = Lyn.get_str(props, \"children\", \"\")\n    <main>{Html.raw(children)}$0</main>\n}",
+      "details": "A shared directory layout wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocnotfound",
+      "contents": "# @NotFound\n${1:NotFound}! : Str => Str\n${1:NotFound}! = |_props| {\n    Lyn.page_title!(\"404 — Not Found\")\n    <section>\n        <h1>404 — Page Not Found</h1>\n        <p><a href=\"/\">${0:Return home}</a></p>\n    </section>\n}",
+      "details": "Custom 404 Not Found page component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "roccomp",
+      "contents": "${1:Card} : Str -> Str\n${1:Card} = |props| {\n    title = Lyn.get_str(props, \"title\", \"\")\n    <section class=\"${2:card}\">\n        <h2>{title}</h2>$0\n    </section>\n}",
+      "details": "A zero-JS pure SSR component in Lyn Roc",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocscomp",
+      "contents": "# @Page(\"/${1:counter}\")\n${2:Counter}! : Str => Str\n${2:Counter}! = |_props| {\n    ${3:count} = State.use!(\"${3:count}\", Lyn.int(${4:0}))\n    <section>\n        <button type=\"button\" onClick={|| { $${3:count} = $${3:count} + 1 }}>\n            Count: {${3:count}}$0\n        </button>\n    </section>\n}",
+      "details": "An interactive reactive island component using State.use!",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocstate",
+      "contents": "${1:value} = State.use!(\"${1:value}\", ${0:Lyn.str(\"\")})",
+      "details": "Declare reactive client island state with State.use!",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocctx",
+      "contents": "${1:cart} = Lyn.use_context!(\"${2:cart}\")$0",
+      "details": "Read shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocrpc",
+      "contents": "# @Rpc\n# @Public\n${1:save_item}! : Str => Str\n${1:save_item}! = |args| {\n    ${2:name} = Lyn.get_str(args, \"0\", Lyn.get_str(args, \"${2:name}\", \"\")).trim()\n    if ${2:name}.is_empty() {\n        return Lyn.throw!(400, \"${3:Name is required}\")\n    } else {}\n    Lyn.obj([(\"ok\", Lyn.bool(True)), (\"${2:name}\", Lyn.str(${2:name}))]$0)\n}",
+      "details": "Server-side RPC function callable from interactive islands",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocroute",
+      "contents": "# @Route(\"${1:GET}\", \"/api/${2:items}\")\n${3:api_items}! : Str => Str\n${3:api_items}! = |_req| {\n    Lyn.obj([(\"ok\", Lyn.bool(True))]$0)\n}",
+      "details": "Custom HTTP / JSON REST API endpoint",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocadmin",
+      "contents": "# @Admin(group=\"${1:Dashboard}\", type=\"${2:table}\", title=\"${3:Overview}\", order=${4:1})\n${5:admin_overview}! : Str => Str\n${5:admin_overview}! = |_args| {\n    Db.query!(\"${0:SELECT * FROM items ORDER BY id DESC}\", \"[]\")\n}",
+      "details": "Auto-discovered /_lyn/admin Console panel",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocperm",
+      "contents": "# @Rpc\n# @Auth\n# @Permission(\"${1:items.manage}\")\n${2:delete_item}! : Str => Str\n${2:delete_item}! = |args| {\n    id = Lyn.get_int(args, \"id\", 0)\n    _ = Db.exec!(\"DELETE FROM ${3:items} WHERE id = ?\", Lyn.arr([Lyn.int(id)]))\n    Lyn.obj([(\"ok\", Lyn.bool(True))]$0)\n}",
+      "details": "RBAC permission-gated server action",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocdb",
+      "contents": "${1:rows} = Lyn.items(Db.query!(\"${2:SELECT id, name FROM items WHERE active = ?}\", Lyn.arr([${0:Lyn.int(1)}])))",
+      "details": "Parameterized SQLite query via Db.query!",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "rocsched",
+      "contents": "# @Schedule(\"${1:*/5 * * * *}\")\n${2:periodic_job}! : Str => Str\n${2:periodic_job}! = |_payload| {\n    Lyn.obj([(\"ok\", Lyn.bool(True))]$0)\n}",
+      "details": "5-field Vixie cron scheduled task",
+      "kind": "snippet"
+    }
+  ]
+}

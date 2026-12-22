@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Server RPC</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>parpc</string>
+  <key>content</key>
+  <string>// @Rpc
+// @Public
+function ${1:saveItem}(const ${2:name}: AnsiString): TLynVal;
+begin
+  if Trim(${2:name}) = '' then LynThrow(400, '${3:Name is required}');
+  Result := LynObj([LynStr('ok'), LynBool(True), LynStr('name'), LynStr(${2:name})])$0;
+end;</string>
+  <key>uuid</key>
+  <string>ACB1A0BD-A42F-4CE7-A4AF-E0FBEC7F60CB</string>
+</dict>
+</plist>

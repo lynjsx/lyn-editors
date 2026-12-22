@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocadmin</string>
+  <key>content</key>
+  <string># @Admin(group=&quot;${1:Dashboard}&quot;, type=&quot;${2:table}&quot;, title=&quot;${3:Overview}&quot;, order=${4:1})
+${5:admin_overview}! : Str =&gt; Str
+${5:admin_overview}! = |_args| {
+    Db.query!(&quot;${0:SELECT * FROM items ORDER BY id DESC}&quot;, &quot;[]&quot;)
+}</string>
+  <key>uuid</key>
+  <string>64B968B5-E4A3-4027-A423-A8F3E0B328C3</string>
+</dict>
+</plist>

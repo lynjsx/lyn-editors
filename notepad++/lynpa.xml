@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made by scripts/build.mjs -->
+<NotepadPlus>
+    <UserLang name="Lyn Pascal" ext="lynpa" udlVersion="2.1">
+        <Settings>
+            <Global caseIgnored="yes" allowFoldOfComments="no" foldCompact="no" forcePureLC="0" decimalSeparator="0"/>
+            <Prefix Keywords1="no" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="no" Keywords6="no" Keywords7="no" Keywords8="no"/>
+        </Settings>
+        <KeywordLists>
+            <Keywords name="Comments">00// 01 02 03(* 04*)</Keywords>
+            <Keywords name="Operators1">&lt; &gt; / = + - * % &amp; | ! ? : ; , . ( ) [ ] { }</Keywords>
+            <Keywords name="Folders in code1, open">{</Keywords>
+            <Keywords name="Folders in code1, middle"></Keywords>
+            <Keywords name="Folders in code1, close">}</Keywords>
+            <Keywords name="Keywords1">Admin Auth Component Layout Middleware NotFound Page Permission Public RateLimit Route Rpc Schedule Service Unit abstract and array as begin break case cdecl class const continue default div do downto else end except exit external file finalization finally for function goto if implementation in inherited initialization inline interface is let mod not object of on or out overload override packed private procedure program property protected public published raise read record repeat result self set shl shr stdcall then threadvar to try type unit until uses var virtual while with write xor</Keywords>
+            <Keywords name="Keywords2">AnsiChar AnsiString Boolean Byte Char Currency Double Extended Int64 Integer LongInt Pointer QWord RawByteString Real ShortInt Single SizeInt SmallInt String TLynConfig TLynNode TLynQuery TLynRequest TLynResponse TLynUploadedFile TLynVal TStringArray TStringBuilder TStringList UnicodeString Variant WideChar Word</Keywords>
+            <Keywords name="Keywords3">false nil null true</Keywords>
+            <Keywords name="Keywords4">LynArr LynAuthCheck LynAuthId LynAuthLogin LynAuthLogout LynAuthUser LynBool LynCacheGet LynCacheSet LynDbExec LynDbLastInsertId LynDbQuery LynDbQueryOne LynDbTransaction LynFloat LynFrag LynH LynInt LynLivePublish LynMailSend LynNull LynObj LynPageHead LynPageMeta LynPageNotFound LynPagePath LynPageRedirect LynPageStatus LynPageTitle LynPermAssignRole LynPermRegister LynQueueDispatch LynQueueProgress LynQueueRegister LynRaw LynResHtml LynResJson LynResRedirect LynResText LynSessionDelete LynSessionGet LynSessionSet LynStorageGet LynStoragePut LynStr LynThrow LynVal LynValidate call can classes coalesce concat containsStr containsText context count endsWith every filter find formatMoney hasKey includes isAllowed is_allowed join keys live lower map merge navigate num push range reverse slice some sort startsWith state str sum trimStr truthy upper values z_index z_index_current z_index_next z_index_release</Keywords>
+            <Keywords name="Delimiters">00&quot; 01\ 02&quot; 03' 04\ 05' 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23</Keywords>
+        </KeywordLists>
+        <Styles>
+            <WordsStyle name="DEFAULT" fgColor="000000" bgColor="FFFFFF" fontStyle="0" nesting="0"/>
+            <WordsStyle name="COMMENTS" fgColor="008000" bgColor="FFFFFF" fontStyle="2" nesting="0"/>
+            <WordsStyle name="LINE COMMENTS" fgColor="008000" bgColor="FFFFFF" fontStyle="2" nesting="0"/>
+            <WordsStyle name="NUMBERS" fgColor="FF8000" bgColor="FFFFFF" fontStyle="0" nesting="0"/>
+            <WordsStyle name="KEYWORDS1" fgColor="0000FF" bgColor="FFFFFF" fontStyle="1" nesting="0"/>
+            <WordsStyle name="KEYWORDS2" fgColor="8000FF" bgColor="FFFFFF" fontStyle="0" nesting="0"/>
+            <WordsStyle name="KEYWORDS3" fgColor="800000" bgColor="FFFFFF" fontStyle="1" nesting="0"/>
+            <WordsStyle name="KEYWORDS4" fgColor="0080C0" bgColor="FFFFFF" fontStyle="0" nesting="0"/>
+            <WordsStyle name="OPERATORS" fgColor="000080" bgColor="FFFFFF" fontStyle="0" nesting="0"/>
+            <WordsStyle name="DELIMITERS1" fgColor="A31515" bgColor="FFFFFF" fontStyle="0" nesting="0"/>
+            <WordsStyle name="DELIMITERS2" fgColor="A31515" bgColor="FFFFFF" fontStyle="0" nesting="0"/>
+        </Styles>
+    </UserLang>
+</NotepadPlus>

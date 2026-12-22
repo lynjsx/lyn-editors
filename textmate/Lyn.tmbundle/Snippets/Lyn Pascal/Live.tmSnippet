@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Live</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>palive</string>
+  <key>content</key>
+  <string>${1:feed} := live('${2:channel}', ${0:LynArr});</string>
+  <key>uuid</key>
+  <string>C855089D-C0CB-4003-A8C3-8C97089B8427</string>
+</dict>
+</plist>

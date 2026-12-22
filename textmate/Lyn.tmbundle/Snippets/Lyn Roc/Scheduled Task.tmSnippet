@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Scheduled Task</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocsched</string>
+  <key>content</key>
+  <string># @Schedule(&quot;${1:*/5 * * * *}&quot;)
+${2:periodic_job}! : Str =&gt; Str
+${2:periodic_job}! = |_payload| {
+    Lyn.obj([(&quot;ok&quot;, Lyn.bool(True))]$0)
+}</string>
+  <key>uuid</key>
+  <string>F6E97AE5-7613-421F-A693-D4EF50E35415</string>
+</dict>
+</plist>

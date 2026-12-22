@@ -14,7 +14,7 @@ const intel = require(path.join(extDir, 'intel.js'));
 
 const EXPECTED_LANGS = [
   'lyn', 'lyng', 'lynr', 'lynp', 'lynpy', 'lynj', 'lyncs', 'lynl', 'lynz',
-  'lynrs', 'lynd', 'lynx', 'lyne', 'lyno', 'lyncb', 'lyns', 'lynt', 'lyngl', 'lync', 'lyncpp',
+  'lynrs', 'lynd', 'lynx', 'lyne', 'lyno', 'lyncb', 'lyns', 'lynt', 'lyngl', 'lync', 'lyncpp', 'lynpa', 'lynroc',
 ];
 const EXPECTED_EXTS = EXPECTED_LANGS.map((l) => `.${l}`);
 
@@ -30,12 +30,12 @@ async function test(name, fn) {
   }
 }
 
-console.log('=== Lyn Unified 20-Language VS Code Extension Verification ===');
+console.log('=== Lyn Unified 22-Language VS Code Extension Verification ===');
 
 // 1. package.json manifest & all referenced files
-await test('package.json v0.9.5 registers all 20 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
+await test('package.json v0.9.8 registers all 22 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(extDir, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.9.5');
+  assert.equal(pkg.version, '0.9.8');
 
   const lynLangs = pkg.contributes.languages.filter((l) => EXPECTED_LANGS.includes(l.id));
   assert.deepEqual(lynLangs.map((l) => l.id), EXPECTED_LANGS);
@@ -99,14 +99,14 @@ await test('package.json v0.9.5 registers all 20 Lyn languages + host tcl, gramm
     'lyn.java.binPath', 'lyn.cs.binPath', 'lyn.lua.binPath', 'lyn.zig.binPath',
     'lyn.rust.binPath', 'lyn.dart.binPath', 'lyn.elixir.binPath', 'lyn.erlang.binPath',
     'lyn.ocaml.binPath', 'lyn.cobol.binPath', 'lyn.swift.binPath', 'lyn.tcl.binPath',
-    'lyn.gleam.binPath', 'lyn.c.binPath', 'lyn.cpp.binPath',
+    'lyn.gleam.binPath', 'lyn.c.binPath', 'lyn.cpp.binPath', 'lyn.pascal.binPath', 'lyn.roc.binPath',
   ]) {
     assert.ok(props[key], `Missing config property: ${key}`);
   }
 });
 
-// 2. Validate every repository include & key directive/RBAC rules across all 18 Lyn grammars + host tcl grammar
-await test('all 20 Lyn grammars + tcl grammar have valid repository includes and key directive/RBAC rules', () => {
+// 2. Validate every repository include & key directive/RBAC rules across all 22 Lyn grammars + host tcl grammar
+await test('all 22 Lyn grammars + tcl grammar have valid repository includes and key directive/RBAC rules', () => {
   for (const langId of EXPECTED_LANGS) {
     const gp = path.join(extDir, 'syntaxes', `${langId}.tmLanguage.json`);
     const g = JSON.parse(fs.readFileSync(gp, 'utf8'));
@@ -127,13 +127,13 @@ await test('all 20 Lyn grammars + tcl grammar have valid repository includes and
   }
 });
 
-// 3. Validate multilang.js & intel.js registries stay in lockstep for all 18 languages
-await test('multilang.js and intel.js register all 20 languages identically', () => {
+// 3. Validate multilang.js & intel.js registries stay in lockstep for all 22 languages
+await test('multilang.js and intel.js register all 22 languages identically', () => {
   assert.deepEqual(multilang.ALL_LANGUAGE_IDS, EXPECTED_LANGS);
   assert.deepEqual(Object.keys(intel.SPECS), EXPECTED_LANGS);
 });
 
-// 4. Validate CLI auto-discovery, fallback symbol extraction, and zero false-positive tag errors across all 18 repos
+// 4. Validate CLI auto-discovery, fallback symbol extraction, and zero false-positive tag errors across all 22 repos
 const sampleFiles = {
   lyn:   path.join(devRoot, 'phpeir', 'examples', 'kanban', 'ui', 'pages', 'index.lyn'),
   lyng:  path.join(devRoot, 'lyn-go', 'examples', 'roster', 'ui', 'pages', 'index.lyng'),
@@ -155,9 +155,11 @@ const sampleFiles = {
   lyngl: path.join(devRoot, 'lyn-gleam', 'examples', 'coop', 'ui', 'pages', 'appliances.lyngl'),
   lync:   path.join(devRoot, 'lyn-c', 'examples', 'coop', 'ui', 'pages', 'appliances.lync'),
   lyncpp: path.join(devRoot, 'lyn-cpp', 'examples', 'coop', 'ui', 'pages', 'Appliances.lyncpp'),
+  lynpa:  path.join(devRoot, 'lyn-pascal', 'examples', 'board', 'ui', 'Pages', 'Index.lynpa'),
+  lynroc: path.join(devRoot, 'lyn-roc', 'examples', 'board', 'ui', 'Pages', 'Index.lynroc'),
 };
 
-await test('resolveLanguageCli auto-discovers CLI binaries & extracts symbols across all 20 Lyn repos', () => {
+await test('resolveLanguageCli auto-discovers CLI binaries & extracts symbols across all 22 Lyn repos', () => {
   for (const [langId, fp] of Object.entries(sampleFiles)) {
     assert.ok(fs.existsSync(fp), `Sample file missing: ${fp}`);
     const cli = multilang.resolveLanguageCli(langId, fp, [devRoot], {});
@@ -221,8 +223,8 @@ for (const [langId, fp] of Object.entries(sampleFiles)) {
   });
 }
 
-// 6. Syntax-check extension.js via mock vscode activation covering all 18 languages
-await test('extension.js activates cleanly for all 20 languages with mock vscode API', () => {
+// 6. Syntax-check extension.js via mock vscode activation covering all 22 languages
+await test('extension.js activates cleanly for all 22 languages with mock vscode API', () => {
   const Module = require('node:module');
   const registeredCmds = [];
   const registeredProviders = [];
@@ -272,7 +274,7 @@ await test('extension.js activates cleanly for all 20 languages with mock vscode
     assert.ok(multiDef, 'Missing multi-language definition provider');
     const multiLangs = multiDef[1].map((s) => s.language);
     assert.deepEqual(multiLangs, multilang.NON_PHP_LANGUAGE_IDS);
-    assert.equal(multiLangs.length, 19);
+    assert.equal(multiLangs.length, 21);
     ext.deactivate();
   } finally {
     Module._load = origLoad;

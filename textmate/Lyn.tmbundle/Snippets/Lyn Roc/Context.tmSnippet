@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Context</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocctx</string>
+  <key>content</key>
+  <string>${1:cart} = Lyn.use_context!(&quot;${2:cart}&quot;)$0</string>
+  <key>uuid</key>
+  <string>CC550C95-4C4F-40CB-A447-089F485F002F</string>
+</dict>
+</plist>

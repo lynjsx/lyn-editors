@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Pure Component</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>roccomp</string>
+  <key>content</key>
+  <string>${1:Card} : Str -&gt; Str
+${1:Card} = |props| {
+    title = Lyn.get_str(props, &quot;title&quot;, &quot;&quot;)
+    &lt;section class=&quot;${2:card}&quot;&gt;
+        &lt;h2&gt;{title}&lt;/h2&gt;$0
+    &lt;/section&gt;
+}</string>
+  <key>uuid</key>
+  <string>46114295-C689-4A0D-A609-2CBD2039AC87</string>
+</dict>
+</plist>

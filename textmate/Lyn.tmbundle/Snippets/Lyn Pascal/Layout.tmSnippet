@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Layout</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>palayout</string>
+  <key>content</key>
+  <string>// @Layout
+function ${1:Layout}(props: TLynVal): TLynNode;
+begin
+  LynPageTitle('${2:App}');
+  LynPageHead('&lt;link rel=&quot;stylesheet&quot; href=&quot;/style.css&quot;&gt;');
+  Result := (
+    &lt;main&gt;{props['children']}$0&lt;/main&gt;
+  );
+end;</string>
+  <key>uuid</key>
+  <string>0415CC55-8487-4CCF-A407-8C1308970C27</string>
+</dict>
+</plist>

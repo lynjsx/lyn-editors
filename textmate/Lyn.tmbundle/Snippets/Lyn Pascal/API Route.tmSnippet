@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>API Route</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>paroute</string>
+  <key>content</key>
+  <string>// @Route('${1:GET}', '/api/${2:items}')
+function ${3:ApiItems}(const Req: TLynRequest): TLynResponse;
+begin
+  Result := LynResJson(LynArr)$0;
+end;</string>
+  <key>uuid</key>
+  <string>D2C1D645-52F3-4AB3-AAFB-7083304378F5</string>
+</dict>
+</plist>
