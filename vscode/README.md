@@ -45,7 +45,7 @@ Unified language support for the entire **LynJSx ecosystem** across all **20 lan
 ## Installation
 
 ```bash
-code --install-extension lyn-vscode-0.9.5.vsix --force
+code --install-extension lyn-vscode-0.9.7.vsix --force
 ```
 
 Override any CLI binary path in settings (`lyn.<lang>.binPath` or `lyn.phpPath`) if it is not in your project directory, sibling repo, or on `PATH`.
