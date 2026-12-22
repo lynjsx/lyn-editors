@@ -33,7 +33,7 @@ snippets = [
 
 [grammars.lyn]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyn"
 
 [language_servers.lyn-lsp]
@@ -42,7 +42,7 @@ languages = ["Lyn PHP"]
 
 [grammars.lyng]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyng"
 
 [language_servers.lyng-lsp]
@@ -51,7 +51,7 @@ languages = ["Lyn Go"]
 
 [grammars.lynr]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynr"
 
 [language_servers.lynr-lsp]
@@ -60,7 +60,7 @@ languages = ["Lyn Ruby"]
 
 [grammars.lynp]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynp"
 
 [language_servers.lynp-lsp]
@@ -69,7 +69,7 @@ languages = ["Lyn Perl"]
 
 [grammars.lynpy]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynpy"
 
 [language_servers.lynpy-lsp]
@@ -78,7 +78,7 @@ languages = ["Lyn Python"]
 
 [grammars.lynj]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynj"
 
 [language_servers.lynj-lsp]
@@ -87,7 +87,7 @@ languages = ["Lyn Java"]
 
 [grammars.lyncs]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyncs"
 
 [language_servers.lyncs-lsp]
@@ -96,7 +96,7 @@ languages = ["Lyn C#"]
 
 [grammars.lynl]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynl"
 
 [language_servers.lynl-lsp]
@@ -105,7 +105,7 @@ languages = ["Lyn Lua"]
 
 [grammars.lynz]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynz"
 
 [language_servers.lynz-lsp]
@@ -114,7 +114,7 @@ languages = ["Lyn Zig"]
 
 [grammars.lynrs]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynrs"
 
 [language_servers.lynrs-lsp]
@@ -123,7 +123,7 @@ languages = ["Lyn Rust"]
 
 [grammars.lynd]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynd"
 
 [language_servers.lynd-lsp]
@@ -132,7 +132,7 @@ languages = ["Lyn Dart"]
 
 [grammars.lynx]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynx"
 
 [language_servers.lynx-lsp]
@@ -141,7 +141,7 @@ languages = ["Lyn Elixir"]
 
 [grammars.lyne]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyne"
 
 [language_servers.lyne-lsp]
@@ -150,7 +150,7 @@ languages = ["Lyn Erlang"]
 
 [grammars.lyno]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyno"
 
 [language_servers.lyno-lsp]
@@ -159,7 +159,7 @@ languages = ["Lyn OCaml"]
 
 [grammars.lyncb]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyncb"
 
 [language_servers.lyncb-lsp]
@@ -168,7 +168,7 @@ languages = ["Lyn COBOL"]
 
 [grammars.lyns]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyns"
 
 [language_servers.lyns-lsp]
@@ -177,7 +177,7 @@ languages = ["Lyn Swift"]
 
 [grammars.lynt]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynt"
 
 [language_servers.lynt-lsp]
@@ -186,7 +186,7 @@ languages = ["Lyn Tcl"]
 
 [grammars.lyngl]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyngl"
 
 [language_servers.lyngl-lsp]
@@ -195,7 +195,7 @@ languages = ["Lyn Gleam"]
 
 [grammars.lync]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lync"
 
 [language_servers.lync-lsp]
@@ -204,7 +204,7 @@ languages = ["Lyn C"]
 
 [grammars.lyncpp]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lyncpp"
 
 [language_servers.lyncpp-lsp]
@@ -213,7 +213,7 @@ languages = ["Lyn C++"]
 
 [grammars.lynpa]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynpa"
 
 [language_servers.lynpa-lsp]
@@ -222,7 +222,7 @@ languages = ["Lyn Pascal"]
 
 [grammars.lynroc]
 repository = "https://github.com/lynjsx/lyn-editors"
-rev = "73e6fc96901bce73a0522e0483ae521f9f41cb79"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
 path = "tree-sitter/lynroc"
 
 [language_servers.lynroc-lsp]
