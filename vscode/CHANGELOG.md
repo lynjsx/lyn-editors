@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.7
+## 0.9.8
 - **Suggestions, hover and go-to-definition find more local variables**, in every language:
   - Each language has its own list of reserved words. One list for all of them hid ordinary names: `actor` (Python, Dart, Elixir, Swift), `done` (Lua, Rust), `type`, `record`, `default`, `set` and others, and with them the functions and parameters that use them.
   - Names a pattern binds: `let (a, b) =`, `Ok((id, at)) =>` and other match arms, `if let` / `while let` (Rust); `{:ok, value} ->`, `fn {u, i} ->`, `%{name: nm} =`, `x <- ...` (Elixir); `{H, M, S} =`, case clauses, `fun({K, V}) ->` (Erlang); `| Some found ->`, `with Failure why ->`, `fun (e : t) ->`, local functions (OCaml); `let #(a, b) =`, case arms, `use x <-` (Gleam); `let (a, b) =`, `case .some(let x)`, a catch block's `error` (Swift); records `var (a, b) =` (Dart, C#).

@@ -2,7 +2,7 @@
   "name": "lyn-vscode",
   "displayName": "Lyn (Multi-Language JSX)",
   "description": "Unified language support for the Lyn ecosystem across all 20 languages — Lyn PHP (.lyn), Lyn Go (.lyng), Lyn Rails (.lynr), Lyn Perl (.lynp), Lyn Python (.lynpy), Lyn Java (.lynj), Lyn C# (.lyncs), Lyn Lua (.lynl), Lyn Zig (.lynz), Lyn Rust (.lynrs), Lyn Dart (.lynd), Lyn Elixir (.lynx), Lyn Erlang (.lyne), Lyn OCaml (.lyno), Lyn COBOL (.lyncb), Lyn Swift (.lyns), Lyn Tcl (.lynt), Lyn Gleam (.lyngl), Lyn C (.lync), and Lyn C++ (.lyncpp): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "publisher": "lyn-framework",
   "license": "MIT",
   "icon": "icon.png",
