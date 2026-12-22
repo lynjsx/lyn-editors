@@ -1,6 +1,14 @@
 # Changelog
 
 ## 0.9.8
+- Added full **Lyn Pascal (`.lynpa`)** language support (expanding the unified extension to **21 Lyn languages** + host `.tcl`):
+  - Native Free Pascal + JSX TextMate grammar (`syntaxes/lynpa.tmLanguage.json`) with `// @Page` / `@Route` / `@Layout` / `@NotFound` / `@Component` / `@Rpc` / `@Public` / `@Auth` / `@Permission` / `@Admin` / `@RateLimit` / `@Middleware` / `@Service` / `@Schedule` / `@Unit` directives, Pascal types & builtins, void HTML tags (`#jsx-void`), `on*` event attributes, and `permission="..."` RBAC attributes.
+  - Light & dark SVG file icons (`icons/lynpa-light.svg`, `icons/lynpa-dark.svg`), Pascal language configuration (`language-configurations/pascal-style.json`), and 12 idiomatic `.lynpa` snippets (`snippets/lynpa.json`).
+  - Project-wide code intelligence (`intel.js` with Pascal `function`/`procedure` parameter & `var` local variable support), CLI auto-discovery (`lyn.pascal.binPath` / `bin/lynpa`), and live LSP 3.17 stdio integration (`lynpa lsp`).
+- Added full **Lyn Roc (`.lynroc`)** language support (expanding the unified extension to **all 22 Lyn languages** + host `.tcl`):
+  - Native Roc 0.1.0 + JSX TextMate grammar (`syntaxes/lynroc.tmLanguage.json`) with `# @Page` / `@Layout` / `@NotFound` / `@Rpc` / `@Public` / `@Auth` / `@Permission` / `@RateLimit` / `@Admin` / `@Route` / `@Schedule` / `@Service` / `@Module` directives, Roc keywords/types/constants, `$mutable_vars`, effectful `!` calls, `|x|` lambdas, `"${interp}"` string interpolation, platform module hooks (`Lyn`, `Html`, `State`, `Db`, `Auth`, `Http`, `Cache`, `Queue`, `Mail`, `Storage`, `LynCrypto`, `Env`, `Service`), void HTML tags (`#jsx-void`), `on*` event attributes, and `permission="..."` RBAC attributes.
+  - Roc purple/indigo light & dark SVG file icons (`icons/lynroc-light.svg`, `icons/lynroc-dark.svg`), Roc language configuration (`language-configurations/lynroc.json`), and 13 idiomatic `.lynroc` snippets (`snippets/lynroc.json`).
+  - Project-wide code intelligence (`intel.js` with Roc `fn! : ...` / `fn = |...|` declarations, `var $x` / `State.use!` locals, `for` bindings, `"${...}"` interpolation, implicit-return JSX, and `platform/*.roc` framework indexing), CLI auto-discovery (`lyn.roc.binPath` / `bin/lynroc`), and live LSP 3.17 stdio integration (`lynroc lsp`).
 - **Suggestions, hover and go-to-definition find more local variables**, in every language:
   - Each language has its own list of reserved words. One list for all of them hid ordinary names: `actor` (Python, Dart, Elixir, Swift), `done` (Lua, Rust), `type`, `record`, `default`, `set` and others, and with them the functions and parameters that use them.
   - Names a pattern binds: `let (a, b) =`, `Ok((id, at)) =>` and other match arms, `if let` / `while let` (Rust); `{:ok, value} ->`, `fn {u, i} ->`, `%{name: nm} =`, `x <- ...` (Elixir); `{H, M, S} =`, case clauses, `fun({K, V}) ->` (Erlang); `| Some found ->`, `with Failure why ->`, `fun (e : t) ->`, local functions (OCaml); `let #(a, b) =`, case arms, `use x <-` (Gleam); `let (a, b) =`, `case .some(let x)`, a catch block's `error` (Swift); records `var (a, b) =` (Dart, C#).
@@ -8,6 +16,9 @@
   - Tests or expressions before `->` (an Elixir `cond`, a comparison, markup with `fun() ->`) are not taken for declarations.
 
 - **Undefined names and syntax errors from the host compiler.** Each language server now also asks the language's own compiler about the open page (javac, the Go type checker, rustc, swiftc, `dart analyze`, Elixir's compiler, Python's, Ruby's, C#'s, `cc`/`c++ -fsyntax-only`, `zig ast-check`, LuaJIT) and shows its errors at the page's line: an undefined variable, a trailing `+`, an undeclared function, a type error. This comes with each framework's language server (merged on main of every port, in each port's next release); the extension needs no setting for it.
+
+0.9.6 and 0.9.7 were never released: they were local builds of the Pascal and Roc support above.
+
 
 ## 0.9.5
 - The extension moved into [lynjsx/lyn-editors](https://github.com/lynjsx/lyn-editors) (folder `vscode/`), with its history; its repository and issue links point there. Releases are tagged `vscode-v…` there.

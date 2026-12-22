@@ -19,3 +19,5 @@ autocmd BufNewFile,BufRead *.lynt setfiletype lynt
 autocmd BufNewFile,BufRead *.lyngl setfiletype lyngl
 autocmd BufNewFile,BufRead *.lync setfiletype lync
 autocmd BufNewFile,BufRead *.lyncpp setfiletype lyncpp
+autocmd BufNewFile,BufRead *.lynpa setfiletype lynpa
+autocmd BufNewFile,BufRead *.lynroc setfiletype lynroc

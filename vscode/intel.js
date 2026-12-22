@@ -237,6 +237,33 @@ const SPECS = {
     ],
     inner: [/\[[^\]\n]*\]\s*\((?<names>[^()\n]*)\)/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g],
   },
+  lynpa: {
+    exts: ['.lynpa', '.pas', '.pp', '.lpr'], line: ['//'], block: ['(*', '*)'], body: 'pascal', params: 'pascal',
+    functions: [/^[ \t]*(?:function|procedure)\s+(?<name>[A-Za-z_]\w*)\s*(?:\(|:|;)/gim],
+    classes: [/^[ \t]*(?<name>[A-Z]\w*)\s*=\s*(?:record|class|interface|object)\b/gm],
+    consts: [/^[ \t]*const\s+(?<name>[A-Za-z_]\w*)\s*=/gim],
+    vars: [
+      { re: /^[ \t]+(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*:\s*(?<type>[A-Za-z_][\w.[\]]*)\s*;/gm },
+      { re: /\b(?:let|const|var)\s+(?<names>[A-Za-z_]\w*)\s*(?::=|=)/g },
+    ],
+    inner: [/\bprocedure\s*\((?<names>[^()]*)\)/gi, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
+  },
+  lynroc: {
+    exts: ['.lynroc', '.roc'], line: ['#'], triple: ['"""'], charQuote: true, interpolate: '${', body: 'roc', params: 'plain',
+    functions: [/^[ \t]*(?<name>[A-Za-z_]\w*!?)(?:\s*:[^\n]+\n[ \t]*\k<name>)?\s*=\s*\|(?<rawparams>[^|\n]*)\|/gm],
+    classes: [/^[ \t]*(?<name>[A-Z]\w*)\s*:=\s*[^\n{]*(?=\{)/gm],
+    fields: [/^[ \t]+(?<name>[a-z_]\w*)\s*=(?!\s*\||[=>])/gm],
+    consts: [/^(?<name>[A-Za-z_]\w*)\s*=(?!\s*\||[=>])/gm],
+    vars: [
+      { re: /\bvar\s+\$?(?<names>[A-Za-z_]\w*)\s*=/g },
+      { re: /(?:^|[;{])[ \t]*(?<names>[a-z_]\w*)\s*=(?!\s*[=>])/gm, first: true },
+      { re: /\bfor\s+\(?(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)?\s+in\b/g },
+    ],
+    inner: [
+      /(?<!\|)\|(?!\|)\s*\(?(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)?\s*\|(?!\|)/g,
+      /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g,
+    ],
+  },
 };
 
 /** The framework's own helpers, read from the checkout the language's CLI runs from (first file: unqualified names). */
@@ -259,6 +286,8 @@ const FRAMEWORK_FILES = {
   lyngl: ['src/lyn'],
   lync: ['include', 'src'],
   lyncpp: ['include', 'src'],
+  lynpa: ['src'],
+  lynroc: ['platform', 'src'],
 };
 const HELPER_FILE = /^(?:LynBase\.(?:cs|java)|helpers\.(?:py|rb|lua)|Helpers\.pm)$/;
 
@@ -320,8 +349,16 @@ const RESERVED = {
     + 'namespace new noexcept nullptr operator or private protected public register reinterpret_cast return short signed sizeof '
     + 'static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union '
     + 'unsigned using virtual void volatile while co_await co_return co_yield concept requires',
+  // Pascal ignores case: the words are listed in lower case and keywordsOf adds Begin and BEGIN.
+  lynpa: 'and array as asm begin case class const constructor destructor div do downto else end except exports file finalization '
+    + 'finally for function goto if implementation in inherited initialization inline interface is label library mod nil not object '
+    + 'of on operator or out packed procedure program property raise record repeat resourcestring set shl shr string then threadvar '
+    + `to try type unit until uses var while with xor true false ${JS_WORDS}`,
+  lynroc: 'if then else when is as match for in var return crash dbg expect import interface app package platform module exposes '
+    + `imports provides requires generates where implements Bool ${JS_WORDS}`,
 };
 const KEYWORDS_OF = Object.fromEntries(Object.entries(RESERVED).map(([id, words]) => [id, new Set(words.split(/\s+/))]));
+for (const w of [...KEYWORDS_OF.lynpa]) KEYWORDS_OF.lynpa.add(w[0].toUpperCase() + w.slice(1)).add(w.toUpperCase());
 /** The reserved words of a language; a language added later without a list gets those of JavaScript. */
 const keywordsOf = (langId) => KEYWORDS_OF[langId] || (KEYWORDS_OF[langId] = new Set(JS_WORDS.split(' ')));
 
@@ -447,7 +484,7 @@ function scan(langId, text, byIndent = false) {
     if (langId === 'lynd' && /^<(?:[A-Z]\w*|int|double|num|bool|dynamic)(?:<[^>]*>)?(?:\s*,\s*[\w?,\s<>]+>\s*\{|\s*>\s*\[)/.test(text.slice(i, i + 100))) return false; // Dart typed map/list literal <String, dynamic>{...} / <String>[...]
     if (/[({[,?:;=]$|&&$|\|\|$|=>$|->$|}$|\|$/.test(before)) return true;
     if (/(?:^|\W)(?:return|else|then|and|or|do|in|of|yield)$/.test(before)) return true;
-    if (langId === 'lynx' && text.slice(j + 1, i).includes('\n')) return true; // Elixir implicit-return JSX line
+    if ((langId === 'lynx' || langId === 'lynroc') && text.slice(j + 1, i).includes('\n')) return true; // Elixir/Roc implicit-return JSX line
     return before.endsWith(')') && langId === 'lynz'; // Zig: if (cond) <a/> else <b/>
   }
 
@@ -610,6 +647,19 @@ function bodyEnd(spec, text, code, declStart, after) {
     const m = /\bEND\s+PROGRAM\b/i.exec(rest);
     return m ? after + m.index + m[0].length : text.length;
   }
+  if (spec.body === 'pascal') {
+    const rest = code.slice(after);
+    const m = /\nend\s*;/i.exec(rest);
+    return m ? after + m.index + m[0].length : text.length;
+  }
+  if (spec.body === 'roc') {
+    let i = after;
+    while (i < text.length && /[ \t]/.test(text[i])) i++;
+    if (text[i] === '{') {
+      const end = matchClose(code, i, '{', '}');
+      return end < 0 ? text.length : end + 1;
+    }
+  }
   const lineStart = text.lastIndexOf('\n', declStart - 1) + 1;
   const indent = /^[ \t]*/.exec(text.slice(lineStart))[0].length;
   let at = text.indexOf('\n', after);
@@ -638,6 +688,7 @@ function docAbove(spec, lines, line, langId) {
     const t = lines[i].trim();
     if (/^(?:@\w|\[\w|\[@@|#\[|\/\/lyn:|\/\/\s*@|#\s*@|--\s*@|\*>\s*@|-(?:module|export|page|layout|component|route|admin|permission|auth|service|rate_limit|middleware)\b)/.test(t) && out.length === 0) continue;
     if (langId === 'lyncb' && /^(?:IDENTIFICATION|ENVIRONMENT|DATA)\s+DIVISION\b/i.test(t) && out.length === 0) continue;
+    if (langId === 'lynroc' && /^[A-Za-z_]\w*!?\s*:/.test(t) && out.length === 0) continue;
     const m = /^(?:\/\/\/?|\/\*\*?|\*\/|\*|##?(?!\[)|--(?!\[)|%|\(\*|\*>)\s?(.*)$/.exec(t);
     if (!m
       || (t.startsWith('#') && !spec.line.includes('#'))
@@ -658,6 +709,21 @@ function parseParams(style, list, offset, keywords = keywordsOf('')) {
     for (const m of list.matchAll(/\b(?<name>[A-Za-z_]\w*)\b/g)) {
       const name = m.groups.name;
       if (!keywords.has(name) && name !== '_') out.push({ name, type: '', start: offset + m.index });
+    }
+    return out;
+  }
+  if (style === 'pascal') {
+    let segOff = 0;
+    for (const seg of list.split(';')) {
+      const colonIdx = seg.indexOf(':');
+      const namesPart = colonIdx >= 0 ? seg.slice(0, colonIdx) : seg;
+      const typePart = colonIdx >= 0 ? seg.slice(colonIdx + 1).replace(/=.*$/, '').trim() : '';
+      const cleaned = namesPart.replace(/^\s*(?:const|var|out)\s+/i, (m) => ' '.repeat(m.length));
+      for (const m of cleaned.matchAll(/\b(?<name>[A-Za-z_]\w*)\b/g)) {
+        const name = m.groups.name;
+        if (!keywords.has(name.toLowerCase()) && name !== '_') out.push({ name, type: typePart, start: offset + segOff + m.index });
+      }
+      segOff += seg.length + 1;
     }
     return out;
   }
@@ -819,12 +885,13 @@ function indexText(langId, text, file = '') {
         }
       }
       const to = bodyEnd(spec, text, code, decl, after);
-      let sigEnd = (spec.body === 'indent' || spec.body === 'ocaml' || spec.body === 'cobol') ? after
-        : spec.body === 'dot' ? after + Math.max(0, code.slice(after, to).indexOf('->'))
-          : code.slice(after, to).search(/[{;]|=>/);
+      let sigEnd = (spec.body === 'indent' || spec.body === 'ocaml' || spec.body === 'cobol' || spec.body === 'roc') ? after
+        : spec.body === 'pascal' ? (code.indexOf(';', after) >= 0 ? code.indexOf(';', after) : after)
+          : spec.body === 'dot' ? after + Math.max(0, code.slice(after, to).indexOf('->'))
+            : code.slice(after, to).search(/[{;]|=>/);
       if (spec.body === 'brace') sigEnd = sigEnd < 0 ? after : after + sigEnd;
       else if (langId === 'lynpy') sigEnd = Math.max(after, code.indexOf(':', after));
-      const start = groupStart(m, 'name');
+      const start = langId === 'lynroc' ? decl : groupStart(m, 'name');
       const erlComp = langId === 'lyne' && /(?:^|\n)-(?:component|page)\b[^\n]*\n\s*$/.test(text.slice(0, decl));
       const component = (/^[A-Z]/.test(m.groups.name) || erlComp) && (langId !== 'lyng' || /\blyn\.Node\b/.test(text.slice(after, sigEnd)) || (lynDotImport(text) && /(?:^|\))\s*Node\s*$/.test(text.slice(after, sigEnd))))
         && path.extname(file || `x${spec.exts[0]}`) === spec.exts[0];
@@ -1075,6 +1142,7 @@ function wordAt(langId, doc, at) {
   while (end > start && text[end - 1] === '-') end--;
   if (start === end || /\d/.test(text[start])) return null;
   if ((langId === 'lynr' || langId === 'lynx') && /[?!]/.test(text[end] || '') && text[end + 1] !== '=') end++;
+  if (langId === 'lynroc' && text[end] === '!' && text[end + 1] !== '=') end++;
   const kind = doc.scan.kinds[start];
   if (kind === TEXT) return null;
   let name = text.slice(start, end);
@@ -1135,10 +1203,11 @@ function resolveAt(project, file, text, at, others = new Map()) {
   }
   if (local) return hit(local);
   if (/^[$@%]/.test(word.name)) return null;
-  const here = doc.symbols.find((s) => s.from === undefined && s.name === word.name);
+  const here = doc.symbols.find((s) => s.from === undefined && s.name === word.name)
+    || (langId === 'lynroc' ? doc.symbols.find((s) => s.from === undefined && s.name === `${word.name}!`) : null);
   if (here) return hit(here);
   const files = project.all(open);
-  const visible = (f, s) => s.from === undefined && s.name === word.name && (s.kind === 'class' || (!s.owner && (langId !== 'lyng' || path.dirname(f.file) === path.dirname(file))));
+  const visible = (f, s) => s.from === undefined && (s.name === word.name || (langId === 'lynroc' && s.name === `${word.name}!`)) && (s.kind === 'class' || (!s.owner && (langId !== 'lyng' || path.dirname(f.file) === path.dirname(file))));
   for (const f of files) {
     const s = f.symbols.find((x) => visible(f, x) || (x.kind === 'class' && lastPart(x.name) === word.name));
     if (s) return hit(s);

@@ -1,0 +1,337 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn Roc",
+  "scopeName": "source.lynroc",
+  "fileTypes": ["lynroc"],
+  "patterns": [
+    { "include": "#roc-body" }
+  ],
+  "repository": {
+    "roc-body": {
+      "patterns": [
+        { "include": "#lyn-directives" },
+        { "include": "#comments" },
+        { "include": "#module-declaration" },
+        { "include": "#component-declaration" },
+        { "include": "#function-declaration" },
+        { "include": "#lyn-hooks" },
+        { "include": "#jsx" },
+        { "include": "#roc-strings" },
+        { "include": "#roc-lambda" },
+        { "include": "#roc-variables" },
+        { "include": "#roc-keywords" },
+        { "include": "#roc-types" },
+        { "include": "#roc-constants" },
+        { "include": "#roc-numbers" },
+        { "include": "#roc-operators" },
+        { "include": "#roc-effect-calls" },
+        { "include": "#roc-calls" }
+      ]
+    },
+    "lyn-directives": {
+      "match": "(#\\s*)(@)(Page|Layout|NotFound|Rpc|Public|Auth|Permission|RateLimit|Admin|Route|Schedule|Service|Module|Component|Middleware)\\b(.*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.comment.roc" },
+        "2": { "name": "punctuation.definition.directive.lynroc" },
+        "3": { "name": "storage.modifier.directive.lynroc" },
+        "4": { "name": "string.unquoted.directive.lynroc" }
+      }
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.roc",
+          "match": "##.*$"
+        },
+        {
+          "name": "comment.line.number-sign.roc",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "module-declaration": {
+      "match": "^\\s*([A-Z][a-zA-Z0-9_]*)\\s*(:=)",
+      "captures": {
+        "1": { "name": "entity.name.type.module.roc" },
+        "2": { "name": "keyword.operator.definition.roc" }
+      }
+    },
+    "component-declaration": {
+      "patterns": [
+        {
+          "match": "^\\s*([A-Z][a-zA-Z0-9_]*!?)\\s*(:)(?!=)",
+          "captures": {
+            "1": { "name": "entity.name.type.class.component.lynroc" },
+            "2": { "name": "punctuation.separator.type.roc" }
+          }
+        },
+        {
+          "match": "^\\s*([A-Z][a-zA-Z0-9_]*!?)\\s*(=)\\s*(?=\\|)",
+          "captures": {
+            "1": { "name": "entity.name.type.class.component.lynroc" },
+            "2": { "name": "keyword.operator.assignment.roc" }
+          }
+        }
+      ]
+    },
+    "function-declaration": {
+      "patterns": [
+        {
+          "match": "^\\s*([a-z_][a-zA-Z0-9_]*!?)\\s*(:)(?!=)",
+          "captures": {
+            "1": { "name": "entity.name.function.roc" },
+            "2": { "name": "punctuation.separator.type.roc" }
+          }
+        },
+        {
+          "match": "^\\s*([a-z_][a-zA-Z0-9_]*!?)\\s*(=)\\s*(?=\\|)",
+          "captures": {
+            "1": { "name": "entity.name.function.roc" },
+            "2": { "name": "keyword.operator.assignment.roc" }
+          }
+        }
+      ]
+    },
+    "lyn-hooks": {
+      "patterns": [
+        {
+          "match": "\\b(Lyn|Html|State|Db|Auth|Http|Cache|Queue|Mail|Storage|LynCrypto|Env|Service)(\\.)([a-z_][a-zA-Z0-9_]*!?)(?![a-zA-Z0-9_])",
+          "captures": {
+            "1": { "name": "support.class.lynroc" },
+            "2": { "name": "punctuation.accessor.roc" },
+            "3": { "name": "support.function.builtin.lynroc" }
+          }
+        },
+        {
+          "match": "\\b(state|context|live|call|navigate|isAllowed|is_allowed|can|classes|trim|push|len|map|filter|keep_if|join_with|append|sublist|encodeURIComponent|format_money|coalesce|truthy|is_null|as_str|as_int|as_bool|get_str|get_int|get_bool|has_key|items|entries|escape|safe_url|raw|val|el|fragment)(?=\\s*\\()",
+          "name": "support.function.builtin.lynroc"
+        }
+      ]
+    },
+    "roc-lambda": {
+      "patterns": [
+        {
+          "match": "\\|\\|",
+          "name": "punctuation.definition.parameters.roc"
+        },
+        {
+          "match": "(\\|)([a-zA-Z0-9_(),\\s]+?)(\\|)",
+          "captures": {
+            "1": { "name": "punctuation.definition.parameters.begin.roc" },
+            "2": { "name": "variable.parameter.roc" },
+            "3": { "name": "punctuation.definition.parameters.end.roc" }
+          }
+        }
+      ]
+    },
+    "roc-variables": {
+      "name": "variable.other.mutable.roc",
+      "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*"
+    },
+    "roc-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.roc",
+          "match": "\\b(if|then|else|match|when|is|for|in|while|return|break|continue|expect|dbg|crash|try)\\b"
+        },
+        {
+          "name": "keyword.other.roc",
+          "match": "\\b(app|platform|package|module|import|exposing|provides|packages|expects|as|var|and|or)\\b"
+        }
+      ]
+    },
+    "roc-types": {
+      "patterns": [
+        {
+          "name": "support.type.lynroc",
+          "match": "\\b(I8|I16|I32|I64|I128|U8|U16|U32|U64|U128|F32|F64|Dec|Num|Int|Frac|Str|Bool|List|Dict|Set|Box|Try|Result|Option)\\b"
+        },
+        {
+          "name": "support.class.lynroc",
+          "match": "\\b(Lyn|Html|State|Db|Auth|Http|Cache|Queue|Mail|Storage|LynCrypto|Env|Service)\\b"
+        }
+      ]
+    },
+    "roc-constants": {
+      "name": "constant.language.roc",
+      "match": "\\b(True|False|Ok|Err|Some|None|true|false|null)\\b"
+    },
+    "roc-strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.roc",
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            { "name": "constant.character.escape.roc", "match": "\\\\." },
+            { "include": "#roc-interpolation" }
+          ]
+        },
+        {
+          "name": "string.quoted.double.roc",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.roc", "match": "\\\\." },
+            { "include": "#roc-interpolation" }
+          ]
+        },
+        {
+          "name": "string.quoted.single.roc",
+          "match": "'(?:\\\\.|[^'\\\\\\n])'"
+        }
+      ]
+    },
+    "roc-interpolation": {
+      "name": "meta.embedded.interpolation.roc",
+      "begin": "\\$\\{",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.interpolation.begin.roc" }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.interpolation.end.roc" }
+      },
+      "patterns": [
+        { "include": "#brace-balance" },
+        { "include": "#roc-body" }
+      ]
+    },
+    "roc-numbers": {
+      "name": "constant.numeric.roc",
+      "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][+-]?\\d+)?(?:\\.(?:I8|I16|I32|I64|I128|U8|U16|U32|U64|U128|F32|F64|Dec))?)\\b"
+    },
+    "roc-operators": {
+      "patterns": [
+        { "name": "keyword.operator.arrow.roc", "match": "=>|->|\\|>|:=|\\?\\?" },
+        { "name": "keyword.operator.comparison.roc", "match": "==|!=|<=|>=" },
+        { "name": "keyword.operator.arithmetic.roc", "match": "//|\\+|-|\\*|/|%|!" }
+      ]
+    },
+    "roc-effect-calls": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*!)(?=\\s*\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.effect.lynroc" }
+      }
+    },
+    "roc-calls": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.call.roc" }
+      }
+    },
+    "jsx": {
+      "patterns": [
+        { "include": "#jsx-fragment" },
+        { "include": "#jsx-component" },
+        { "include": "#jsx-void" },
+        { "include": "#jsx-html" }
+      ]
+    },
+    "jsx-fragment": {
+      "name": "meta.jsx.fragment.lynroc",
+      "begin": "<>",
+      "beginCaptures": { "0": { "name": "punctuation.definition.tag.begin.lynroc" } },
+      "end": "</>",
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.lynroc" } },
+      "patterns": [{ "include": "#jsx-children" }]
+    },
+    "jsx-component": {
+      "name": "meta.tag.component.lynroc",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.lynroc" },
+        "2": { "name": "support.class.component.lynroc" }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.lynroc" },
+        "2": { "name": "punctuation.definition.tag.begin.lynroc" },
+        "3": { "name": "support.class.component.lynroc" },
+        "4": { "name": "punctuation.definition.tag.end.lynroc" }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": { "0": { "name": "punctuation.definition.tag.end.lynroc" } },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [{ "include": "#jsx-children" }]
+        },
+        { "include": "#jsx-attributes" }
+      ]
+    },
+    "jsx-void": {
+      "name": "meta.tag.void.html.lynroc",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.lynroc" },
+        "2": { "name": "entity.name.tag.html.lynroc" }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.lynroc" }
+      },
+      "patterns": [{ "include": "#jsx-attributes" }]
+    },
+    "jsx-html": {
+      "name": "meta.tag.html.lynroc",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.lynroc" },
+        "2": { "name": "entity.name.tag.html.lynroc" }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.lynroc" },
+        "2": { "name": "punctuation.definition.tag.begin.lynroc" },
+        "3": { "name": "entity.name.tag.html.lynroc" },
+        "4": { "name": "punctuation.definition.tag.end.lynroc" }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": { "0": { "name": "punctuation.definition.tag.end.lynroc" } },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [{ "include": "#jsx-children" }]
+        },
+        { "include": "#jsx-attributes" }
+      ]
+    },
+    "jsx-attributes": {
+      "patterns": [
+        { "match": "\\b(on[A-Z][a-zA-Z0-9_]*)\\b", "name": "entity.other.attribute-name.event.lynroc" },
+        { "match": "\\b(permission)\\b(?=\\s*=)", "name": "entity.other.attribute-name.permission.lynroc" },
+        { "match": "\\b([a-zA-Z_][a-zA-Z0-9_:-]*)\\b(?=\\s*=|\\s|/?>)", "name": "entity.other.attribute-name.lynroc" },
+        { "match": "=", "name": "punctuation.separator.key-value.lynroc" },
+        { "include": "#roc-strings" },
+        { "include": "#jsx-expression" }
+      ]
+    },
+    "jsx-children": {
+      "patterns": [
+        { "include": "#jsx" },
+        { "include": "#jsx-expression" },
+        { "name": "constant.character.entity.html.lynroc", "match": "&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#x[0-9a-fA-F]+);" }
+      ]
+    },
+    "jsx-expression": {
+      "name": "meta.embedded.expression.lynroc",
+      "begin": "\\{",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.lynroc" } },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.lynroc" } },
+      "patterns": [
+        { "include": "#brace-balance" },
+        { "include": "#roc-body" }
+      ]
+    },
+    "brace-balance": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        { "include": "#brace-balance" },
+        { "include": "#roc-body" }
+      ]
+    }
+  }
+}

@@ -26,7 +26,7 @@ const SHARED_HOVERS = {
 };
 
 /**
- * Registry of all 20 Lyn ecosystem languages supported by the unified extension.
+ * Registry of all 22 Lyn ecosystem languages supported by the unified extension.
  */
 const LANGUAGES = {
   lyn: {
@@ -531,6 +531,70 @@ const LANGUAGES = {
       { label: 'Init', insert: 'Init', detail: 'Run function at application startup' },
     ],
     fnRegex: /^[ \t]*(?:(?:static|inline|constexpr)\s+)*(?:const\s+)?(?:[A-Za-z_][\w:]*(?:<[^()]*>)?(?:\s*[&*]+\s*|\s+))([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?:const\s*)?(?:noexcept\s*)?\{/gm,
+  },
+  lynpa: {
+    id: 'lynpa',
+    name: 'Lyn Pascal',
+    ext: '.lynpa',
+    cliName: 'lynpa',
+    settingKey: 'pascal',
+    siblingRepo: 'lyn-pascal',
+    localBins: [['bin', 'lynpa']],
+    buildArgs: ['check', '.'],
+    previewLang: 'pascal',
+    defaultPort: 8080,
+    arrowStyle: 'procedure(e) begin ',
+    commentPrefix: '//',
+    directivePrefix: '@',
+    directives: [
+      { label: 'Page', insert: "Page('/${1:path}')", detail: 'Page component route' },
+      { label: 'Route', insert: "Route('${1|GET,POST,PUT,DELETE|}', '/api/${2:items}')", detail: 'Custom JSON REST endpoint' },
+      { label: 'Layout', insert: 'Layout', detail: 'Directory layout wrapper' },
+      { label: 'NotFound', insert: 'NotFound', detail: '404 Not Found handler' },
+      { label: 'Component', insert: 'Component', detail: 'Reusable UI component' },
+      { label: 'Rpc', insert: 'Rpc', detail: 'Server-side RPC callable from event handlers' },
+      { label: 'Public', insert: 'Public', detail: 'Allow unauthenticated RPC/endpoint access' },
+      { label: 'Auth', insert: "Auth('${1:admin}')", detail: 'Require authenticated session / role' },
+      { label: 'Permission', insert: "Permission('${1:items.manage}', '${2:Manage Items}', '${3:Items}')", detail: 'Declare granular RBAC Permission' },
+      { label: 'Admin', insert: "Admin(group='${1:Dashboard}', type='${2|table,stats,chart,log,detail,form,action,import|}', title='${3:Overview}', order=${4:10})", detail: 'Expose RPC in /_lyn/admin' },
+      { label: 'RateLimit', insert: 'RateLimit(${1:60}, ${2:60})', detail: 'Sliding window rate limit' },
+      { label: 'Middleware', insert: "Middleware('${1:auth}')", detail: 'Attach named middleware' },
+      { label: 'Service', insert: "Service('${1:billing}')", detail: 'Assign RPC to split microservice' },
+      { label: 'Schedule', insert: "Schedule('${1:*/5 * * * *}')", detail: 'Register 5-field cron scheduled task' },
+      { label: 'Unit', insert: "Unit('${1:unit_name}')", detail: 'Explicit Pascal unit name for cross-file uses' },
+    ],
+    fnRegex: /^[ \t]*(?:function|procedure)\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:\(([^)]*)\))?/gim,
+  },
+  lynroc: {
+    id: 'lynroc',
+    name: 'Lyn Roc',
+    ext: '.lynroc',
+    cliName: 'lynroc',
+    settingKey: 'roc',
+    siblingRepo: 'lyn-roc',
+    localBins: [['bin', 'lynroc']],
+    buildArgs: ['check', '.'],
+    previewLang: 'roc',
+    defaultPort: 8080,
+    arrowStyle: '|e| { ',
+    commentPrefix: '#',
+    directivePrefix: '@',
+    directives: [
+      { label: 'Page', insert: 'Page("/${1:path}")', detail: 'Page component route' },
+      { label: 'Layout', insert: 'Layout', detail: 'Directory layout wrapper' },
+      { label: 'NotFound', insert: 'NotFound', detail: '404 Not Found handler' },
+      { label: 'Rpc', insert: 'Rpc', detail: 'Server-side RPC callable from event handlers' },
+      { label: 'Public', insert: 'Public', detail: 'Allow unauthenticated RPC/endpoint access' },
+      { label: 'Auth', insert: 'Auth("${1:admin}")', detail: 'Require authenticated session / role' },
+      { label: 'Permission', insert: 'Permission("${1:items.manage}")', detail: 'Require granular RBAC permission' },
+      { label: 'RateLimit', insert: 'RateLimit(${1:60}, ${2:60})', detail: 'Sliding window rate limit (max, seconds)' },
+      { label: 'Admin', insert: 'Admin(group="${1:Dashboard}", type="${2|table,stats,chart,log,detail,form,action|}", title="${3:Overview}", order=${4:1})', detail: 'Expose RPC in /_lyn/admin' },
+      { label: 'Route', insert: 'Route("${1|GET,POST,PUT,PATCH,DELETE|}", "/api/${2:items}")', detail: 'Custom HTTP/JSON API route' },
+      { label: 'Schedule', insert: 'Schedule("${1:*/5 * * * *}")', detail: 'Register 5-field Vixie cron scheduled task' },
+      { label: 'Service', insert: 'Service("${1:billing}")', detail: 'Assign RPC to split microservice' },
+      { label: 'Module', insert: 'Module(${1:CustomModule})', detail: 'Explicit Roc module name for cross-file imports' },
+    ],
+    fnRegex: /^([A-Za-z_][A-Za-z0-9_]*!?)\s*=\s*\|([^|\n]*)\|/gm,
   },
 };
 

@@ -1,0 +1,35 @@
+# Made by scripts/build.mjs
+filetype: lynroc
+
+detect:
+    filename: '\.lynroc$'
+
+rules:
+    - statement: '\b(Admin|Auth|Component|Layout|Middleware|Module|NotFound|Page|Permission|Public|RateLimit|Route|Rpc|Schedule|Service|and|app|as|break|continue|crash|dbg|else|expect|expects|exposing|for|if|import|in|is|match|module|or|package|packages|platform|provides|return|then|try|var|when|while)\b'
+    - type: '\b(Bool|Box|Dec|Dict|F32|F64|Frac|I128|I16|I32|I64|I8|Int|List|Num|Option|Result|Set|Str|Try|U128|U16|U32|U64|U8)\b'
+    - constant: '\b(Err|False|None|Ok|Some|True|false|null|true)\b'
+    - identifier: '\b(Cache|Db|Env|Html|Http|Lyn|LynCrypto|Mail|Queue|State|Storage|append|as_bool|as_int|as_str|call|can|classes|coalesce|context|el|encodeURIComponent|entries|escape|filter|format_money|fragment|get_bool|get_int|get_str|has_key|isAllowed|is_allowed|is_null|items|join_with|keep_if|len|live|map|navigate|push|raw|safe_url|state|sublist|trim|truthy|val)\b'
+    - preproc: '[$]+[A-Za-z_][A-Za-z0-9_]*'
+    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
+    - constant.number: '\b[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\b'
+    - type.keyword: '\s[A-Za-z][A-Za-z0-9_:-]*='
+    - symbol.tag: '</?[a-z][A-Za-z0-9_-]*|/?>'
+    - type: '</?[A-Z][A-Za-z0-9_.:-]*'
+    - constant.string: '''([^''\\]|\\.[^'']{0,8})'''
+    - constant.string:
+        start: '"""'
+        end: '"""'
+        rules: []
+    - constant.string:
+        start: '"'
+        end: '"'
+        skip: '\\.'
+        rules: []
+    - comment:
+        start: '#'
+        end: '$'
+        rules: []
+    - comment:
+        start: '<!--'
+        end: '-->'
+        rules: []

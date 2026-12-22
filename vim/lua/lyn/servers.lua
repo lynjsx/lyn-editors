@@ -20,4 +20,6 @@ return {
   lyngl = { id = 'lyngl', name = 'Lyn Gleam', cli = 'lyngl', project = { 'bin/lyngl' }, markers = { 'gleam.toml' } },
   lync = { id = 'lync', name = 'Lyn C', cli = 'lync', project = { 'bin/lync' }, markers = { 'Makefile', 'CMakeLists.txt' } },
   lyncpp = { id = 'lyncpp', name = 'Lyn C++', cli = 'lyncpp', project = { 'bin/lyncpp' }, markers = { 'Makefile', 'CMakeLists.txt' } },
+  lynpa = { id = 'lynpa', name = 'Lyn Pascal', cli = 'lynpa', project = { 'bin/lynpa' }, markers = { 'Makefile' } },
+  lynroc = { id = 'lynroc', name = 'Lyn Roc', cli = 'lynroc', project = { 'bin/lynroc' }, markers = { 'Makefile', 'platform/main.roc' } },
 }

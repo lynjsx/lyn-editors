@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Permission Gate</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocperm</string>
+  <key>content</key>
+  <string># @Rpc
+# @Auth
+# @Permission(&quot;${1:items.manage}&quot;)
+${2:delete_item}! : Str =&gt; Str
+${2:delete_item}! = |args| {
+    id = Lyn.get_int(args, &quot;id&quot;, 0)
+    _ = Db.exec!(&quot;DELETE FROM ${3:items} WHERE id = ?&quot;, Lyn.arr([Lyn.int(id)]))
+    Lyn.obj([(&quot;ok&quot;, Lyn.bool(True))]$0)
+}</string>
+  <key>uuid</key>
+  <string>3241364D-3AFD-4E79-A2F5-B225726DBADD</string>
+</dict>
+</plist>

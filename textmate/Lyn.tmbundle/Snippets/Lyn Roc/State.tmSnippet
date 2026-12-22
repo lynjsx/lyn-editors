@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>State</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocstate</string>
+  <key>content</key>
+  <string>${1:value} = State.use!(&quot;${1:value}&quot;, ${0:Lyn.str(&quot;&quot;)})</string>
+  <key>uuid</key>
+  <string>A839A435-2823-40EB-A02B-A0B7AC33A80B</string>
+</dict>
+</plist>

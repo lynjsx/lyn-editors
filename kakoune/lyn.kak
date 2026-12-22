@@ -583,3 +583,61 @@ add-highlighter shared/lyncpp/code/ regex '</?[a-z][\w-]*|/?>' 0:keyword
 add-highlighter shared/lyncpp/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyncpp/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
+
+hook global BufCreate .*\.lynpa %{ set-option buffer filetype lynpa }
+hook global WinSetOption filetype=lynpa %{
+    require-module lynpa
+    add-highlighter window/lynpa ref lynpa
+    hook -once -always window WinSetOption filetype=.* %{ remove-highlighter window/lynpa }
+}
+hook global BufSetOption filetype=lynpa %{
+    set-option buffer comment_line '//'
+    set-option buffer comment_block_begin '(*'
+    set-option buffer comment_block_end '*)'
+}
+provide-module lynpa %§
+add-highlighter shared/lynpa regions
+add-highlighter shared/lynpa/code default-region group
+add-highlighter shared/lynpa/html_comment region '<!--' '-->' fill comment
+add-highlighter shared/lynpa/block0 region '\(\*' '\*\)' fill comment
+add-highlighter shared/lynpa/line0 region '//' '$' fill comment
+add-highlighter shared/lynpa/code/ regex '\b(Admin|Auth|Component|Layout|Middleware|NotFound|Page|Permission|Public|RateLimit|Route|Rpc|Schedule|Service|Unit|abstract|and|array|as|begin|break|case|cdecl|class|const|continue|default|div|do|downto|else|end|except|exit|external|file|finalization|finally|for|function|goto|if|implementation|in|inherited|initialization|inline|interface|is|let|mod|not|object|of|on|or|out|overload|override|packed|private|procedure|program|property|protected|public|published|raise|read|record|repeat|result|self|set|shl|shr|stdcall|then|threadvar|to|try|type|unit|until|uses|var|virtual|while|with|write|xor)\b' 0:keyword
+add-highlighter shared/lynpa/code/ regex '\b(AnsiChar|AnsiString|Boolean|Byte|Char|Currency|Double|Extended|Int64|Integer|LongInt|Pointer|QWord|RawByteString|Real|ShortInt|Single|SizeInt|SmallInt|String|TLynConfig|TLynNode|TLynQuery|TLynRequest|TLynResponse|TLynUploadedFile|TLynVal|TStringArray|TStringBuilder|TStringList|UnicodeString|Variant|WideChar|Word)\b' 0:type
+add-highlighter shared/lynpa/code/ regex '\b(false|nil|null|true)\b' 0:value
+add-highlighter shared/lynpa/code/ regex '\b(LynArr|LynAuthCheck|LynAuthId|LynAuthLogin|LynAuthLogout|LynAuthUser|LynBool|LynCacheGet|LynCacheSet|LynDbExec|LynDbLastInsertId|LynDbQuery|LynDbQueryOne|LynDbTransaction|LynFloat|LynFrag|LynH|LynInt|LynLivePublish|LynMailSend|LynNull|LynObj|LynPageHead|LynPageMeta|LynPageNotFound|LynPagePath|LynPageRedirect|LynPageStatus|LynPageTitle|LynPermAssignRole|LynPermRegister|LynQueueDispatch|LynQueueProgress|LynQueueRegister|LynRaw|LynResHtml|LynResJson|LynResRedirect|LynResText|LynSessionDelete|LynSessionGet|LynSessionSet|LynStorageGet|LynStoragePut|LynStr|LynThrow|LynVal|LynValidate|call|can|classes|coalesce|concat|containsStr|containsText|context|count|endsWith|every|filter|find|formatMoney|hasKey|includes|isAllowed|is_allowed|join|keys|live|lower|map|merge|navigate|num|push|range|reverse|slice|some|sort|startsWith|state|str|sum|trimStr|truthy|upper|values|z_index|z_index_current|z_index_next|z_index_release)\b' 0:builtin
+add-highlighter shared/lynpa/code/ regex '@+[A-Za-z_][\w.]*' 0:meta
+add-highlighter shared/lynpa/code/ regex '\b[0-9]\w*(\.[0-9]+)?\b' 0:value
+add-highlighter shared/lynpa/code/ regex '(?<=\s)[A-Za-z][\w:-]*(?==)' 0:attribute
+add-highlighter shared/lynpa/code/ regex '</?[a-z][\w-]*|/?>' 0:keyword
+add-highlighter shared/lynpa/code/ regex '</?([A-Z][\w.:-]*)' 1:type
+add-highlighter shared/lynpa/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
+§
+
+hook global BufCreate .*\.lynroc %{ set-option buffer filetype lynroc }
+hook global WinSetOption filetype=lynroc %{
+    require-module lynroc
+    add-highlighter window/lynroc ref lynroc
+    hook -once -always window WinSetOption filetype=.* %{ remove-highlighter window/lynroc }
+}
+hook global BufSetOption filetype=lynroc %{
+    set-option buffer comment_line '#'
+}
+provide-module lynroc %§
+add-highlighter shared/lynroc regions
+add-highlighter shared/lynroc/code default-region group
+add-highlighter shared/lynroc/html_comment region '<!--' '-->' fill comment
+add-highlighter shared/lynroc/line0 region '#' '$' fill comment
+add-highlighter shared/lynroc/string0 region '"""' '"""' fill string
+add-highlighter shared/lynroc/string1 region '"' '(?<!\\)(\\\\)*"' fill string
+add-highlighter shared/lynroc/code/ regex '\b(Admin|Auth|Component|Layout|Middleware|Module|NotFound|Page|Permission|Public|RateLimit|Route|Rpc|Schedule|Service|and|app|as|break|continue|crash|dbg|else|expect|expects|exposing|for|if|import|in|is|match|module|or|package|packages|platform|provides|return|then|try|var|when|while)\b' 0:keyword
+add-highlighter shared/lynroc/code/ regex '\b(Bool|Box|Dec|Dict|F32|F64|Frac|I128|I16|I32|I64|I8|Int|List|Num|Option|Result|Set|Str|Try|U128|U16|U32|U64|U8)\b' 0:type
+add-highlighter shared/lynroc/code/ regex '\b(Err|False|None|Ok|Some|True|false|null|true)\b' 0:value
+add-highlighter shared/lynroc/code/ regex '\b(Cache|Db|Env|Html|Http|Lyn|LynCrypto|Mail|Queue|State|Storage|append|as_bool|as_int|as_str|call|can|classes|coalesce|context|el|encodeURIComponent|entries|escape|filter|format_money|fragment|get_bool|get_int|get_str|has_key|isAllowed|is_allowed|is_null|items|join_with|keep_if|len|live|map|navigate|push|raw|safe_url|state|sublist|trim|truthy|val)\b' 0:builtin
+add-highlighter shared/lynroc/code/ regex '[$]+[A-Za-z_]\w*' 0:variable
+add-highlighter shared/lynroc/code/ regex '@+[A-Za-z_][\w.]*' 0:meta
+add-highlighter shared/lynroc/code/ regex '\b[0-9]\w*(\.[0-9]+)?\b' 0:value
+add-highlighter shared/lynroc/code/ regex '(?<=\s)[A-Za-z][\w:-]*(?==)' 0:attribute
+add-highlighter shared/lynroc/code/ regex '</?[a-z][\w-]*|/?>' 0:keyword
+add-highlighter shared/lynroc/code/ regex '</?([A-Z][\w.:-]*)' 1:type
+add-highlighter shared/lynroc/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
+§

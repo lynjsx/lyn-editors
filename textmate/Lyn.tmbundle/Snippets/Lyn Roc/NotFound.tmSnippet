@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>NotFound</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocnotfound</string>
+  <key>content</key>
+  <string># @NotFound
+${1:NotFound}! : Str =&gt; Str
+${1:NotFound}! = |_props| {
+    Lyn.page_title!(&quot;404 — Not Found&quot;)
+    &lt;section&gt;
+        &lt;h1&gt;404 — Page Not Found&lt;/h1&gt;
+        &lt;p&gt;&lt;a href=&quot;/&quot;&gt;${0:Return home}&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+}</string>
+  <key>uuid</key>
+  <string>AA79AE75-2AED-4AAD-A2E5-C055009DC8EB</string>
+</dict>
+</plist>

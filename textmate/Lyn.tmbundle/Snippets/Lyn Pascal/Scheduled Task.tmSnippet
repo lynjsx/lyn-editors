@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Scheduled Task</string>
+  <key>scope</key>
+  <string>source.lynpa</string>
+  <key>tabTrigger</key>
+  <string>pasched</string>
+  <key>content</key>
+  <string>// @Schedule('${1:*/5 * * * *}')
+procedure ${2:periodicJob};
+begin
+  $0
+end;</string>
+  <key>uuid</key>
+  <string>2CB9A83D-2427-4467-A4A7-E87B6C776843</string>
+</dict>
+</plist>

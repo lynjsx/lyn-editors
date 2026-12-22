@@ -1,0 +1,251 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn Pascal",
+  "scopeName": "source.lynpa",
+  "fileTypes": ["lynpa"],
+  "patterns": [
+    { "include": "#pascal-body" }
+  ],
+  "repository": {
+    "pascal-body": {
+      "patterns": [
+        { "include": "#lyn-directives" },
+        { "include": "#comments" },
+        { "include": "#component-declaration" },
+        { "include": "#function-declaration" },
+        { "include": "#lyn-hooks" },
+        { "include": "#jsx" },
+        { "include": "#pascal-strings" },
+        { "include": "#pascal-keywords" },
+        { "include": "#pascal-types" },
+        { "include": "#pascal-constants" },
+        { "include": "#pascal-numbers" },
+        { "include": "#pascal-operators" },
+        { "include": "#pascal-calls" }
+      ]
+    },
+    "lyn-directives": {
+      "match": "(//\\s*)(@)(Page|Route|Layout|NotFound|Component|Rpc|Public|Auth|Permission|Admin|RateLimit|Middleware|Service|Schedule|Unit)\\b(.*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.comment.pascal" },
+        "2": { "name": "punctuation.definition.directive.lynpa" },
+        "3": { "name": "storage.modifier.directive.lynpa" },
+        "4": { "name": "string.unquoted.directive.lynpa" }
+      }
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.pascal",
+          "begin": "\\(\\*",
+          "end": "\\*\\)"
+        },
+        {
+          "name": "comment.line.double-slash.pascal",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "component-declaration": {
+      "match": "\\b(function)\\s+([A-Z][a-zA-Z0-9_]*)\\s*(?=\\(|:)",
+      "captures": {
+        "1": { "name": "storage.type.function.pascal" },
+        "2": { "name": "entity.name.type.class.component.lynpa" }
+      }
+    },
+    "function-declaration": {
+      "match": "\\b(function|procedure)\\s+([a-z_][a-zA-Z0-9_]*)\\s*(?=\\(|:|;)",
+      "captures": {
+        "1": { "name": "storage.type.function.pascal" },
+        "2": { "name": "entity.name.function.pascal" }
+      }
+    },
+    "lyn-hooks": {
+      "patterns": [
+        {
+          "match": "\\b(state|context|live|call|navigate|isAllowed|is_allowed|can|classes|map|filter|find|some|every|sort|count|sum|truthy|str|num|coalesce|merge|push|slice|concat|reverse|includes|join|range|keys|values|hasKey|containsStr|containsText|startsWith|endsWith|formatMoney|lower|upper|trimStr|z_index|z_index_next|z_index_current|z_index_release|LynPageTitle|LynPageHead|LynPageMeta|LynPageStatus|LynPageRedirect|LynPageNotFound|LynPagePath|LynDbQuery|LynDbQueryOne|LynDbExec|LynDbLastInsertId|LynDbTransaction|LynAuthUser|LynAuthLogin|LynAuthLogout|LynAuthCheck|LynAuthId|LynSessionGet|LynSessionSet|LynSessionDelete|LynPermRegister|LynPermAssignRole|LynLivePublish|LynQueueDispatch|LynQueueRegister|LynQueueProgress|LynCacheGet|LynCacheSet|LynMailSend|LynStoragePut|LynStorageGet|LynValidate|LynThrow|LynVal|LynStr|LynInt|LynFloat|LynBool|LynNull|LynArr|LynObj|LynRaw|LynH|LynFrag|LynResJson|LynResHtml|LynResText|LynResRedirect)(?=\\s*\\()",
+          "name": "support.function.builtin.lynpa"
+        }
+      ]
+    },
+    "pascal-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.pascal",
+          "match": "(?i)\\b(if|then|else|case|of|for|to|downto|do|while|repeat|until|with|begin|end|try|except|finally|raise|exit|break|continue|goto|on)\\b"
+        },
+        {
+          "name": "keyword.other.pascal",
+          "match": "(?i)\\b(unit|program|uses|interface|implementation|initialization|finalization|var|const|type|out|let|record|class|object|array|set|file|packed|inherited|self|result|as|is|in|and|or|not|xor|div|mod|shl|shr|overload|override|virtual|abstract|private|protected|public|published|property|read|write|default|inline|external|cdecl|stdcall|threadvar|function|procedure)\\b"
+        }
+      ]
+    },
+    "pascal-types": {
+      "patterns": [
+        {
+          "name": "support.type.lynpa",
+          "match": "\\b(TLynVal|TLynNode|TLynRequest|TLynResponse|TLynQuery|TLynUploadedFile|TLynConfig|TStringArray|TStringList|TStringBuilder)\\b"
+        },
+        {
+          "name": "storage.type.pascal",
+          "match": "(?i)\\b(Integer|Int64|QWord|LongInt|Word|Byte|SmallInt|ShortInt|SizeInt|Double|Single|Extended|Real|Currency|Boolean|Char|AnsiChar|WideChar|String|AnsiString|RawByteString|UnicodeString|Pointer|Variant)\\b"
+        }
+      ]
+    },
+    "pascal-constants": {
+      "name": "constant.language.pascal",
+      "match": "(?i)\\b(true|false|nil|null)\\b"
+    },
+    "pascal-strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.pascal",
+          "begin": "'",
+          "end": "'(?!')",
+          "patterns": [
+            { "name": "constant.character.escape.pascal", "match": "''" }
+          ]
+        },
+        {
+          "name": "string.quoted.double.pascal",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.pascal", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "pascal-numbers": {
+      "name": "constant.numeric.pascal",
+      "match": "\\b(\\$[0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b"
+    },
+    "pascal-operators": {
+      "patterns": [
+        { "name": "keyword.operator.arrow.lynpa", "match": "=>" },
+        { "name": "keyword.operator.assignment.pascal", "match": ":=" },
+        { "name": "keyword.operator.comparison.pascal", "match": "<>|<=|>=|=" },
+        { "name": "keyword.operator.arithmetic.pascal", "match": "\\+|-|\\*|/" }
+      ]
+    },
+    "pascal-calls": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.call.pascal" }
+      }
+    },
+    "jsx": {
+      "patterns": [
+        { "include": "#jsx-fragment" },
+        { "include": "#jsx-component" },
+        { "include": "#jsx-void" },
+        { "include": "#jsx-html" }
+      ]
+    },
+    "jsx-fragment": {
+      "name": "meta.jsx.fragment.lynpa",
+      "begin": "<>",
+      "beginCaptures": { "0": { "name": "punctuation.definition.tag.begin.lynpa" } },
+      "end": "</>",
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.lynpa" } },
+      "patterns": [{ "include": "#jsx-children" }]
+    },
+    "jsx-component": {
+      "name": "meta.tag.component.lynpa",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.lynpa" },
+        "2": { "name": "support.class.component.lynpa" }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.lynpa" },
+        "2": { "name": "punctuation.definition.tag.begin.lynpa" },
+        "3": { "name": "support.class.component.lynpa" },
+        "4": { "name": "punctuation.definition.tag.end.lynpa" }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": { "0": { "name": "punctuation.definition.tag.end.lynpa" } },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [{ "include": "#jsx-children" }]
+        },
+        { "include": "#jsx-attributes" }
+      ]
+    },
+    "jsx-void": {
+      "name": "meta.tag.void.html.lynpa",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.lynpa" },
+        "2": { "name": "entity.name.tag.html.lynpa" }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.lynpa" }
+      },
+      "patterns": [{ "include": "#jsx-attributes" }]
+    },
+    "jsx-html": {
+      "name": "meta.tag.html.lynpa",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.lynpa" },
+        "2": { "name": "entity.name.tag.html.lynpa" }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.lynpa" },
+        "2": { "name": "punctuation.definition.tag.begin.lynpa" },
+        "3": { "name": "entity.name.tag.html.lynpa" },
+        "4": { "name": "punctuation.definition.tag.end.lynpa" }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": { "0": { "name": "punctuation.definition.tag.end.lynpa" } },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [{ "include": "#jsx-children" }]
+        },
+        { "include": "#jsx-attributes" }
+      ]
+    },
+    "jsx-attributes": {
+      "patterns": [
+        { "match": "\\b(on[A-Z][a-zA-Z0-9_]*)\\b", "name": "entity.other.attribute-name.event.lynpa" },
+        { "match": "\\b(permission)\\b(?=\\s*=)", "name": "entity.other.attribute-name.permission.lynpa" },
+        { "match": "\\b([a-zA-Z_][a-zA-Z0-9_:-]*)\\b(?=\\s*=|\\s|/?>)", "name": "entity.other.attribute-name.lynpa" },
+        { "match": "=", "name": "punctuation.separator.key-value.lynpa" },
+        { "include": "#pascal-strings" },
+        { "include": "#jsx-expression" }
+      ]
+    },
+    "jsx-children": {
+      "patterns": [
+        { "include": "#jsx" },
+        { "include": "#jsx-expression" },
+        { "name": "constant.character.entity.html.lynpa", "match": "&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#x[0-9a-fA-F]+);" }
+      ]
+    },
+    "jsx-expression": {
+      "name": "meta.embedded.expression.lynpa",
+      "begin": "\\{",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.lynpa" } },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.lynpa" } },
+      "patterns": [
+        { "include": "#brace-balance" },
+        { "include": "#pascal-body" }
+      ]
+    },
+    "brace-balance": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        { "include": "#brace-balance" },
+        { "include": "#pascal-body" }
+      ]
+    }
+  }
+}

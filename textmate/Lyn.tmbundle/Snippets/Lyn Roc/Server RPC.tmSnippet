@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Server RPC</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocrpc</string>
+  <key>content</key>
+  <string># @Rpc
+# @Public
+${1:save_item}! : Str =&gt; Str
+${1:save_item}! = |args| {
+    ${2:name} = Lyn.get_str(args, &quot;0&quot;, Lyn.get_str(args, &quot;${2:name}&quot;, &quot;&quot;)).trim()
+    if ${2:name}.is_empty() {
+        return Lyn.throw!(400, &quot;${3:Name is required}&quot;)
+    } else {}
+    Lyn.obj([(&quot;ok&quot;, Lyn.bool(True)), (&quot;${2:name}&quot;, Lyn.str(${2:name}))]$0)
+}</string>
+  <key>uuid</key>
+  <string>7EE17A65-FE1B-429F-AE9B-546F58EBD495</string>
+</dict>
+</plist>

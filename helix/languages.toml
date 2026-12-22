@@ -351,3 +351,38 @@ language-servers = ["lyncpp-lsp"]
 [[grammar]]
 name = "lyncpp"
 source = { git = "https://github.com/lynjsx/lyn-editors", rev = "bc2552ba27d7fd5e9bd8e6e27ccdab600fc71606", subpath = "tree-sitter/lyncpp" }
+
+[language-server.lynpa-lsp]
+command = "lynpa"
+args = ["lsp"]
+
+[[language]]
+name = "lynpa"
+scope = "source.lynpa"
+file-types = ["lynpa"]
+roots = ["lyn.json", "Makefile"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "(*", end = "*)" }
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynpa-lsp"]
+
+[[grammar]]
+name = "lynpa"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "bc2552ba27d7fd5e9bd8e6e27ccdab600fc71606", subpath = "tree-sitter/lynpa" }
+
+[language-server.lynroc-lsp]
+command = "lynroc"
+args = ["lsp"]
+
+[[language]]
+name = "lynroc"
+scope = "source.lynroc"
+file-types = ["lynroc"]
+roots = ["lyn.json", "Makefile", "platform/main.roc"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynroc-lsp"]
+
+[[grammar]]
+name = "lynroc"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "bc2552ba27d7fd5e9bd8e6e27ccdab600fc71606", subpath = "tree-sitter/lynroc" }

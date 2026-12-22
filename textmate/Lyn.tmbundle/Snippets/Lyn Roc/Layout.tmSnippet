@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Layout</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>roclayout</string>
+  <key>content</key>
+  <string># @Layout
+${1:Layout}! : Str =&gt; Str
+${1:Layout}! = |props| {
+    Lyn.page_title!(&quot;${2:App}&quot;)
+    Lyn.page_head!(&quot;&lt;link rel=\&quot;stylesheet\&quot; href=\&quot;/style.css\&quot;&gt;&quot;)
+    children = Lyn.get_str(props, &quot;children&quot;, &quot;&quot;)
+    &lt;main&gt;{Html.raw(children)}$0&lt;/main&gt;
+}</string>
+  <key>uuid</key>
+  <string>5209568D-5A37-4AF7-AAB7-B48774473475</string>
+</dict>
+</plist>

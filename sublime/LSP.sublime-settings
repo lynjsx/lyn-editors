@@ -160,6 +160,22 @@
         "lsp"
       ],
       "selector": "source.lyncpp"
+    },
+    "lyn-lynpa": {
+      "enabled": true,
+      "command": [
+        "lynpa",
+        "lsp"
+      ],
+      "selector": "source.lynpa"
+    },
+    "lyn-lynroc": {
+      "enabled": true,
+      "command": [
+        "lynroc",
+        "lsp"
+      ],
+      "selector": "source.lynroc"
     }
   }
 }

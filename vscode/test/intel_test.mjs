@@ -1,4 +1,4 @@
-// Code intelligence (intel.js) in each of the 18 languages. `¦` marks the cursor.
+// Code intelligence (intel.js) in each of the 22 languages. `¦` marks the cursor.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -420,6 +420,63 @@ lyn::Node Items() {
     );
 }
 `, local: 'draft', param: 'label', lambda: 'entry', fn: 'save_item', helper: 'cleaned' },
+  lynpa: {
+    text: `// Saves one item.
+// @Rpc
+function save_item(const lbl: AnsiString): TLynVal;
+var
+  cleaned: AnsiString;
+begin
+  cleaned := lbl;
+  Result := LynStr(cleaned);
+end;
+// @Component
+function Row(item: TLynVal): TLynNode;
+begin
+  Result := (<li>{item['name']}</li>);
+end;
+// @Page('/items')
+function Items(props: TLynVal): TLynNode;
+var
+  draft, items: TLynVal;
+begin
+  draft := state('');
+  items := load_items();
+  Result := (
+    <section class="items">
+      <header>
+        <h1>Items and draft</h1>
+      </header>
+      {map(items, entry => <Row item={entry} />)}
+      <button onClick={procedure(e) begin save_item(draft); end}>Save</button>
+    </section>
+  );
+end;
+`, local: 'draft', param: 'lbl', lambda: 'entry', fn: 'save_item', helper: 'cleaned' },
+  lynroc: {
+    text: `# Saves one item.
+# @Rpc
+save_item! : Str => Str
+save_item! = |label| {
+    cleaned = label.trim()
+    Lyn.arr([Lyn.str(cleaned)])
+}
+Row : Str -> Str
+Row = |item| <li>{Lyn.get_str(item, "name", "")}</li>
+# @Page("/items")
+Items! : Str => Str
+Items! = |_props| {
+    draft = State.use!("draft", Lyn.str(""))
+    items = load_items!()
+    <section class="items">
+        <header>
+            <h1>Items and draft</h1>
+        </header>
+        {Lyn.items(items).map(|entry| <Row item={entry} />)}
+        <button onClick={|e| { $saved = save_item!(draft) }}>Save</button>
+    </section>
+}
+`, local: 'draft', param: 'label', lambda: 'entry', fn: 'save_item!', helper: 'cleaned' },
 };
 
 function project(langId, files = {}) {
@@ -724,4 +781,68 @@ test('a test or an expression is not a declaration', () => {
   // PHP: an element assignment is no destructuring
   const php = '<?php\nfunction Page($ticked) {\n    foreach ($ticked as $i => $t) { $ticked[$i] = !$t; }\n    return null;\n}\n';
   assert.deepEqual(names('lyn', php).sort(), ['$i', '$t']);
+});
+
+test('lynroc: mutable $vars, State.use!, string interpolation, RPC calls, and platform/*.roc modules', () => {
+  const fw = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-roc-'));
+  fs.mkdirSync(path.join(fw, 'platform'));
+  fs.writeFileSync(path.join(fw, 'platform', 'Lyn.roc'), 'Lyn := [].{\n    ## Escape a Roc Str into JSON.\n    str : Str -> Str\n    str = |s| s\n}\n');
+  fs.writeFileSync(path.join(fw, 'platform', 'State.roc'), 'State := [].{\n    ## Declare reactive island state.\n    use! : Str, Str => Str\n    use! = |name, init| init\n}\n');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-intel-roc-'));
+  const index = new ProjectIndex('lynroc', root, fw);
+  const pagePath = path.join(root, 'ui/Pages/Index.lynroc');
+  const text = `# @Rpc
+# @Public
+ping_server! : Str => Str
+ping_server! = |args| {
+    msg = Lyn.str(args)
+    "Received: \${msg}"
+}
+
+# @Page("/")
+Index! : Str => Str
+Index! = |_props| {
+    count = State.use!("count", Lyn.str("0"))
+    var $pts = 0.I64
+    for (k, v) in pairs {
+        $pts = $pts + 1
+    }
+    <section>
+        <p>{"Points: \${$pts.to_str()}"}</p>
+        <button onClick={|| { $count = $count + 1; $reply = ping_server(count) }}>Go</button>
+    </section>
+}
+`;
+  // var $pts resolves from $pts inside string interpolation
+  const ptsHit = resolveAt(index, pagePath, text, text.lastIndexOf('$pts') + 2);
+  assert.ok(ptsHit, '$pts did not resolve');
+  assert.equal(ptsHit.symbol.name, 'pts');
+  assert.equal(ptsHit.symbol.line, 12);
+
+  // $count mutation resolves back to State.use! binding
+  const countHit = resolveAt(index, pagePath, text, text.lastIndexOf('$count') + 2);
+  assert.ok(countHit, '$count did not resolve');
+  assert.equal(countHit.symbol.name, 'count');
+  assert.equal(countHit.symbol.line, 11);
+
+  // ${msg} inside string resolves to msg
+  const msgHit = resolveAt(index, pagePath, text, text.lastIndexOf('msg') + 1);
+  assert.ok(msgHit, 'interpolated msg did not resolve');
+  assert.equal(msgHit.symbol.name, 'msg');
+
+  // Event handler call ping_server(count) (without !) resolves to ping_server!
+  const rpcHit = resolveAt(index, pagePath, text, text.lastIndexOf('ping_server') + 2);
+  assert.ok(rpcHit, 'ping_server RPC did not resolve to ping_server!');
+  assert.equal(rpcHit.symbol.name, 'ping_server!');
+
+  // Platform module members Lyn.str and State.use! resolve to platform/*.roc
+  const lynStr = resolveAt(index, pagePath, text, text.indexOf('Lyn.str') + 5);
+  assert.ok(lynStr && lynStr.framework, 'Lyn.str did not resolve from platform/Lyn.roc');
+  assert.match(lynStr.symbol.doc, /Escape a Roc Str/);
+  const stateUse = resolveAt(index, pagePath, text, text.indexOf('State.use!') + 7);
+  assert.ok(stateUse && stateUse.framework, 'State.use! did not resolve from platform/State.roc');
+  assert.equal(stateUse.symbol.name, 'use!');
+
+  // Zero false-positive tag problems
+  assert.deepEqual(tagProblems('lynroc', text), []);
 });

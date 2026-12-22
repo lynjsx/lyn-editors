@@ -21,4 +21,6 @@ pub const SERVERS: &[(&str, &str, &[&str])] = &[
     ("lyngl-lsp", "lyngl", &["bin/lyngl"]),
     ("lync-lsp", "lync", &["bin/lync"]),
     ("lyncpp-lsp", "lyncpp", &["bin/lyncpp"]),
+    ("lynpa-lsp", "lynpa", &["bin/lynpa"]),
+    ("lynroc-lsp", "lynroc", &["bin/lynroc"]),
 ];

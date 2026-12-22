@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Database Query</string>
+  <key>scope</key>
+  <string>source.lynroc</string>
+  <key>tabTrigger</key>
+  <string>rocdb</string>
+  <key>content</key>
+  <string>${1:rows} = Lyn.items(Db.query!(&quot;${2:SELECT id, name FROM items WHERE active = ?}&quot;, Lyn.arr([${0:Lyn.int(1)}])))</string>
+  <key>uuid</key>
+  <string>C655069D-CEC5-42C9-A6CD-E4B160BD648F</string>
+</dict>
+</plist>

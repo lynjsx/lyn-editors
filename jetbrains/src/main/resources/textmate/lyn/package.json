@@ -205,6 +205,26 @@
           ".lyncpp"
         ],
         "configuration": "./lyncpp.configuration.json"
+      },
+      {
+        "id": "lynpa",
+        "aliases": [
+          "Lyn Pascal"
+        ],
+        "extensions": [
+          ".lynpa"
+        ],
+        "configuration": "./lynpa.configuration.json"
+      },
+      {
+        "id": "lynroc",
+        "aliases": [
+          "Lyn Roc"
+        ],
+        "extensions": [
+          ".lynroc"
+        ],
+        "configuration": "./lynroc.configuration.json"
       }
     ],
     "grammars": [
@@ -307,6 +327,16 @@
         "language": "lyncpp",
         "scopeName": "source.lyncpp",
         "path": "./syntaxes/lyncpp.tmLanguage.json"
+      },
+      {
+        "language": "lynpa",
+        "scopeName": "source.lynpa",
+        "path": "./syntaxes/lynpa.tmLanguage.json"
+      },
+      {
+        "language": "lynroc",
+        "scopeName": "source.lynroc",
+        "path": "./syntaxes/lynroc.tmLanguage.json"
       }
     ],
     "snippets": [
@@ -389,6 +419,14 @@
       {
         "language": "lyncpp",
         "path": "./snippets/lyncpp.json"
+      },
+      {
+        "language": "lynpa",
+        "path": "./snippets/lynpa.json"
+      },
+      {
+        "language": "lynroc",
+        "path": "./snippets/lynroc.json"
       }
     ]
   }

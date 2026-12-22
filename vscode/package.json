@@ -1,7 +1,7 @@
 {
   "name": "lyn-vscode",
   "displayName": "Lyn (Multi-Language JSX)",
-  "description": "Unified language support for the Lyn ecosystem across all 20 languages — Lyn PHP (.lyn), Lyn Go (.lyng), Lyn Rails (.lynr), Lyn Perl (.lynp), Lyn Python (.lynpy), Lyn Java (.lynj), Lyn C# (.lyncs), Lyn Lua (.lynl), Lyn Zig (.lynz), Lyn Rust (.lynrs), Lyn Dart (.lynd), Lyn Elixir (.lynx), Lyn Erlang (.lyne), Lyn OCaml (.lyno), Lyn COBOL (.lyncb), Lyn Swift (.lyns), Lyn Tcl (.lynt), Lyn Gleam (.lyngl), Lyn C (.lync), and Lyn C++ (.lyncpp): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
+  "description": "Unified language support for the Lyn ecosystem across all 22 languages — Lyn PHP (.lyn), Lyn Go (.lyng), Lyn Rails (.lynr), Lyn Perl (.lynp), Lyn Python (.lynpy), Lyn Java (.lynj), Lyn C# (.lyncs), Lyn Lua (.lynl), Lyn Zig (.lynz), Lyn Rust (.lynrs), Lyn Dart (.lynd), Lyn Elixir (.lynx), Lyn Erlang (.lyne), Lyn OCaml (.lyno), Lyn COBOL (.lyncb), Lyn Swift (.lyns), Lyn Tcl (.lynt), Lyn Gleam (.lyngl), Lyn C (.lync), Lyn C++ (.lyncpp), Lyn Pascal (.lynpa), and Lyn Roc (.lynroc): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
   "version": "0.9.8",
   "publisher": "lyn-framework",
   "license": "MIT",
@@ -56,6 +56,10 @@
     "c11",
     "cpp",
     "c++",
+    "pascal",
+    "freepascal",
+    "fpc",
+    "roc",
     "lyng",
     "lynr",
     "lynp",
@@ -75,6 +79,8 @@
     "lyngl",
     "lync",
     "lyncpp",
+    "lynpa",
+    "lynroc",
     "jsx",
     "components",
     "lsp"
@@ -99,7 +105,9 @@
     "onLanguage:lynt",
     "onLanguage:lyngl",
     "onLanguage:lync",
-    "onLanguage:lyncpp"
+    "onLanguage:lyncpp",
+    "onLanguage:lynpa",
+    "onLanguage:lynroc"
   ],
   "main": "./extension.js",
   "contributes": {
@@ -305,6 +313,26 @@
         }
       },
       {
+        "id": "lynpa",
+        "aliases": ["Lyn Pascal", "Lyn-Pascal", "lynpa"],
+        "extensions": [".lynpa"],
+        "configuration": "./language-configurations/pascal-style.json",
+        "icon": {
+          "light": "./icons/lynpa-light.svg",
+          "dark": "./icons/lynpa-dark.svg"
+        }
+      },
+      {
+        "id": "lynroc",
+        "aliases": ["Lyn Roc", "Lyn-Roc", "lynroc"],
+        "extensions": [".lynroc"],
+        "configuration": "./language-configurations/lynroc.json",
+        "icon": {
+          "light": "./icons/lynroc-light.svg",
+          "dark": "./icons/lynroc-dark.svg"
+        }
+      },
+      {
         "id": "tcl",
         "aliases": ["Tcl", "tcl"],
         "extensions": [".tcl", ".tm", ".tk"],
@@ -337,6 +365,8 @@
       { "language": "lyngl", "scopeName": "source.lyngl", "path": "./syntaxes/lyngl.tmLanguage.json" },
       { "language": "lync", "scopeName": "source.lync", "path": "./syntaxes/lync.tmLanguage.json" },
       { "language": "lyncpp", "scopeName": "source.lyncpp", "path": "./syntaxes/lyncpp.tmLanguage.json" },
+      { "language": "lynpa", "scopeName": "source.lynpa", "path": "./syntaxes/lynpa.tmLanguage.json" },
+      { "language": "lynroc", "scopeName": "source.lynroc", "path": "./syntaxes/lynroc.tmLanguage.json" },
       { "language": "tcl", "scopeName": "source.tcl", "path": "./syntaxes/tcl.tmLanguage.json" }
     ],
     "snippets": [
@@ -359,7 +389,9 @@
       { "language": "lynt", "path": "./snippets/lynt.json" },
       { "language": "lyngl", "path": "./snippets/lyngl.json" },
       { "language": "lync", "path": "./snippets/lync.json" },
-      { "language": "lyncpp", "path": "./snippets/lyncpp.json" }
+      { "language": "lyncpp", "path": "./snippets/lyncpp.json" },
+      { "language": "lynpa", "path": "./snippets/lynpa.json" },
+      { "language": "lynroc", "path": "./snippets/lynroc.json" }
     ],
     "commands": [
       {
@@ -422,17 +454,17 @@
       "editor/title": [
         {
           "command": "lyn.compilePreview",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp)?$/",
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/",
           "group": "navigation"
         },
         {
           "command": "lyn.serve",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp)?$/",
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/",
           "group": "navigation"
         },
         {
           "command": "lyn.openStudio",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp)?$/",
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/",
           "group": "navigation"
         },
         {
@@ -444,19 +476,19 @@
       "commandPalette": [
         {
           "command": "lyn.compilePreview",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
         },
         {
           "command": "lyn.build",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
         },
         {
           "command": "lyn.check",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
         },
         {
           "command": "lyn.list",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
         }
       ]
     },
@@ -578,6 +610,16 @@
           "default": "",
           "description": "Custom path to the Lyn C++ CLI (`lyncpp`) binary. Leave empty to auto-detect."
         },
+        "lyn.pascal.binPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Lyn Pascal CLI (`lynpa`) binary. Leave empty to auto-detect."
+        },
+        "lyn.roc.binPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Lyn Roc CLI (`lynroc`) binary. Leave empty to auto-detect."
+        },
         "lyn.diagnostics.enable": {
           "type": "boolean",
           "default": true,
@@ -647,7 +689,9 @@
       { "language": "lynt" },
       { "language": "lyngl" },
       { "language": "lync" },
-      { "language": "lyncpp" }
+      { "language": "lyncpp" },
+      { "language": "lynpa" },
+      { "language": "lynroc" }
     ]
   }
 }

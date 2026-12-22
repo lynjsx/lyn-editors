@@ -27,6 +27,8 @@ snippets = [
   "./snippets/lyn gleam.json",
   "./snippets/lyn c.json",
   "./snippets/lyn c++.json",
+  "./snippets/lyn pascal.json",
+  "./snippets/lyn roc.json",
 ]
 
 [grammars.lyn]
@@ -208,3 +210,21 @@ path = "tree-sitter/lyncpp"
 [language_servers.lyncpp-lsp]
 name = "Lyn C++"
 languages = ["Lyn C++"]
+
+[grammars.lynpa]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "bc2552ba27d7fd5e9bd8e6e27ccdab600fc71606"
+path = "tree-sitter/lynpa"
+
+[language_servers.lynpa-lsp]
+name = "Lyn Pascal"
+languages = ["Lyn Pascal"]
+
+[grammars.lynroc]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "bc2552ba27d7fd5e9bd8e6e27ccdab600fc71606"
+path = "tree-sitter/lynroc"
+
+[language_servers.lynroc-lsp]
+name = "Lyn Roc"
+languages = ["Lyn Roc"]

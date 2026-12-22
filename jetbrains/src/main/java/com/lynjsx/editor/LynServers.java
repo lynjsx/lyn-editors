@@ -123,4 +123,16 @@ public final class LynServers {
             super("lyncpp");
         }
     }
+
+    public static final class LynPascal extends LynServerFactory {
+        public LynPascal() {
+            super("lynpa");
+        }
+    }
+
+    public static final class LynRoc extends LynServerFactory {
+        public LynRoc() {
+            super("lynroc");
+        }
+    }
 }
