@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
-const { ProjectIndex, SPECS, resolveAt, completeAt, describe, tagProblems, scan } = createRequire(import.meta.url)('../intel.js');
+const { ProjectIndex, SPECS, resolveAt, completeAt, describe, tagProblems, scan, indexText } = createRequire(import.meta.url)('../intel.js');
 
 /** One page per language with the same shape: a server function, a component, a page with state and a loop. */
 const PAGES = {
@@ -646,4 +646,82 @@ test('lyng (lyn-go 0.8): plain tags of any package and the dot import of lyn', (
   const typed = pageText.replace('req := PageRequest()', 'req := PageR');
   const names = completeAt(index, pagePath, typed, typed.indexOf('PageR') + 'PageR'.length).items.map((i) => i.name);
   assert.ok(names.includes('PageRequest'), names.join(','));
+});
+
+
+// ---- Declarations of every kind, used in a nested block (an if inside the function) ----
+// [the declaration, the name, 'self' when the declaration's own block uses it at ¦]; @ is one more indent.
+const FORMS = {
+  lyn: [['foreach ($rows as $key => $row) {\n@$k2 = $key;\n}', '$key'], ['[$first, $second] = explode(",", "a,b");', '$second'], ['list($aa, $bb) = [1, 2];', '$bb'], ['preg_match("/x/", "y", $matches);', '$matches'], ['static $cache = [];', '$cache'], ['global $config;', '$config']],
+  lyng: [['for idx, val := range []int{1} {\n@_ = idx\n}', 'val', 'inloop'], ['var total int', 'total'], ['var (\n@aa = 1\n@bb = 2\n)', 'bb'], ['if res, err := f(); err != nil {\n@_ = res¦\n}', 'res', 'self'], ['switch kind := x.(type) {\ncase int:\n@_ = kind¦\n}', 'kind', 'self'], ['comment := "low"', 'comment']],
+  lynr: [['items.each do |item, idx|\n@puts idx¦\nend', 'idx', 'self'], ['first, second = 1, 2', 'second'], ['total ||= 0', 'total'], ['begin\n@x = 1\nrescue StandardError => problem\n@puts problem¦\nend', 'problem', 'self'], ['comment = "low"', 'comment']],
+  lynp: [['my ($first, $second) = (1, 2);', '$second'], ['foreach my $item (@list) {\n@print $item¦;\n}', '$item', 'self'], ['our $shared = 1;', '$shared'], ['my %by_id = ();', '%by_id'], ['my @rows = ();', '@rows']],
+  lynpy: [['for idx, item in enumerate([]):\n@print(idx¦)', 'idx', 'self'], ['first, second = 1, 2', 'second'], ['with open("x") as handle:\n@print(handle¦)', 'handle', 'self'], ['try:\n@pass\nexcept Exception as problem:\n@print(problem¦)', 'problem', 'self'], ['actor = data', 'actor'], ['total: int = 0', 'total'], ['(walrus := 3)', 'walrus'], ['default = 1', 'default'], ['type = "x"', 'type']],
+  lynj: [['String comment = "low";', 'comment'], ['int count2 = 0;', 'count2'], ['final var total = 3;', 'total'], ['for (String item : java.util.List.of("a")) {\n@System.out.println(item¦);\n}', 'item', 'self'], ['for (int idx = 0; idx < 3; idx++) {\n@System.out.println(idx¦);\n}', 'idx', 'self'], ['java.util.List<String> names = new java.util.ArrayList<>();', 'names'], ['java.util.Map<String, Integer> byId = new java.util.HashMap<>();', 'byId'], ['int aa = 1, bb = 2;', 'bb'], ['long[] arr = new long[3];', 'arr'], ['try (var in = open()) {\n@use(in¦);\n}', 'in', 'skip'], ['try {\n@x();\n} catch (Exception problem) {\n@log(problem¦);\n}', 'problem', 'self'], ['double record = 1;', 'record']],
+  lyncs: [['string comment = "low";', 'comment'], ['var total = 3;', 'total'], ['foreach (var item in items) {\n@Use(item¦);\n}', 'item', 'self'], ['List<string> names = new();', 'names'], ['int aa = 1, bb = 2;', 'bb'], ['var (first, second) = (1, 2);', 'second'], ['if (x is string text) {\n@Use(text¦);\n}', 'text', 'self'], ['out var parsed', 'parsed', 'skip'], ['try { X(); } catch (Exception problem) {\n@Log(problem¦);\n}', 'problem', 'self']],
+  lynl: [['local first, second = 1, 2', 'second'], ['for idx, item in ipairs({}) do\n@print(idx¦)\nend', 'idx', 'self'], ['for k = 1, 10 do\n@print(k¦)\nend', 'k', 'self'], ['local done = 0', 'done'], ['local function helper() return 1 end', 'helper']],
+  lynz: [['var total: i32 = 0;', 'total'], ['const name = "x";', 'name'], ['for (items) |item, idx| {\n@_ = idx¦;\n}', 'idx', 'self'], ['if (maybe) |val| {\n@_ = val¦;\n}', 'val', 'self'], ['const res = f() catch |err| {\n@_ = err¦;\n};', 'err', 'self']],
+  lynrs: [['let total = 0;', 'total'], ['let (first, second) = (1, 2);', 'second'], ['for (idx, item) in items.iter().enumerate() {\n@let _ = idx¦;\n}', 'idx', 'self'], ['if let Some(found) = maybe {\n@let _ = found¦;\n}', 'found', 'self'], ['match res {\n@Ok(value) => {\n@@let _ = value¦;\n@}\n@Err(err) => {\n@@let _ = err;\n@}\n}', 'value', 'self'], ['match res { Err(problem) => { let _ = problem¦; } _ => {} }', 'problem', 'self'], ['while let Some(top) = stack.pop() {\n@let _ = top¦;\n}', 'top', 'self'], ['let Point { x: px, y: py } = p;', 'py']],
+  lynd: [['final actor = data;', 'actor'], ['String comment = "low";', 'comment'], ['final s = 3;', 's'], ['for (final item in items) {\n@print(item¦);\n}', 'item', 'self'], ['var (first, second) = (1, 2);', 'second'], ['try { x(); } catch (e, st) {\n@print(st¦);\n}', 'st', 'self'], ['late final int total;', 'total'], ['items.forEach((t) {\n@print(t¦);\n});', 't', 'self'], ['Map<String, dynamic> byId = {};', 'byId']],
+  lynx: [['{first, second} = {1, 2}', 'second'], ['case x do\n@{:ok, value} ->\n@@value¦\n@_ -> nil\nend', 'value', 'self'], ['case x do\n@fv ->\n@@fv¦\nend', 'fv', 'self'], ['Enum.map(xs, fn {u, i} ->\n@i¦\nend)', 'i', 'self'], ['Enum.reduce(xs, 0, fn e, acc ->\n@acc¦\nend)', 'acc', 'self'], ['with {:ok, got} <- f() do\n@got¦\nend', 'got', 'self'], ['%{name: nm} = m', 'nm'], ['actor = data', 'actor']],
+  lyne: [['{H, M, S} = calendar:local_time(),', 'M'], ['[First | Rest] = Xs,', 'Rest'], ['case X of\n@{ok, Value} -> Value¦;\n@_ -> ok\nend,', 'Value', 'self'], ['#{name := Nm} = Map,', 'Nm'], ['lists:map(fun({K, V}) -> V¦ end, L),', 'V', 'self']],
+  lyno: [['let total = 3 in', 'total'], ['let (first, second) = (1, 2) in', 'second'], ['let id =\n@3 in', 'id'], ['let helper r = r + 1 in', 'helper'], ['match x with\n@| Some found -> ignore found¦\n@| None -> ();', 'found', 'self'], ['(try ignore 1 with Failure why -> ignore why¦);', 'why', 'self'], ['List.iter (fun (e : int) -> ignore e¦) [];', 'e', 'self']],
+  lyns: [['let total = 3', 'total'], ['let (first, second) = (1, 2)', 'second'], ['for (idx, item) in items.enumerated() {\n@print(idx¦)\n}', 'idx', 'self'], ['if let found = maybe {\n@print(found¦)\n}', 'found', 'self'], ['guard let member = maybe else { return }', 'member'], ['do { try x() } catch {\n@print(error¦)\n}', 'error', 'self'], ['items.forEach { item in\n@print(item¦)\n}', 'item', 'self'], ['var actor = 1', 'actor']],
+  lynt: [['set data [list 1 2]', 'data'], ['foreach item $items {\n@puts $item¦\n}', 'item', 'self'], ['lassign $pair first second', 'second'], ['dict for {key val} $d {\n@puts $val¦\n}', 'val', 'self'], ['set type 1', 'type']],
+  lyngl: [['let total = 3', 'total'], ['let #(first, second) = #(1, 2)', 'second'], ['case x {\n@Ok(value) -> value¦\n@Error(_) -> 0\n}', 'value', 'self'], ['use item <- list.each(items)', 'item'], ['let assert Ok(got) = f()', 'got']],
+  lync: [['int total = 0;', 'total'], ['const char *label = "x";', 'label'], ['LynVal *aa = NULL, *bb = NULL;', 'bb'], ['for (int idx = 0; idx < 3; idx++) {\n@use(idx¦);\n}', 'idx', 'self'], ['int64_t count3 = 0;', 'count3']],
+  lyncpp: [['auto total = 0;', 'total'], ['const std::string monday = "a", weekLabel = "b";', 'weekLabel'], ['int64_t id2 = 0, project_id = 0;', 'project_id'], ['for (const auto& item : items) {\n@use(item¦);\n}', 'item', 'self'], ['auto [first, second] = pair;', 'second'], ['try { x(); } catch (const std::exception& err) {\n@use(err¦);\n}', 'err', 'self'], ['std::vector<int> nums;', 'nums']],
+};
+// A block inside the function, where the name is typed (¦).
+const NESTED = { lyn: 'if ($x > 2) { ¦ }', lyng: 'if x > 2 { ¦ }', lynr: 'if x > 2\n@¦\nend', lynp: 'if ($x > 2) { ¦ }', lynpy: 'if x > 2:\n@¦', lynj: 'if (x > 2) { ¦ }', lyncs: 'if (x > 2) { ¦ }', lynl: 'if x > 2 then\n@¦\nend', lynz: 'if (x > 2) { ¦ }', lynrs: 'if x > 2 { ¦ }', lynd: 'if (x > 2) { ¦ }', lynx: 'if x > 2 do\n@¦\nend', lyne: 'case X > 2 of true -> ¦; _ -> ok end,', lyno: 'if x > 2 then ¦ else ();', lyns: 'if x > 2 { ¦ }', lynt: 'if {$x > 2} { ¦ }', lyngl: 'case x > 2 { True -> ¦ False -> 0 }', lync: 'if (x > 2) { ¦ }', lyncpp: 'if (x > 2) { ¦ }' };
+
+/** The page with the declaration and the block where the name is typed, right after the page's own local. */
+function nestedUse(langId, decl, name, how) {
+  const p = PAGES[langId];
+  const lines = p.text.split('\n');
+  const i = lines.findIndex((l) => new RegExp(`(^|[^\\w$])${p.local.replace(/[$]/g, '\\$')}\\b`).test(l));
+  const indent = lines[i].match(/^\s*/)[0];
+  const step = langId === 'lyng' ? '\t' : langId === 'lynpy' ? '    ' : '  ';
+  const bare = name.replace(/^[$@%]/, '');
+  const typed = (name.match(/^[$@%]/) || [langId === 'lynt' ? '$' : ''])[0] + bare.slice(0, Math.max(1, bare.length - 1));
+  const block = how === 'self' ? decl.replace(new RegExp(`${name.replace(/[$]/g, '\\$').replace(/^\\?[$@%]/, '[$@%]?')}¦`), `${typed}¦`)
+    : `${decl}\n${NESTED[langId].replace('¦', `${typed}¦`)}`;
+  const ins = block.split('\n').map((l) => indent + l.replace(/^@+/, (a) => step.repeat(a.length))).join('\n');
+  return [...lines.slice(0, i + 1), ins, ...lines.slice(i + 1)].join('\n');
+}
+
+for (const [langId, forms] of Object.entries(FORMS)) {
+  test(`${langId}: every kind of declaration is suggested inside a nested block`, () => {
+    const missed = [];
+    for (const [decl, name, how] of forms) {
+      if (how === 'skip') continue;
+      const names = complete(langId, nestedUse(langId, decl, name, how)).items.map((s) => s.name);
+      if (!names.includes(name)) missed.push(name);
+    }
+    assert.deepEqual(missed, []);
+  });
+}
+
+test('a word that is reserved in one language is a name in another', () => {
+  for (const [langId, decl, name] of [['lynpy', 'actor = 1', 'actor'], ['lynd', 'final actor = 1;', 'actor'], ['lynl', 'local done = 0', 'done'],
+    ['lynpy', 'type = 1', 'type'], ['lynj', 'double record = 1;', 'record'], ['lyns', 'var actor = 1', 'actor'], ['lynrs', 'let done = 1;', 'done']]) {
+    const names = complete(langId, nestedUse(langId, decl, name)).items.map((s) => s.name);
+    assert.ok(names.includes(name), `${langId}: ${name} (${names.slice(0, 8).join(' ')})`);
+  }
+  // and a reserved word is never one
+  const py = complete('lynpy', nestedUse('lynpy', 'lambda_ = 1', 'lambda_')).items.map((s) => s.name);
+  assert.ok(!py.includes('lambda') && !py.includes('def'));
+});
+
+test('a test or an expression is not a declaration', () => {
+  const names = (langId, text) => indexText(langId, text, `/p/page.${langId}`).symbols.filter((s) => s.kind === 'variable' || s.kind === 'lambda').map((s) => s.name);
+  // Elixir cond tests and calls before ->
+  const ex = 'defmodule P do\n  def page(member, items) do\n    cond do\n      is_nil(member) -> 1\n      String.ends_with?(member, "0") -> 2\n      member["status"] in ["a"] -> 3\n    end\n    case items do\n      {:ok, got} -> got\n    end\n  end\nend\n';
+  assert.deepEqual(names('lynx', ex), ['got']);
+  // Erlang markup with fun() -> and comparisons before of
+  const er = '-component.\nitems(Busy, Xs) ->\n    _ = <button disabled={Busy} onClick={fun() -> ok end}></button>,\n    case length(Xs) =:= 0 of true -> none; _ -> some end.\n';
+  assert.deepEqual(names('lyne', er), []);
+  // PHP: an element assignment is no destructuring
+  const php = '<?php\nfunction Page($ticked) {\n    foreach ($ticked as $i => $t) { $ticked[$i] = !$t; }\n    return null;\n}\n';
+  assert.deepEqual(names('lyn', php).sort(), ['$i', '$t']);
 });
