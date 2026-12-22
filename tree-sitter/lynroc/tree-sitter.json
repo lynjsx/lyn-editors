@@ -1,0 +1,22 @@
+{
+  "grammars": [
+    {
+      "name": "lynroc",
+      "scope": "source.lynroc",
+      "path": ".",
+      "file-types": [
+        "lynroc"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Lyn Roc grammar",
+    "links": {
+      "repository": "https://github.com/lynjsx/lyn-editors"
+    }
+  },
+  "bindings": {}
+}
