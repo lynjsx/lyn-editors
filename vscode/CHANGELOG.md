@@ -7,7 +7,20 @@
   - Mistakes in the markup are underlined as you type. Mistakes in the Mojo code show with "Lyn: Check Project".
   - Start the server, build, and open Studio or the admin from the command menu. After a change, start the server again to see it.
   - It needs the `lynmojo` command: in the project, in a `lyn-mojo` folder next to it, on the PATH, or named in `lyn.mojo.binPath`. Lyn Mojo itself isn't published yet; colors, snippets and suggestions for your own code work without it.
-  - When a command is missing, the message now says so and names the setting, in every language.
+- **Lyn works in Restricted Mode.** In a folder you haven't trusted, VS Code switched Lyn off completely, colors included. Now colors, icons, snippets, closing tags, the outline, suggestions, hover, go to definition and errors about tags that don't match all work there.
+  - No program is started until you trust the folder: no language server, no PHP, no check, no terminal and no hot-reload tool. No request goes to a dev server either. A command that needs one of these says so, with a button to the page where you trust the folder.
+  - Once you trust the folder, the language servers and checks start for the files that are open, without a reload.
+  - Settings that name a program or change what runs (`lyn.phpPath`, `lyn.<lang>.binPath`, `lyn.serve.host` and others) are not taken from a folder you haven't trusted.
+- **A notice when a newer version is installed.** An open window keeps the version it started with. Lyn now says once which version is installed and which one the window runs, with a button that reloads the window.
+- **Colors no longer break in the middle of a page.** An operator, a list of types or a text block was taken for a tag, and everything after it lost its colors: `<>` in Pascal, OCaml, Elixir, Gleam, PHP, COBOL and Tcl, `<<>>` in Erlang, `new ArrayList<>()` in Java, `<int>{}` in Dart, `HTML);` after a PHP text block. A tag right after a word (`Date<input />`) has its color too, in every language.
+- **Fewer false errors about tags**, in Dart (`<String, List<int>>{}`), Erlang, Elixir, Gleam and PHP.
+- **Suggestions, hover and go to definition work after a module's name**, such as `KanbanActions.` in Roc, `store:` in Erlang, `Money.` in OCaml or `catalog::` in C++.
+- **A language server that takes the computer's memory is stopped.** It can happen when a compiler gets stuck on a half-written line. Lyn says so, and starts the server again with your next change.
+- When a command is missing, the message says so and names the setting for it.
+- A Lyn PHP page without Lyn PHP near it gets errors about tags that don't match, as in the other languages.
+- `lyn.php.binPath` is listed in the settings, like the path of every other language's command.
+
+0.9.9 was never released: it was a local build of the Mojo support above.
 
 ## 0.9.8
 - Added full **Lyn Pascal (`.lynpa`)** language support (expanding the unified extension to **21 Lyn languages** + host `.tcl`):

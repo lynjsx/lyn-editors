@@ -134,7 +134,7 @@ await test('multilang.js and intel.js register all 23 languages identically', ()
   assert.deepEqual(Object.keys(intel.SPECS), EXPECTED_LANGS);
 });
 
-// 4. Validate CLI auto-discovery, fallback symbol extraction, and zero false-positive tag errors across all 22 repos
+// 4. Validate CLI auto-discovery, fallback symbol extraction, and zero false-positive tag errors across all 23 repos
 const sampleFiles = {
   lyn:   path.join(devRoot, 'phpeir', 'examples', 'kanban', 'ui', 'pages', 'index.lyn'),
   lyng:  path.join(devRoot, 'lyn-go', 'examples', 'roster', 'ui', 'pages', 'index.lyng'),
@@ -253,28 +253,6 @@ await test('a missing command is named, with the setting that can name it', () =
   assert.equal(multilang.commandExists({ cmd: 'no-such-program-here', foundOnDisk: false }), false);
 });
 
-await test('a server that never answers a change is stopped, and after the third time not started again', async () => {
-  const server = "let b='';process.stdin.on('data',(d)=>{b+=d;const m=/\\r\\n\\r\\n(\\{.*?\"method\":\"initialize\".*)/s.exec(b);if(m){b='';const r='{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{}}}';process.stdout.write('Content-Length: '+r.length+'\\r\\n\\r\\n'+r);}});";
-  let hangs = 0;
-  let stopped = () => {};
-  const bridge = new multilang.LspBridge({ cmd: process.execPath, prefixArgs: ['-e', server, '--'], cwd: extDir }, null, { answersWithin: 60, onHang: () => { hangs++; stopped(); } });
-  for (let i = 1; i <= 3; i++) {
-    bridge.nextId = 1;
-    assert.equal(await bridge.start(), true, `start ${i}`);
-    const { proc } = bridge;
-    const gone = new Promise((resolve, reject) => {
-      const late = setTimeout(() => { proc.kill(); reject(new Error('the server was not stopped')); }, 3000);
-      proc.on('exit', () => { clearTimeout(late); resolve(); });
-    });
-    bridge.notify('textDocument/didChange', { textDocument: { uri: 'file:///a.lynmojo' }, contentChanges: [{ text: '<' }] });
-    await gone;
-    await new Promise((resolve) => { setTimeout(resolve, 20); });
-  }
-  assert.equal(hangs, 3);
-  assert.equal(await bridge.start(), false);
-  assert.ok(multilang.LANGUAGES.lynmojo.answersWithin > 0);
-});
-
 await test('Lyn Mojo: errors are shown once, and the markup is checked when its server finds nothing', () => {
   const Module = require('node:module');
   class Position { constructor(line, character) { this.line = line; this.character = character; } isAfter(o) { return this.line > o.line || (this.line === o.line && this.character > o.character); } }
@@ -359,8 +337,11 @@ await test('extension.js activates cleanly for all 23 languages with mock vscode
       showInformationMessage: async () => undefined,
       showWarningMessage: async () => undefined,
       showErrorMessage: async () => undefined,
+      onDidChangeWindowState: () => ({ dispose() {} }),
     },
     workspace: {
+      isTrusted: true,
+      onDidGrantWorkspaceTrust: () => ({ dispose() {} }),
       textDocuments: [],
       workspaceFolders: [],
       getConfiguration: () => ({ get: (_k, d) => d }),

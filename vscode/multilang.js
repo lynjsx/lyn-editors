@@ -3,6 +3,7 @@
 const cp = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { guard } = require('./guard');
 
 const VOID_TAGS = new Set([
   'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
@@ -605,7 +606,6 @@ const LANGUAGES = {
     siblingRepo: 'lyn-mojo',
     localBins: [['bin', 'lynmojo']],
     buildArgs: ['build', '.'],
-    answersWithin: 2000,
     previewLang: 'mojo',
     defaultPort: 8080,
     arrowStyle: 'lambda e: ',
@@ -769,10 +769,11 @@ class LspBridge {
     this.rootUri = rootUri;
     this.onDiagnostics = callbacks.onDiagnostics || (() => {});
     this.onLog = callbacks.onLog || (() => {});
-    this.onHang = callbacks.onHang || (() => {});
-    this.answersWithin = callbacks.answersWithin || 0; // ms; 0: this server need not answer a change
-    this.waiting = null;
-    this.hangs = 0;
+    this.onEnded = callbacks.onEnded || (() => {});
+    this.guarding = callbacks.guard; // limits for the tests
+    this.guard = null;
+    this.ended = []; // when a server was ended because it took too much memory
+    this.spawn = callbacks.spawn || ((...args) => cp.spawn(...args)); // the extension's own refuses in Restricted Mode
     this.proc = null;
     this.buf = Buffer.alloc(0);
     this.nextId = 1;
@@ -795,7 +796,7 @@ class LspBridge {
 
     this.ready = new Promise((resolve) => {
       try {
-        this.proc = cp.spawn(this.cli.cmd, [...this.cli.prefixArgs, 'lsp'], {
+        this.proc = this.spawn(this.cli.cmd, [...this.cli.prefixArgs, 'lsp'], {
           cwd: this.cli.cwd,
           stdio: ['pipe', 'pipe', 'pipe'],
         });
@@ -806,6 +807,7 @@ class LspBridge {
         return;
       }
 
+      this.guard = guard(this.proc.pid, (mb) => this._end(mb), this.guarding);
       let settled = false;
       const finish = (ok) => {
         if (!settled) {
@@ -825,8 +827,9 @@ class LspBridge {
 
       this.proc.stdout.on('data', (chunk) => this._onData(chunk));
       this.proc.stderr.on('data', (chunk) => this.onLog(chunk.toString()));
-      this.proc.on('exit', () => {
-        clearTimeout(this.waiting);
+      const { proc } = this;
+      proc.on('exit', () => {
+        if (this.proc !== proc) return; // ended by us, and maybe another one runs already
         this._rejectAll();
         this.proc = null;
         this.ready = null;
@@ -867,7 +870,24 @@ class LspBridge {
     return this.ready;
   }
 
+  /** The server has taken too much memory without an answer. The third time in ten minutes it stays off. */
+  _end(mb) {
+    const { proc } = this;
+    if (!proc) return;
+    const now = Date.now();
+    this.ended = this.ended.filter((at) => now - at < 600000).concat(now);
+    this.failed = this.ended.length >= 3;
+    this.onLog(`[LSP] ${this.cli.cmd} lsp took ${Math.round(mb)} MB without an answer and was ended\n`);
+    proc.kill('SIGKILL'); // it doesn't listen any more
+    this._rejectAll();
+    this.proc = null;
+    this.ready = null;
+    this.openDocs.clear();
+    this.onEnded(mb, this.failed, this.ended.length);
+  }
+
   _rejectAll() {
+    if (this.guard) this.guard.answered();
     for (const { resolve } of this.pending.values()) resolve(null);
     this.pending.clear();
   }
@@ -878,6 +898,7 @@ class LspBridge {
     const header = Buffer.from(`Content-Length: ${body.length}\r\n\r\n`, 'utf8');
     try {
       this.proc.stdin.write(Buffer.concat([header, body]));
+      if (this.guard) this.guard.sent();
     } catch (_) {
       // Ignore broken pipe during shutdown
     }
@@ -908,21 +929,10 @@ class LspBridge {
 
   notify(method, params) {
     this._send({ jsonrpc: '2.0', method, params });
-    if (!this.answersWithin || !this.proc || !/did(?:Open|Change)$/.test(method)) return;
-    clearTimeout(this.waiting);
-    this.waiting = setTimeout(() => this._hung(), this.answersWithin);
-  }
-
-  /** A server that never answers can take all memory: stop it. The next change starts it again, but not for ever. */
-  _hung() {
-    if (!this.proc) return;
-    this.failed = ++this.hangs >= 3;
-    this.onLog(`[LSP] ${this.cli.cmd} lsp didn't answer a change and was stopped.${this.failed ? ' "Lyn: Restart Language Servers (LSP)" starts it again.' : ''}\n`);
-    this.proc.kill('SIGKILL');
-    this.onHang();
   }
 
   _onData(chunk) {
+    if (this.guard) this.guard.answered();
     this.buf = Buffer.concat([this.buf, chunk]);
     while (true) {
       let sepLen = 4;
@@ -955,14 +965,12 @@ class LspBridge {
         this.pending.delete(msg.id);
         resolve(msg.error ? null : msg.result);
       } else if (msg.method === 'textDocument/publishDiagnostics' && msg.params) {
-        clearTimeout(this.waiting);
         this.onDiagnostics(msg.params);
       }
     }
   }
 
   stop() {
-    clearTimeout(this.waiting);
     if (!this.proc) return;
     try {
       this.notify('shutdown', null);

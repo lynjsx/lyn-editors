@@ -54,3 +54,17 @@ code --install-extension lyn-vscode-0.9.10.vsix --force
 ```
 
 Override any CLI binary path in settings (`lyn.<lang>.binPath` or `lyn.phpPath`) if it is not in your project directory, sibling repo, or on `PATH`.
+
+### A window still runs the old version
+
+An open window keeps the version it started with. After an update, run **Developer: Reload Window** in each open window.
+
+From 0.9.10 on, Lyn tells you when a newer version is installed, with a button that reloads the window. **Developer: Show Running Extensions** lists the version a window runs.
+
+## Restricted Mode
+
+VS Code opens a folder you haven't trusted in Restricted Mode. Lyn then only reads your files. Colors, icons, snippets, closing tags, the outline, suggestions, hover, go to definition and errors about tags that don't match all work.
+
+Lyn starts no program there: no language server, no PHP, no check, no terminal and no dev server. A command that needs one tells you so. Settings that name a program, such as `lyn.phpPath`, are not taken from the folder.
+
+To turn everything on, run **Workspaces: Manage Workspace Trust** and trust the folder. The language servers then start on their own.
