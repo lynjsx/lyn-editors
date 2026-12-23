@@ -82,13 +82,14 @@ const CODE = {
   lyncpp: ['template <typename T> T one(T x) {\n}', 'template <class T, int N> struct A {\n};', 'std::vector<std::string> a;', 'auto c = std::less<>{};', 'template <> struct B<int> {\n};', 'std::cout << a << "b";', 'auto n = static_cast<int>(x);'],
   lynpa: ["if trimStr(draft) <> '' then begin\nend;", 'openIds := filter(openIds, oid => oid <> t);', "while (a <> b) and (c <> 'x') do Inc(I);", "if A\n  <> B then Exit;", 'if a < b then c := a;', "Ok := (Name <> '');"],
   lynroc: ['x = if a < b then 1 else 2', 'n = Num.shiftLeftBy(a, 2)'],
+  lynmojo: ['if a < b and b > c:\n    pass', 'var x = a << 2', 'x <<= 1', 'def one[T: Copyable](x: T) -> T:\n    return x', 'var s = t"{a} < {b}"', "var q = \"it's <b>\"", 'if n <limit:\n    pass'],
 };
 // A component's markup in every language's form of returning it
 const BLOCK = { lynr: 'end', lynx: 'end', lynl: 'end' };
 const PAGE = {
   lyn: (m) => `function P(): mixed {\n    return (\n        ${m}\n    );\n}`, lyng: (m) => `func P() any {\n\treturn (\n\t\t${m}\n\t)\n}`, lynr: (m) => `def p\n  ${m}\nend`, lynp: (m) => `sub P {\n    return (\n        ${m}\n    );\n}`,
   lynpy: (m) => `def P():\n    return (\n        ${m}\n    )`, lynl: (m) => `local function P()\n  return (\n    ${m}\n  )\nend`, lynx: (m) => `defcomponent p(assigns) do\n  ${m}\nend`, lyne: (m) => `p(Props) ->\n    ${m}.`,
-  lyno: (m) => `let p () =\n  ${m}`, lyngl: (m) => `pub fn p() {\n  ${m}\n}`, lynpa: (m) => `function P: TNode;\nbegin\n  Result := (\n    ${m}\n  );\nend;`, lynroc: (m) => `p = |model|\n    ${m}`,
+  lyno: (m) => `let p () =\n  ${m}`, lyngl: (m) => `pub fn p() {\n  ${m}\n}`, lynpa: (m) => `function P: TNode;\nbegin\n  Result := (\n    ${m}\n  );\nend;`, lynroc: (m) => `p = |model|\n    ${m}`, lynmojo: (m) => `def p() -> String:\n    return (\n        ${m}\n    )`,
 };
 const page = (id, m) => (PAGE[id] || ((x) => `P() {\n    return (\n        ${x}\n    );\n}`))(m);
 // Markup, and how many tags start in it
