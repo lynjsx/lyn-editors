@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.9
+- **Lyn works in Restricted Mode.** In a folder you haven't trusted, VS Code switched Lyn off completely, colors included. Now colors, icons, snippets, closing tags, the outline, suggestions, hover, go to definition and errors about tags that don't match all work there.
+  - No program is started until you trust the folder: no language server, no PHP, no check, no terminal and no hot-reload tool. No request goes to a dev server either. A command that needs one of these says so, with a button to the page where you trust the folder.
+  - Once you trust the folder, the language servers and checks start for the files that are open, without a reload.
+  - Settings that name a program or change what runs (`lyn.phpPath`, `lyn.<lang>.binPath`, `lyn.serve.host` and others) are not taken from a folder you haven't trusted.
+- **A notice when a newer version is installed.** An open window keeps the version it started with. Lyn now says once which version is installed and which one the window runs, with a button that reloads the window.
+- Suggestions, hover and go to definition work after a module's name, such as KanbanActions. in Roc, store: in Erlang, Money. in OCaml or catalog:: in C++.
+- A Lyn PHP page without Lyn PHP near it gets errors about tags that don't match, as in the other languages.
+- `lyn.php.binPath` is listed in the settings, like the path of every other language's command.
+
 ## 0.9.8
 - Added full **Lyn Pascal (`.lynpa`)** language support (expanding the unified extension to **21 Lyn languages** + host `.tcl`):
   - Native Free Pascal + JSX TextMate grammar (`syntaxes/lynpa.tmLanguage.json`) with `// @Page` / `@Route` / `@Layout` / `@NotFound` / `@Component` / `@Rpc` / `@Public` / `@Auth` / `@Permission` / `@Admin` / `@RateLimit` / `@Middleware` / `@Service` / `@Schedule` / `@Unit` directives, Pascal types & builtins, void HTML tags (`#jsx-void`), `on*` event attributes, and `permission="..."` RBAC attributes.

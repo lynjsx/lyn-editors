@@ -24,8 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run language intelligence tests (all 20 languages)
+      - name: Run language intelligence tests (all 22 languages)
         run: node test/intel_test.mjs
+      - name: Run extension tests (Restricted Mode in all 22 languages, the notice about a newer version)
+        run: node test/extension_test.mjs
       - name: Package VSIX
         run: npx --yes @vscode/vsce package
       - name: Upload VSIX artifact

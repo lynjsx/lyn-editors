@@ -2,7 +2,7 @@
   "name": "lyn-vscode",
   "displayName": "Lyn (Multi-Language JSX)",
   "description": "Unified language support for the Lyn ecosystem across all 22 languages — Lyn PHP (.lyn), Lyn Go (.lyng), Lyn Rails (.lynr), Lyn Perl (.lynp), Lyn Python (.lynpy), Lyn Java (.lynj), Lyn C# (.lyncs), Lyn Lua (.lynl), Lyn Zig (.lynz), Lyn Rust (.lynrs), Lyn Dart (.lynd), Lyn Elixir (.lynx), Lyn Erlang (.lyne), Lyn OCaml (.lyno), Lyn COBOL (.lyncb), Lyn Swift (.lyns), Lyn Tcl (.lynt), Lyn Gleam (.lyngl), Lyn C (.lync), Lyn C++ (.lyncpp), Lyn Pascal (.lynpa), and Lyn Roc (.lynroc): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "publisher": "lyn-framework",
   "license": "MIT",
   "icon": "icon.png",
@@ -110,6 +110,45 @@
     "onLanguage:lynroc"
   ],
   "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode, Lyn colors your files, suggests names, finds definitions and marks tags that don't match. It starts no program until you trust the folder: no language server, no check and no dev server.",
+      "restrictedConfigurations": [
+        "lyn.phpPath",
+        "lyn.php.binPath",
+        "lyn.go.binPath",
+        "lyn.rails.binPath",
+        "lyn.perl.binPath",
+        "lyn.python.binPath",
+        "lyn.java.binPath",
+        "lyn.cs.binPath",
+        "lyn.lua.binPath",
+        "lyn.zig.binPath",
+        "lyn.rust.binPath",
+        "lyn.dart.binPath",
+        "lyn.elixir.binPath",
+        "lyn.erlang.binPath",
+        "lyn.ocaml.binPath",
+        "lyn.cobol.binPath",
+        "lyn.swift.binPath",
+        "lyn.tcl.binPath",
+        "lyn.gleam.binPath",
+        "lyn.c.binPath",
+        "lyn.cpp.binPath",
+        "lyn.pascal.binPath",
+        "lyn.roc.binPath",
+        "lyn.lsp.enable",
+        "lyn.php.useLsp",
+        "lyn.serve.host",
+        "lyn.serve.port",
+        "lyn.debug.browser",
+        "lyn.hmr.mode",
+        "lyn.hmr.binary",
+        "lyn.laravel.upstream"
+      ]
+    }
+  },
   "contributes": {
     "languages": [
       {
@@ -514,6 +553,11 @@
           "type": "boolean",
           "default": true,
           "description": "Automatically insert closing JSX tags when typing '>' in any .lyn* file."
+        },
+        "lyn.php.binPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Lyn PHP CLI (`lyn`) for Check Project and List Pages. Leave empty to auto-detect."
         },
         "lyn.go.binPath": {
           "type": "string",

@@ -724,6 +724,7 @@ class LspBridge {
     this.rootUri = rootUri;
     this.onDiagnostics = callbacks.onDiagnostics || (() => {});
     this.onLog = callbacks.onLog || (() => {});
+    this.spawn = callbacks.spawn || ((...args) => cp.spawn(...args)); // the extension's own refuses in Restricted Mode
     this.proc = null;
     this.buf = Buffer.alloc(0);
     this.nextId = 1;
@@ -746,7 +747,7 @@ class LspBridge {
 
     this.ready = new Promise((resolve) => {
       try {
-        this.proc = cp.spawn(this.cli.cmd, [...this.cli.prefixArgs, 'lsp'], {
+        this.proc = this.spawn(this.cli.cmd, [...this.cli.prefixArgs, 'lsp'], {
           cwd: this.cli.cwd,
           stdio: ['pipe', 'pipe', 'pipe'],
         });
