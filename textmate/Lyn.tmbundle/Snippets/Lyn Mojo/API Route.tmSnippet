@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>API Route</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojoroute</string>
+  <key>content</key>
+  <string>@route(&quot;${1:GET}&quot;, &quot;/api/${2:items}&quot;)
+def ${3:api_items}(req: LynVal) -&gt; LynVal:
+    return lyn_obj([(&quot;ok&quot;, lyn_bool(True))]$0)</string>
+  <key>uuid</key>
+  <string>1A45D20D-12F3-4233-AAFB-F8CB380B78B9</string>
+</dict>
+</plist>

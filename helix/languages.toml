@@ -1,5 +1,5 @@
 # Made by scripts/build.mjs
-# Lyn's 20 languages for Helix. Merge it into ~/.config/helix/languages.toml, see README.md.
+# Lyn's 23 languages for Helix. Merge it into ~/.config/helix/languages.toml, see README.md.
 
 [language-server.lyn-lsp]
 command = "php"
@@ -18,7 +18,7 @@ indent = { tab-width = 4, unit = "    " }
 
 [[grammar]]
 name = "lyn"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyn" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyn" }
 
 [language-server.lyng-lsp]
 command = "lyn"
@@ -36,7 +36,7 @@ language-servers = ["lyng-lsp"]
 
 [[grammar]]
 name = "lyng"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyng" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyng" }
 
 [language-server.lynr-lsp]
 command = "lynr"
@@ -53,7 +53,7 @@ language-servers = ["lynr-lsp"]
 
 [[grammar]]
 name = "lynr"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynr" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynr" }
 
 [language-server.lynp-lsp]
 command = "lynp"
@@ -70,7 +70,7 @@ language-servers = ["lynp-lsp"]
 
 [[grammar]]
 name = "lynp"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynp" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynp" }
 
 [language-server.lynpy-lsp]
 command = "lynpy"
@@ -87,7 +87,7 @@ language-servers = ["lynpy-lsp"]
 
 [[grammar]]
 name = "lynpy"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynpy" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynpy" }
 
 [language-server.lynj-lsp]
 command = "lynj"
@@ -105,7 +105,7 @@ language-servers = ["lynj-lsp"]
 
 [[grammar]]
 name = "lynj"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynj" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynj" }
 
 [language-server.lyncs-lsp]
 command = "lyncs"
@@ -123,7 +123,7 @@ language-servers = ["lyncs-lsp"]
 
 [[grammar]]
 name = "lyncs"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyncs" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyncs" }
 
 [language-server.lynl-lsp]
 command = "lynlua"
@@ -141,7 +141,7 @@ language-servers = ["lynl-lsp"]
 
 [[grammar]]
 name = "lynl"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynl" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynl" }
 
 [language-server.lynz-lsp]
 command = "lynz"
@@ -158,7 +158,7 @@ language-servers = ["lynz-lsp"]
 
 [[grammar]]
 name = "lynz"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynz" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynz" }
 
 [language-server.lynrs-lsp]
 command = "lynrs"
@@ -176,7 +176,7 @@ language-servers = ["lynrs-lsp"]
 
 [[grammar]]
 name = "lynrs"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynrs" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynrs" }
 
 [language-server.lynd-lsp]
 command = "lynd"
@@ -194,7 +194,7 @@ language-servers = ["lynd-lsp"]
 
 [[grammar]]
 name = "lynd"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynd" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynd" }
 
 [language-server.lynx-lsp]
 command = "lynx"
@@ -211,7 +211,7 @@ language-servers = ["lynx-lsp"]
 
 [[grammar]]
 name = "lynx"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynx" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynx" }
 
 [language-server.lyne-lsp]
 command = "lyne"
@@ -228,7 +228,7 @@ language-servers = ["lyne-lsp"]
 
 [[grammar]]
 name = "lyne"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyne" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyne" }
 
 [language-server.lyno-lsp]
 command = "lyno"
@@ -245,7 +245,7 @@ language-servers = ["lyno-lsp"]
 
 [[grammar]]
 name = "lyno"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyno" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyno" }
 
 [language-server.lyncb-lsp]
 command = "lyncb"
@@ -262,7 +262,7 @@ language-servers = ["lyncb-lsp"]
 
 [[grammar]]
 name = "lyncb"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyncb" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyncb" }
 
 [language-server.lyns-lsp]
 command = "lyns"
@@ -280,7 +280,7 @@ language-servers = ["lyns-lsp"]
 
 [[grammar]]
 name = "lyns"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyns" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyns" }
 
 [language-server.lynt-lsp]
 command = "lynt"
@@ -297,7 +297,7 @@ language-servers = ["lynt-lsp"]
 
 [[grammar]]
 name = "lynt"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynt" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynt" }
 
 [language-server.lyngl-lsp]
 command = "lyngl"
@@ -314,7 +314,7 @@ language-servers = ["lyngl-lsp"]
 
 [[grammar]]
 name = "lyngl"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyngl" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyngl" }
 
 [language-server.lync-lsp]
 command = "lync"
@@ -332,7 +332,7 @@ language-servers = ["lync-lsp"]
 
 [[grammar]]
 name = "lync"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lync" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lync" }
 
 [language-server.lyncpp-lsp]
 command = "lyncpp"
@@ -350,7 +350,7 @@ language-servers = ["lyncpp-lsp"]
 
 [[grammar]]
 name = "lyncpp"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lyncpp" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lyncpp" }
 
 [language-server.lynpa-lsp]
 command = "lynpa"
@@ -368,7 +368,7 @@ language-servers = ["lynpa-lsp"]
 
 [[grammar]]
 name = "lynpa"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynpa" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynpa" }
 
 [language-server.lynroc-lsp]
 command = "lynroc"
@@ -385,4 +385,21 @@ language-servers = ["lynroc-lsp"]
 
 [[grammar]]
 name = "lynroc"
-source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynroc" }
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynroc" }
+
+[language-server.lynmojo-lsp]
+command = "lynmojo"
+args = ["lsp"]
+
+[[language]]
+name = "lynmojo"
+scope = "source.lynmojo"
+file-types = ["lynmojo"]
+roots = ["lyn.json", "Makefile", "pixi.toml", "mojoproject.toml"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynmojo-lsp"]
+
+[[grammar]]
+name = "lynmojo"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "fe557f3df29644b866fc7c51b30ea62c31c044f5", subpath = "tree-sitter/lynmojo" }

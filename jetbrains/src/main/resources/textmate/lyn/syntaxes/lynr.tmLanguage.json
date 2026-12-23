@@ -236,7 +236,7 @@
     },
     "jsx-fragment": {
       "name": "meta.jsx.fragment.lynr",
-      "begin": "<>",
+      "begin": "(?<![\\w)\\]}\"'<.$])<>(?![>);,])",
       "beginCaptures": {
         "0": {
           "name": "punctuation.definition.tag.begin.lynr"
@@ -256,7 +256,7 @@
     },
     "jsx-component": {
       "name": "meta.tag.component.lynr",
-      "begin": "(?<![a-zA-Z0-9_)])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "begin": "(?<![a-zA-Z0-9_)<])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
       "beginCaptures": {
         "1": {
           "name": "punctuation.definition.tag.begin.lynr"
@@ -302,7 +302,7 @@
     },
     "jsx-html": {
       "name": "meta.tag.html.lynr",
-      "begin": "(?<![a-zA-Z0-9_)])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "begin": "(?<![a-zA-Z0-9_)<])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
       "beginCaptures": {
         "1": {
           "name": "punctuation.definition.tag.begin.lynr"
@@ -372,10 +372,135 @@
         }
       ]
     },
+    "jsx-inside": {
+      "patterns": [
+        {
+          "include": "#jsx-fragment-inside"
+        },
+        {
+          "include": "#jsx-component-inside"
+        },
+        {
+          "include": "#jsx-html-inside"
+        }
+      ]
+    },
+    "jsx-fragment-inside": {
+      "name": "meta.jsx.fragment.lynr",
+      "begin": "<>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.begin.lynr"
+        }
+      },
+      "end": "</>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lynr"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-children"
+        }
+      ]
+    },
+    "jsx-component-inside": {
+      "name": "meta.tag.component.lynr",
+      "begin": "(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynr"
+        },
+        "2": {
+          "name": "support.class.component.lynr"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lynr"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lynr"
+        },
+        "3": {
+          "name": "support.class.component.lynr"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lynr"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lynr"
+            }
+          },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-html-inside": {
+      "name": "meta.tag.html.lynr",
+      "begin": "(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynr"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lynr"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lynr"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lynr"
+        },
+        "3": {
+          "name": "entity.name.tag.html.lynr"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lynr"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lynr"
+            }
+          },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
     "jsx-children": {
       "patterns": [
         {
-          "include": "#jsx"
+          "include": "#jsx-inside"
         },
         {
           "include": "#jsx-expression"

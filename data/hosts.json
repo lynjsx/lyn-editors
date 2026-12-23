@@ -20,5 +20,6 @@
   "lync":   { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\""], "char": true, "define": ["struct", "enum", "union"], "markers": ["Makefile", "CMakeLists.txt"] },
   "lyncpp": { "line": ["//"], "block": [["/*", "*/"]], "strings": ["\""], "long": [["R\"(", ")\""]], "char": true, "define": ["struct", "class", "enum", "namespace"], "markers": ["Makefile", "CMakeLists.txt"] },
   "lynpa":  { "line": ["//"], "block": [["(*", "*)"]], "strings": ["'"], "define": ["function", "procedure", "unit", "program", "type"], "markers": ["Makefile"], "ignoreCase": true },
-  "lynroc": { "line": ["#"], "block": [], "strings": ["\"\"\"", "\""], "char": true, "define": ["app", "platform", "import", "var"], "markers": ["Makefile", "platform/main.roc"], "var": "$" }
+  "lynroc": { "line": ["#"], "block": [], "strings": ["\"\"\"", "\""], "char": true, "define": ["app", "platform", "import", "var"], "markers": ["Makefile", "platform/main.roc"], "var": "$" },
+  "lynmojo": { "line": ["#"], "block": [], "strings": ["\"\"\"", "'''", "\"", "'"], "define": ["def", "struct", "trait", "enum"], "markers": ["Makefile", "pixi.toml", "mojoproject.toml"] }
 }

@@ -1,4 +1,4 @@
-*lyn.txt*  Lyn's JSX in 20 backend languages
+*lyn.txt*  Lyn's JSX in 23 backend languages
 
 Colors, comments, % between tags, and each language's own server.
 

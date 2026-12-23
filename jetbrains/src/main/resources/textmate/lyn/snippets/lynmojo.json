@@ -1,0 +1,165 @@
+{
+  "Page": {
+    "prefix": "mojopage",
+    "body": [
+      "@page(\"/${1:items}\")",
+      "def ${2:items}(props: LynVal) -> String:",
+      "    page.title(\"${3:Items}\")",
+      "    return (",
+      "        <main>",
+      "            <h1>${0:Items}</h1>",
+      "        </main>",
+      "    )"
+    ],
+    "description": "A routed page component in Lyn Mojo (Mojo 1.3.0)"
+  },
+  "Layout": {
+    "prefix": "mojolayout",
+    "body": [
+      "@layout",
+      "def layout(props: LynVal) -> String:",
+      "    page.head(\"<link rel=\\\"stylesheet\\\" href=\\\"${1:/style.css}\\\">\")",
+      "    return (",
+      "        <div class=\"page\">",
+      "            <lyn-slot data-pe-slot=\"Layout\"></lyn-slot>$0",
+      "        </div>",
+      "    )"
+    ],
+    "description": "A shared directory layout wrapper"
+  },
+  "NotFound": {
+    "prefix": "mojonotfound",
+    "body": [
+      "@not_found",
+      "def not_found(props: LynVal) -> String:",
+      "    page.title(\"404 — Not Found\")",
+      "    return (",
+      "        <section>",
+      "            <h1>404 — Page Not Found</h1>",
+      "            <p><a href=\"/\">${0:Return home}</a></p>",
+      "        </section>",
+      "    )"
+    ],
+    "description": "Custom 404 Not Found page component"
+  },
+  "Component": {
+    "prefix": "mojocomp",
+    "body": [
+      "@component",
+      "def ${1:card}(props: LynVal) -> String:",
+      "    var title = props.get_str(\"title\", \"\")",
+      "    return (",
+      "        <section class=\"${2:card}\">",
+      "            <h2>{title}</h2>$0",
+      "        </section>",
+      "    )"
+    ],
+    "description": "A reusable JSX component in Lyn Mojo"
+  },
+  "Interactive Component": {
+    "prefix": "mojoscomp",
+    "body": [
+      "@page(\"/${1:counter}\")",
+      "def ${2:counter}(props: LynVal) -> String:",
+      "    var ${3:count} = state(${4:0})",
+      "    return (",
+      "        <section>",
+      "            <button type=\"button\" onClick={def(): ${3:count} = ${3:count} + 1}>",
+      "                Count: {${3:count}}$0",
+      "            </button>",
+      "        </section>",
+      "    )"
+    ],
+    "description": "An interactive reactive island component using state()"
+  },
+  "State": {
+    "prefix": "mojostate",
+    "body": [
+      "var ${1:value} = state(${0:\"\"})"
+    ],
+    "description": "Declare reactive client island state with state()"
+  },
+  "Context": {
+    "prefix": "mojoctx",
+    "body": [
+      "var ${1:theme} = context(\"${2:theme}\", ${0:\"light\"})"
+    ],
+    "description": "Read or provide shared cross-island reactive context"
+  },
+  "Live": {
+    "prefix": "mojolive",
+    "body": [
+      "var ${1:feed} = live(\"${2:updates}\", ${0:lyn_arr()})"
+    ],
+    "description": "Subscribe reactive island state to a realtime SSE live() channel"
+  },
+  "Server RPC": {
+    "prefix": "mojorpc",
+    "body": [
+      "@rpc",
+      "@public",
+      "def ${1:save_item}(${2:name: String}) -> LynVal:",
+      "    var clean = String(${3:name}.strip())",
+      "    if clean.byte_length() == 0:",
+      "        return lyn_throw(422, \"${4:Name is required.}\")",
+      "    return lyn_obj([(\"ok\", lyn_bool(True)), (\"name\", lyn_str(clean))]$0)"
+    ],
+    "description": "Server-side RPC function callable from interactive islands"
+  },
+  "API Route": {
+    "prefix": "mojoroute",
+    "body": [
+      "@route(\"${1:GET}\", \"/api/${2:items}\")",
+      "def ${3:api_items}(req: LynVal) -> LynVal:",
+      "    return lyn_obj([(\"ok\", lyn_bool(True))]$0)"
+    ],
+    "description": "Custom HTTP / JSON REST API endpoint"
+  },
+  "Admin Panel": {
+    "prefix": "mojoadmin",
+    "body": [
+      "@admin(group=\"${1:Dashboard}\", type=\"${2:table}\", title=\"${3:Overview}\", order=${4:1})",
+      "def ${5:admin_overview}() -> LynVal:",
+      "    return db.query(\"${0:SELECT * FROM items ORDER BY id DESC}\")"
+    ],
+    "description": "Auto-discovered /_lyn/admin Console panel"
+  },
+  "Permission Gate": {
+    "prefix": "mojoperm",
+    "body": [
+      "@rpc",
+      "@auth",
+      "@permission(\"${1:items.manage}\")",
+      "def ${2:delete_item}(id: Int) -> LynVal:",
+      "    _ = db.exec(\"DELETE FROM ${3:items} WHERE id = ?\", [lyn_int(id)])",
+      "    return lyn_obj([(\"ok\", lyn_bool(True))]$0)"
+    ],
+    "description": "RBAC permission-gated server action"
+  },
+  "Database Query": {
+    "prefix": "mojodb",
+    "body": [
+      "var ${1:rows} = db.query(\"${2:SELECT id, name FROM items WHERE active = ?}\", [${0:lyn_int(1)}])"
+    ],
+    "description": "Parameterized SQLite query via db.query()"
+  },
+  "Scheduled Task": {
+    "prefix": "mojosched",
+    "body": [
+      "@schedule(\"${1:*/5 * * * *}\")",
+      "def ${2:periodic_job}() -> Bool:",
+      "    ${0:return True}"
+    ],
+    "description": "5-field Vixie cron scheduled task"
+  },
+  "Service RPC": {
+    "prefix": "mojoservice",
+    "body": [
+      "@service(\"${1:billing}\")",
+      "@rpc",
+      "def ${2:handle_event}(payload: LynVal) -> LynVal:",
+      "    return lyn_obj([(\"ok\", lyn_bool(True))]$0)"
+    ],
+    "description": "Microservice RPC handler assigned via @service"
+  }
+}

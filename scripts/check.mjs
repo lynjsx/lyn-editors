@@ -1,10 +1,10 @@
 // Checks what can be checked without opening an editor. Run: node scripts/check.mjs
-// It uses the .lyn* files of the Lyn repositories next to this one as examples, and leaves out what isn't installed.
+// It uses the .lyn* files of the Lyn repositories next to this one (or in the folder LYN_DEV names) as examples, and leaves out what isn't installed.
 // TREE_SITTER names the tree-sitter command if it isn't on the PATH.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dev = path.dirname(root);
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dev = process.env.LYN_DEV || path.dirname(root);
 const read = JSON.parse(fs.readFileSync(path.join(root, 'data/languages.json'), 'utf8')), languages = read.languages;
 const run = (cmd, args, cwd = root) => new Promise((done) => execFile(cmd, args, { cwd, maxBuffer: 1e9 }, (error, out, err) => done({ missing: error?.code === 'ENOENT', ok: !error, code: error?.code, text: out + err })));
 const skip = new Set(['node_modules', '.git', 'build', '_build', 'target', 'dist', 'vendor', 'deps', '.build']);

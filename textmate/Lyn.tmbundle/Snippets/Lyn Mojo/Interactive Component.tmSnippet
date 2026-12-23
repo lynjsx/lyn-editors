@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Interactive Component</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojoscomp</string>
+  <key>content</key>
+  <string>@page(&quot;/${1:counter}&quot;)
+def ${2:counter}(props: LynVal) -&gt; String:
+    var ${3:count} = state(${4:0})
+    return (
+        &lt;section&gt;
+            &lt;button type=&quot;button&quot; onClick={def(): ${3:count} = ${3:count} + 1}&gt;
+                Count: {${3:count}}$0
+            &lt;/button&gt;
+        &lt;/section&gt;
+    )</string>
+  <key>uuid</key>
+  <string>7225BAE5-F2D7-4E53-AADF-54ABD02FD4D9</string>
+</dict>
+</plist>

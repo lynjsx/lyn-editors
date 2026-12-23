@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Database Query</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojodb</string>
+  <key>content</key>
+  <string>var ${1:rows} = db.query(&quot;${2:SELECT id, name FROM items WHERE active = ?}&quot;, [${0:lyn_int(1)}])</string>
+  <key>uuid</key>
+  <string>9AADDAED-92DD-4ED1-A25D-1A8552CD9A7D</string>
+</dict>
+</plist>

@@ -270,7 +270,7 @@
     },
     "jsx-fragment": {
       "name": "meta.jsx.fragment.lyncpp",
-      "begin": "<>",
+      "begin": "(?<!\\btemplate\\s)(?<![\\w)\\]}\"'<.$])<>(?![>);,])",
       "beginCaptures": {
         "0": {
           "name": "punctuation.definition.tag.begin.lyncpp"
@@ -290,7 +290,7 @@
     },
     "jsx-component": {
       "name": "meta.tag.component.lyncpp",
-      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "begin": "(?<![a-zA-Z0-9_)\\]<])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
       "beginCaptures": {
         "1": {
           "name": "punctuation.definition.tag.begin.lyncpp"
@@ -336,7 +336,7 @@
     },
     "jsx-void": {
       "name": "meta.tag.void.html.lyncpp",
-      "begin": "(?<![a-zA-Z0-9_)\\]])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "begin": "(?<![a-zA-Z0-9_)\\]<])(<)(?!(?:class|typename|auto|int|bool|char|long|unsigned|size_t)\\b)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
       "beginCaptures": {
         "1": {
           "name": "punctuation.definition.tag.begin.lyncpp"
@@ -359,7 +359,7 @@
     },
     "jsx-html": {
       "name": "meta.tag.html.lyncpp",
-      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "begin": "(?<![a-zA-Z0-9_)\\]<])(<)(?!(?:class|typename|auto|int|bool|char|long|unsigned|size_t)\\b)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
       "beginCaptures": {
         "1": {
           "name": "punctuation.definition.tag.begin.lyncpp"
@@ -429,10 +429,161 @@
         }
       ]
     },
+    "jsx-inside": {
+      "patterns": [
+        {
+          "include": "#jsx-fragment-inside"
+        },
+        {
+          "include": "#jsx-component-inside"
+        },
+        {
+          "include": "#jsx-void-inside"
+        },
+        {
+          "include": "#jsx-html-inside"
+        }
+      ]
+    },
+    "jsx-fragment-inside": {
+      "name": "meta.jsx.fragment.lyncpp",
+      "begin": "<>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.begin.lyncpp"
+        }
+      },
+      "end": "</>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyncpp"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-children"
+        }
+      ]
+    },
+    "jsx-component-inside": {
+      "name": "meta.tag.component.lyncpp",
+      "begin": "(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyncpp"
+        },
+        "2": {
+          "name": "support.class.component.lyncpp"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyncpp"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyncpp"
+        },
+        "3": {
+          "name": "support.class.component.lyncpp"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyncpp"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyncpp"
+            }
+          },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-void-inside": {
+      "name": "meta.tag.void.html.lyncpp",
+      "begin": "(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyncpp"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyncpp"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lyncpp"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-html-inside": {
+      "name": "meta.tag.html.lyncpp",
+      "begin": "(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lyncpp"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lyncpp"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lyncpp"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lyncpp"
+        },
+        "3": {
+          "name": "entity.name.tag.html.lyncpp"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lyncpp"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lyncpp"
+            }
+          },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
     "jsx-children": {
       "patterns": [
         {
-          "include": "#jsx"
+          "include": "#jsx-inside"
         },
         {
           "include": "#jsx-expression"

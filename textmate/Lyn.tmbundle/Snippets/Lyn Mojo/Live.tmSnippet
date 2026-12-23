@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Live</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojolive</string>
+  <key>content</key>
+  <string>var ${1:feed} = live(&quot;${2:updates}&quot;, ${0:lyn_arr()})</string>
+  <key>uuid</key>
+  <string>089D40DD-0083-448F-A003-009B405380AF</string>
+</dict>
+</plist>

@@ -14,10 +14,28 @@ const {
   isLynLanguage,
   findProjectRootPath,
   resolveLanguageCli,
+  commandExists,
+  missingCommand,
   extractSymbolsFallback,
   LspBridge,
 } = require('./multilang');
 const intel = require('./code-intel');
+const { MANAGE_TRUST, refusal, onlyTrusted, whenTrusted } = require('./trust');
+const { watchInstalled } = require('./installed');
+const manifest = require('./package.json');
+
+/** Whether the user trusts this folder. Until then (Restricted Mode) Lyn reads its files and starts nothing. */
+const trusted = () => vscode.workspace.isTrusted === true;
+
+/** Every way this extension starts a program or opens the dev server. In a folder that isn't trusted, they throw. */
+const gate = onlyTrusted(trusted, {
+  spawn: (...args) => cp.spawn(...args),
+  execFile: (...args) => cp.execFile(...args),
+  terminal: (options) => vscode.window.createTerminal(options),
+  debug: (...args) => vscode.debug.startDebugging(...args),
+  request: (...args) => require('http').get(...args),
+  browse: (url) => vscode.env.openExternal(vscode.Uri.parse(url)),
+});
 
 /** @type {vscode.DiagnosticCollection} */
 let diagnostics;
@@ -81,7 +99,7 @@ function indexFor(doc) {
 }
 
 async function ensureLspClient(langId, docUri) {
-  if (!isLynLanguage(langId)) return null;
+  if (!isLynLanguage(langId) || !trusted()) return null;
   const cfg = vscode.workspace.getConfiguration('lyn');
   if (!cfg.get('lsp.enable', true)) return null;
   if (langId === 'lyn' && !cfg.get('php.useLsp', false)) return null;
@@ -95,6 +113,13 @@ async function ensureLspClient(langId, docUri) {
     client = new LspBridge(cli, rootDir ? vscode.Uri.file(rootDir).toString() : null, {
       onDiagnostics: applyLspDiagnostics,
       onLog: (msg) => { if (output) output.append(msg); },
+      onEnded: (mb, off, times) => {
+        for (const doc of vscode.workspace.textDocuments) if (doc.languageId === langId) diagnostics.set(doc.uri, intel.refineDiagnostics(doc, [], false));
+        if (times > 1 && !off) return; // said once is enough
+        vscode.window.showWarningMessage(`The language server of ${LANGUAGES[langId].name} took ${(mb / 1024).toFixed(1)} GB of memory without an answer, so it was stopped. ${off
+          ? '"Lyn: Restart Language Servers (LSP)" starts it again. Colors, suggestions and the check of your tags still work.' : 'It starts again with your next change.'}`);
+      },
+      spawn: gate.spawn,
     });
     lspClients.set(key, client);
   }
@@ -116,12 +141,12 @@ function runMultiCli(langId, args, docUri, cwdOverride) {
       resolve({ code: 1, stdout: '', stderr: `Unsupported Lyn language: ${langId}` });
       return;
     }
-    const child = cp.spawn(cli.cmd, [...cli.prefixArgs, ...args], { cwd: cwdOverride || cli.cwd });
+    const child = gate.spawn(cli.cmd, [...cli.prefixArgs, ...args], { cwd: cwdOverride || cli.cwd });
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (d) => { stdout += d.toString(); });
     child.stderr.on('data', (d) => { stderr += d.toString(); });
-    child.on('error', (err) => resolve({ code: 1, stdout, stderr: `Failed to execute ${cli.cmd}: ${err.message}` }));
+    child.on('error', (err) => resolve({ code: 1, stdout, stderr: err.code === 'ENOENT' && !commandExists(cli) ? missingCommand(langId, cli) : `Failed to execute ${cli.cmd}: ${err.message}` }));
     child.on('close', (code) => resolve({ code: code || 0, stdout, stderr }));
   });
 }
@@ -230,7 +255,7 @@ function runTool(mode, doc, lynRoot, name) {
       args.push('no-undefined');
     }
 
-    const child = cp.spawn(phpBin, args, { cwd: lynRoot });
+    const child = gate.spawn(phpBin, args, { cwd: lynRoot });
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (d) => { stdout += d.toString(); });
@@ -312,8 +337,11 @@ async function validateDocument(doc) {
     return;
   }
 
-  const root = findLynRoot(doc.uri);
-  if (!root) return;
+  const root = trusted() ? findLynRoot(doc.uri) : null;
+  if (!root) {
+    diagnostics.set(doc.uri, intel.refineDiagnostics(doc, [], false)); // no compiler: check the tags at least
+    return;
+  }
 
   const text = doc.getText();
   const version = doc.version;
@@ -445,7 +473,7 @@ function lynEnv(extra = {}) {
  */
 function runLyn(lynRoot, args, opts = {}) {
   return new Promise((resolve) => {
-    cp.execFile(getPhpBin(), [path.join(lynRoot, 'bin', 'lyn'), ...args], {
+    gate.execFile(getPhpBin(), [path.join(lynRoot, 'bin', 'lyn'), ...args], {
       cwd: opts.cwd || lynRoot,
       env: lynEnv(),
       timeout: opts.timeout || 30000,
@@ -493,7 +521,7 @@ const SERVER_TERMINAL = 'Lyn Server';
 function startServer(launch) {
   const existing = vscode.window.terminals.find((t) => t.name === SERVER_TERMINAL);
   if (existing) existing.dispose();
-  const term = vscode.window.createTerminal({
+  const term = gate.terminal({
     name: SERVER_TERMINAL,
     cwd: launch.cwd,
     shellPath: getPhpBin(),
@@ -566,11 +594,10 @@ function prepareServe() {
  * @returns {Promise<boolean>}
  */
 function waitForServer(url, timeoutMs) {
-  const http = require('http');
   const deadline = Date.now() + timeoutMs;
   return new Promise((resolve) => {
     const attempt = () => {
-      const req = http.get(url, (res) => {
+      const req = gate.request(url, (res) => {
         res.resume();
         resolve(true);
       });
@@ -626,16 +653,40 @@ function activate(context) {
     }
   }
 
-  // Validate open & changed .lyn* documents (all 8 languages)
-  for (const doc of vscode.workspace.textDocuments) {
+  // A window keeps the version of this extension it started with. The button reloads the window: restarting only the
+  // extensions (workbench.action.restartExtensionHost) starts the version the window already knows, the old one.
+  const versions = watchInstalled({
+    id: `${manifest.publisher}.${manifest.name}`,
+    running: manifest.version,
+    folder: context.extensionPath,
+    mode: context.extensionMode,
+    memory: context.workspaceState,
+    say: async (installed) => {
+      const choice = await vscode.window.showInformationMessage(
+        `Version ${installed} of the Lyn extension is installed, but this window still runs ${manifest.version}. Reload the window to use it; this restarts all its extensions.`,
+        'Reload Window'
+      );
+      if (choice) await vscode.commands.executeCommand('workbench.action.reloadWindow');
+    },
+  });
+
+  /** What an open document gets: PHP's check or its language server, and in Restricted Mode the check of its tags. */
+  const opened = (doc) => {
+    if (!isLynLanguage(doc.languageId)) return;
+    versions.look();
     if (doc.languageId === 'lyn') validateDocument(doc);
-    else if (NON_PHP_LANGUAGE_IDS.includes(doc.languageId)) syncMultiLangDoc(doc, 'open');
-  }
+    else syncMultiLangDoc(doc, 'open');
+  };
+  const openedAll = () => vscode.workspace.textDocuments.forEach(opened);
+
+  // Validate open & changed .lyn* documents (all 23 languages)
+  openedAll();
   context.subscriptions.push(
-    vscode.workspace.onDidOpenTextDocument((doc) => {
-      if (doc.languageId === 'lyn') validateDocument(doc);
-      else if (NON_PHP_LANGUAGE_IDS.includes(doc.languageId)) syncMultiLangDoc(doc, 'open');
-    }),
+    versions,
+    vscode.window.onDidChangeWindowState((state) => { if (state.focused) versions.look(); }),
+    vscode.workspace.onDidOpenTextDocument(opened),
+    // The folder is trusted from now on: the open documents get what Restricted Mode left out.
+    whenTrusted(vscode.workspace, openedAll),
     // Saving one file of a project can fix or break the others that use it.
     vscode.workspace.onDidSaveTextDocument((saved) => {
       if (saved.languageId === 'lyn') {
@@ -673,9 +724,17 @@ function activate(context) {
     })
   );
 
-  // Command: Compile & Preview Host Code + JS (supports all 18 Lyn languages)
+  /** Registers a command. Each one starts something, so in a folder that isn't trusted it only says why it doesn't. */
+  const command = (id, run) => vscode.commands.registerCommand(id, async (...args) => {
+    if (trusted()) return run(...args);
+    const choice = await vscode.window.showWarningMessage(refusal(id), MANAGE_TRUST);
+    if (choice) await vscode.commands.executeCommand('workbench.trust.manage');
+    return undefined;
+  });
+
+  // Command: Compile & Preview Host Code + JS (supports all 23 Lyn languages)
   context.subscriptions.push(
-    vscode.commands.registerCommand('lyn.compilePreview', async () => {
+    command('lyn.compilePreview', async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor || !isLynLanguage(editor.document.languageId)) {
         const exts = Object.values(LANGUAGES).map((l) => l.ext).join(', ');
@@ -727,7 +786,7 @@ function activate(context) {
 
   // Command: Build (all Lyn languages that support build)
   context.subscriptions.push(
-    vscode.commands.registerCommand('lyn.build', async () => {
+    command('lyn.build', async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor || !isLynLanguage(editor.document.languageId)) {
         vscode.window.showInformationMessage('Open a Lyn file to build.');
@@ -741,11 +800,12 @@ function activate(context) {
         const spec = LANGUAGES[langId];
         const projRoot = findProjectRootPath(editor.document.uri.fsPath) || path.dirname(editor.document.uri.fsPath);
         const cli = resolveMultiCli(langId, editor.document.uri);
-        const term = vscode.window.createTerminal({ name: `${spec.name} Build`, cwd: projRoot });
+        const term = gate.terminal({ name: `${spec.name} Build`, cwd: projRoot });
         term.show(true);
         const subcmd = spec.buildArgs || ['build', '.'];
         const cmdStr = [cli.cmd, ...cli.prefixArgs, ...subcmd].map((s) => (/\s/.test(s) ? `"${s}"` : s)).join(' ');
         term.sendText(cmdStr);
+        if (!commandExists(cli)) vscode.window.showErrorMessage(missingCommand(langId, cli));
         return;
       }
       const root = findLynRoot(editor.document.uri);
@@ -778,7 +838,7 @@ function activate(context) {
 
   // Command: Start Dev Server (supports all 8 Lyn languages)
   context.subscriptions.push(
-    vscode.commands.registerCommand('lyn.serve', async () => {
+    command('lyn.serve', async () => {
       const editor = vscode.window.activeTextEditor;
       const langId = editor?.document?.languageId;
       if (langId && NON_PHP_LANGUAGE_IDS.includes(langId)) {
@@ -791,17 +851,21 @@ function activate(context) {
         const cli = resolveMultiCli(langId, editor.document.uri);
         const existing = vscode.window.terminals.find((t) => t.name === SERVER_TERMINAL);
         if (existing) existing.dispose();
-        const term = vscode.window.createTerminal({ name: SERVER_TERMINAL, cwd: projRoot });
+        const term = gate.terminal({ name: SERVER_TERMINAL, cwd: projRoot });
         term.show(true);
         const cmdStr = [cli.cmd, ...cli.prefixArgs, 'serve', '.', `--host=${host}`, `--port=${port}`]
           .map((s) => (/\s/.test(s) ? `"${s}"` : s))
           .join(' ');
         term.sendText(cmdStr);
+        if (!commandExists(cli)) {
+          vscode.window.showErrorMessage(missingCommand(langId, cli));
+          return;
+        }
         const url = browseUrl(host, port);
         const choice = await vscode.window.showInformationMessage(`${spec.name} dev server starting on ${url}.`, 'Open in Browser', 'Open Studio', 'Open Admin');
-        if (choice === 'Open in Browser') vscode.env.openExternal(vscode.Uri.parse(url));
-        if (choice === 'Open Studio') vscode.env.openExternal(vscode.Uri.parse(`${url}/_lyn/studio`));
-        if (choice === 'Open Admin') vscode.env.openExternal(vscode.Uri.parse(`${url}/_lyn/admin`));
+        if (choice === 'Open in Browser') gate.browse(url);
+        if (choice === 'Open Studio') gate.browse(`${url}/_lyn/studio`);
+        if (choice === 'Open Admin') gate.browse(`${url}/_lyn/admin`);
         return;
       }
       const prepared = prepareServe();
@@ -816,13 +880,13 @@ function activate(context) {
           `Lyn dev server on ${url}${label}. Pages poll for changes: install lyn-hmr to push them the moment you save.`,
           'Open in Browser', 'Install lyn-hmr'
         );
-        if (choice === 'Open in Browser') vscode.env.openExternal(vscode.Uri.parse(url));
+        if (choice === 'Open in Browser') gate.browse(url);
         if (choice === 'Install lyn-hmr') vscode.commands.executeCommand('lyn.hmrInstall');
         return;
       }
       const reload = mode === 'push' ? 'changes pushed' : mode === 'poll' ? 'pages poll for changes' : 'hot reloading off';
       const choice = await vscode.window.showInformationMessage(`Lyn dev server on ${url}${label} (${reload}).`, 'Open in Browser');
-      if (choice === 'Open in Browser') vscode.env.openExternal(vscode.Uri.parse(url));
+      if (choice === 'Open in Browser') gate.browse(url);
     })
   );
 
@@ -844,19 +908,19 @@ function activate(context) {
   }
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('lyn.check', () => runCheckOrList('check')),
-    vscode.commands.registerCommand('lyn.list', () => runCheckOrList('list')),
-    vscode.commands.registerCommand('lyn.openStudio', () => {
+    command('lyn.check', () => runCheckOrList('check')),
+    command('lyn.list', () => runCheckOrList('list')),
+    command('lyn.openStudio', () => {
       const cfg = vscode.workspace.getConfiguration('lyn');
       const url = browseUrl(String(cfg.get('serve.host', '127.0.0.1') || '127.0.0.1'), Number(cfg.get('serve.port', 8080)) || 8080);
-      vscode.env.openExternal(vscode.Uri.parse(`${url}/_lyn/studio`));
+      gate.browse(`${url}/_lyn/studio`);
     }),
-    vscode.commands.registerCommand('lyn.openAdmin', () => {
+    command('lyn.openAdmin', () => {
       const cfg = vscode.workspace.getConfiguration('lyn');
       const url = browseUrl(String(cfg.get('serve.host', '127.0.0.1') || '127.0.0.1'), Number(cfg.get('serve.port', 8080)) || 8080);
-      vscode.env.openExternal(vscode.Uri.parse(`${url}/_lyn/admin`));
+      gate.browse(`${url}/_lyn/admin`);
     }),
-    vscode.commands.registerCommand('lyn.restartLsp', async () => {
+    command('lyn.restartLsp', async () => {
       stopAllLspClients();
       for (const doc of vscode.workspace.textDocuments) {
         if (NON_PHP_LANGUAGE_IDS.includes(doc.languageId)) {
@@ -871,7 +935,7 @@ function activate(context) {
   // browser VS Code debugs: breakpoints in .lyn files stop in handlers and in markup that updates in the
   // browser, since the dev server sends source maps pointing at the files on disk.
   context.subscriptions.push(
-    vscode.commands.registerCommand('lyn.debug', async () => {
+    command('lyn.debug', async () => {
       const prepared = prepareServe();
       if (!prepared) return;
       const { root, launch } = prepared;
@@ -885,7 +949,7 @@ function activate(context) {
       }
       const browser = vscode.workspace.getConfiguration('lyn').get('debug.browser', 'chrome') === 'msedge' ? 'msedge' : 'chrome';
       const folder = vscode.workspace.getWorkspaceFolder(vscode.Uri.file(launch.cwd)) || (vscode.workspace.workspaceFolders || [])[0];
-      const started = await vscode.debug.startDebugging(folder, {
+      const started = await gate.debug(folder, {
         type: browser,
         request: 'launch',
         name: `Lyn: ${launch.url}`,
@@ -900,7 +964,7 @@ function activate(context) {
 
   // Command: Install the lyn-hmr binary (this machine's build, from the GitHub release, checked against its SHA-256)
   context.subscriptions.push(
-    vscode.commands.registerCommand('lyn.hmrInstall', async () => {
+    command('lyn.hmrInstall', async () => {
       const root = findLynRoot(vscode.window.activeTextEditor?.document?.uri);
       if (!root) {
         vscode.window.showErrorMessage('Could not find Lyn CLI (bin/lyn).');
@@ -930,7 +994,7 @@ function activate(context) {
 
   // Command: Which hot reloading open pages get
   context.subscriptions.push(
-    vscode.commands.registerCommand('lyn.hmrStatus', async () => {
+    command('lyn.hmrStatus', async () => {
       const root = findLynRoot(vscode.window.activeTextEditor?.document?.uri);
       if (!root) {
         vscode.window.showErrorMessage('Could not find Lyn CLI (bin/lyn).');
@@ -952,6 +1016,7 @@ function activate(context) {
    * @returns {Promise<{found: any, at: {name: string, range: vscode.Range, tag: boolean}} | null>}
    */
   async function lookupAt(doc, position) {
+    if (!trusted()) return null; // this runs PHP; in Restricted Mode the project index answers instead
     const at = nameAt(doc, position);
     if (!at) return null;
     const root = findLynRoot(doc.uri);
@@ -1152,6 +1217,7 @@ function activate(context) {
         const project = indexFor(doc);
         const hit = intel.lookup(project, doc, pos);
         if (hit && !hit.framework) return intel.hoverOf(project, doc, hit);
+        if (doc.languageId === 'lynmojo') return intel.sharedHover(project, doc, pos) || (hit ? intel.hoverOf(project, doc, hit) : null); // its server says the same about every word
         const client = await ensureLspClient(doc.languageId, doc.uri);
         if (client) {
           const res = await client.request('textDocument/hover', {
@@ -1176,6 +1242,7 @@ function activate(context) {
   context.subscriptions.push(
     vscode.languages.registerDocumentSymbolProvider(multiSelector, {
       async provideDocumentSymbols(doc) {
+        if (doc.languageId === 'lynmojo') return intel.outline(indexFor(doc), doc);
         const client = await ensureLspClient(doc.languageId, doc.uri);
         if (client) {
           const res = await client.request('textDocument/documentSymbol', {

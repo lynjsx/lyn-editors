@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Context</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojoctx</string>
+  <key>content</key>
+  <string>var ${1:theme} = context(&quot;${2:theme}&quot;, ${0:&quot;light&quot;})</string>
+  <key>uuid</key>
+  <string>FAADBAE5-7A57-4E5B-A25F-5C23502FDC59</string>
+</dict>
+</plist>

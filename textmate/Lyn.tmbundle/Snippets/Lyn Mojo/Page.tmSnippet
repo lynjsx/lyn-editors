@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Page</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojopage</string>
+  <key>content</key>
+  <string>@page(&quot;/${1:items}&quot;)
+def ${2:items}(props: LynVal) -&gt; String:
+    page.title(&quot;${3:Items}&quot;)
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;${0:Items}&lt;/h1&gt;
+        &lt;/main&gt;
+    )</string>
+  <key>uuid</key>
+  <string>3E81B28D-36B5-4EF5-AEBD-3EE1B2653699</string>
+</dict>
+</plist>

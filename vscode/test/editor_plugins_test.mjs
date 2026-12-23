@@ -7,14 +7,15 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const extDir = path.resolve(__dirname, '..');
-const devRoot = path.resolve(extDir, '..', '..');
+// Where the checkouts of the 23 languages are: next to lyn-editors, or the folder LYN_DEV names.
+const devRoot = process.env.LYN_DEV || path.resolve(extDir, '..', '..');
 
 const multilang = require(path.join(extDir, 'multilang.js'));
 const intel = require(path.join(extDir, 'intel.js'));
 
 const EXPECTED_LANGS = [
   'lyn', 'lyng', 'lynr', 'lynp', 'lynpy', 'lynj', 'lyncs', 'lynl', 'lynz',
-  'lynrs', 'lynd', 'lynx', 'lyne', 'lyno', 'lyncb', 'lyns', 'lynt', 'lyngl', 'lync', 'lyncpp', 'lynpa', 'lynroc',
+  'lynrs', 'lynd', 'lynx', 'lyne', 'lyno', 'lyncb', 'lyns', 'lynt', 'lyngl', 'lync', 'lyncpp', 'lynpa', 'lynroc', 'lynmojo',
 ];
 const EXPECTED_EXTS = EXPECTED_LANGS.map((l) => `.${l}`);
 
@@ -30,12 +31,12 @@ async function test(name, fn) {
   }
 }
 
-console.log('=== Lyn Unified 22-Language VS Code Extension Verification ===');
+console.log('=== Lyn Unified 23-Language VS Code Extension Verification ===');
 
 // 1. package.json manifest & all referenced files
-await test('package.json v0.9.8 registers all 22 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
+await test('package.json v0.9.10 registers all 23 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(extDir, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.9.8');
+  assert.equal(pkg.version, '0.9.10');
 
   const lynLangs = pkg.contributes.languages.filter((l) => EXPECTED_LANGS.includes(l.id));
   assert.deepEqual(lynLangs.map((l) => l.id), EXPECTED_LANGS);
@@ -99,14 +100,14 @@ await test('package.json v0.9.8 registers all 22 Lyn languages + host tcl, gramm
     'lyn.java.binPath', 'lyn.cs.binPath', 'lyn.lua.binPath', 'lyn.zig.binPath',
     'lyn.rust.binPath', 'lyn.dart.binPath', 'lyn.elixir.binPath', 'lyn.erlang.binPath',
     'lyn.ocaml.binPath', 'lyn.cobol.binPath', 'lyn.swift.binPath', 'lyn.tcl.binPath',
-    'lyn.gleam.binPath', 'lyn.c.binPath', 'lyn.cpp.binPath', 'lyn.pascal.binPath', 'lyn.roc.binPath',
+    'lyn.gleam.binPath', 'lyn.c.binPath', 'lyn.cpp.binPath', 'lyn.pascal.binPath', 'lyn.roc.binPath', 'lyn.mojo.binPath',
   ]) {
     assert.ok(props[key], `Missing config property: ${key}`);
   }
 });
 
-// 2. Validate every repository include & key directive/RBAC rules across all 22 Lyn grammars + host tcl grammar
-await test('all 22 Lyn grammars + tcl grammar have valid repository includes and key directive/RBAC rules', () => {
+// 2. Validate every repository include & key directive/RBAC rules across all 23 Lyn grammars + host tcl grammar
+await test('all 23 Lyn grammars + tcl grammar have valid repository includes and key directive/RBAC rules', () => {
   for (const langId of EXPECTED_LANGS) {
     const gp = path.join(extDir, 'syntaxes', `${langId}.tmLanguage.json`);
     const g = JSON.parse(fs.readFileSync(gp, 'utf8'));
@@ -127,13 +128,13 @@ await test('all 22 Lyn grammars + tcl grammar have valid repository includes and
   }
 });
 
-// 3. Validate multilang.js & intel.js registries stay in lockstep for all 22 languages
-await test('multilang.js and intel.js register all 22 languages identically', () => {
+// 3. Validate multilang.js & intel.js registries stay in lockstep for all 23 languages
+await test('multilang.js and intel.js register all 23 languages identically', () => {
   assert.deepEqual(multilang.ALL_LANGUAGE_IDS, EXPECTED_LANGS);
   assert.deepEqual(Object.keys(intel.SPECS), EXPECTED_LANGS);
 });
 
-// 4. Validate CLI auto-discovery, fallback symbol extraction, and zero false-positive tag errors across all 22 repos
+// 4. Validate CLI auto-discovery, fallback symbol extraction, and zero false-positive tag errors across all 23 repos
 const sampleFiles = {
   lyn:   path.join(devRoot, 'phpeir', 'examples', 'kanban', 'ui', 'pages', 'index.lyn'),
   lyng:  path.join(devRoot, 'lyn-go', 'examples', 'roster', 'ui', 'pages', 'index.lyng'),
@@ -155,11 +156,12 @@ const sampleFiles = {
   lyngl: path.join(devRoot, 'lyn-gleam', 'examples', 'coop', 'ui', 'pages', 'appliances.lyngl'),
   lync:   path.join(devRoot, 'lyn-c', 'examples', 'coop', 'ui', 'pages', 'appliances.lync'),
   lyncpp: path.join(devRoot, 'lyn-cpp', 'examples', 'coop', 'ui', 'pages', 'Appliances.lyncpp'),
-  lynpa:  path.join(devRoot, 'lyn-pascal', 'examples', 'board', 'ui', 'Pages', 'Index.lynpa'),
-  lynroc: path.join(devRoot, 'lyn-roc', 'examples', 'board', 'ui', 'Pages', 'Index.lynroc'),
+  lynpa:   path.join(devRoot, 'lyn-pascal', 'examples', 'board', 'ui', 'Pages', 'Index.lynpa'),
+  lynroc:  path.join(devRoot, 'lyn-roc', 'examples', 'board', 'ui', 'Pages', 'Index.lynroc'),
+  lynmojo: path.join(devRoot, 'lyn-mojo', 'examples', 'board', 'ui', 'Pages', 'index.lynmojo'),
 };
 
-await test('resolveLanguageCli auto-discovers CLI binaries & extracts symbols across all 22 Lyn repos', () => {
+await test('resolveLanguageCli auto-discovers CLI binaries & extracts symbols across all 23 Lyn repos', () => {
   for (const [langId, fp] of Object.entries(sampleFiles)) {
     assert.ok(fs.existsSync(fp), `Sample file missing: ${fp}`);
     const cli = multilang.resolveLanguageCli(langId, fp, [devRoot], {});
@@ -175,6 +177,98 @@ await test('resolveLanguageCli auto-discovers CLI binaries & extracts symbols ac
     const problems = intel.tagProblems(langId, text);
     assert.deepEqual(problems, [], `False-positive tagProblems on real sample ${fp}: ${JSON.stringify(problems)}`);
   }
+});
+
+// 4b. What is Mojo's own in Lyn Mojo's files
+const read = (...parts) => JSON.parse(fs.readFileSync(path.join(extDir, ...parts), 'utf8'));
+
+/** The rule of a grammar that starts first on a line, looked for in one of its lists: [its place, the text, its scopes]. */
+function firstRule(grammar, list, line, from = 0) {
+  let best = null;
+  const visit = (rule, depth) => {
+    if (rule.include) { const next = grammar.repository[rule.include.slice(1)]; if (next && depth < 9) visit(next, depth + 1); return; }
+    const source = rule.match || rule.begin;
+    if (!source) { for (const r of rule.patterns || []) visit(r, depth + 1); return; }
+    const re = new RegExp(source, 'g');
+    re.lastIndex = from;
+    const m = re.exec(line);
+    if (m && (!best || m.index < best[0])) best = [m.index, m[0], rule.name || Object.values(rule.captures || {}).map((c) => c.name).join(' ')];
+  };
+  for (const r of grammar.repository[list].patterns) visit(r, 0);
+  return best || [-1, '', ''];
+}
+
+await test('Lyn Mojo: colors for the words, strings and tags of Mojo 1.3.0', () => {
+  const g = read('syntaxes', 'lynmojo.tmLanguage.json');
+  const scope = (list, line, from) => firstRule(g, list, line, from)[2];
+  // A tag may touch the text before it; in code a < behind a name is "less than"
+  assert.match(scope('jsx-children', 'Total<strong>5</strong>'), /meta\.tag/);
+  assert.match(scope('jsx-children', 'first line<br/>'), /meta\.tag/);
+  const rules = JSON.stringify(g.repository['less-than']);
+  assert.match(rules, /comparison/);
+  const less = new RegExp(g.repository['less-than'].match);
+  for (const code of ['a <b and b> c', 'a<b', 'xs[0]<b', 'a << b']) assert.ok(less.test(code), code);
+  for (const code of ['return <b>x</b>', '(<b>x</b>)', 'x if y else <b>x</b>']) assert.notEqual((less.exec(code) || {}).index, code.indexOf('<'), code);
+  // Words
+  const word = (line) => { const [, text, name] = firstRule(g, 'mojo-keywords', line); return /^keyword/.test(name) ? text : ''; };
+  assert.deepEqual(['enum', 'match', 'where', 'ref'].map((w) => word(`${w} x`)), ['enum', 'match', 'where', 'ref']);
+  assert.equal(word('imm label'), 'imm');
+  for (const plain of ['fn ', 'alias ', 'owned ', 'read(', 'out = 1', 'x.match(', 'x.global']) assert.equal(word(plain), '', plain);
+  // Strings: t"{name}" holds code, and there is no f"" and no b""
+  assert.match(scope('mojo-strings', 't"{x}"'), /interpolated/);
+  assert.equal(firstRule(g, 'mojo-strings', 'f"{x}"')[0], 1);
+  const define = JSON.parse(fs.readFileSync(path.join(extDir, '..', 'data', 'hosts.json'), 'utf8')).lynmojo.define;
+  assert.deepEqual(define, ['def', 'struct', 'trait', 'enum']);
+});
+
+await test('Lyn Mojo: indentation after a tag and a handler, and folding', () => {
+  const conf = read('language-configurations', 'lynmojo.json');
+  const deeper = new RegExp(conf.indentationRules.increaseIndentPattern);
+  const back = new RegExp(conf.indentationRules.decreaseIndentPattern);
+  for (const line of ['    <section>', '<ul class="a">', '<>', 'def f():', 'onClick={def():', '    }>', '    return (']) assert.ok(deeper.test(line), line);
+  for (const line of ['<br>', '<input type="text">', '<Card />', '<p>x</p>', 'var x = 1']) assert.ok(!deeper.test(line), line);
+  for (const line of ['</section>', '  </>', '  }', 'else:']) assert.ok(back.test(line), line);
+  const between = (before, after) => conf.onEnterRules.some((r) => new RegExp(r.beforeText).test(before) && new RegExp(r.afterText).test(after));
+  assert.ok(between('<section>', '</section>') && between('onClick={def():', '}>') && !between('<br>', 'text'));
+  assert.equal(conf.folding.offSide, true);
+});
+
+await test('Lyn Mojo: a page made with the snippet is a page of its own, and keeps its title', () => {
+  const snippets = read('snippets', 'lynmojo.json');
+  assert.ok(snippets.Page.body.includes('def ${2:items}(props: LynVal) -> String:')); // `index` is the home page
+  assert.ok(!/page\.title/.test(snippets.Layout.body.join('\n'))); // a layout runs last, so its title would win
+});
+
+await test('Lyn Mojo: Build builds, and functions with brackets in their parameters are listed', () => {
+  assert.deepEqual(multilang.LANGUAGES.lynmojo.buildArgs, ['build', '.']);
+  const names = multilang.extractSymbolsFallback('lynmojo', '@component\ndef card[n: List[Int]](props: LynVal, at: Tuple[Int, Int] = (1, 2)) -> String:\n    pass\n\ndef go():\n    pass\n');
+  assert.deepEqual(names.map((s) => [s.name, s.line, s.isComponent]), [['card', 1, true], ['go', 4, false]]);
+});
+
+await test('a missing command is named, with the setting that can name it', () => {
+  const cli = multilang.resolveLanguageCli('lynmojo', path.join(path.parse(extDir).root, 'nowhere', 'a.lynmojo'), [], { 'mojo.binPath': '/nowhere/lynmojo' });
+  assert.equal(multilang.commandExists(cli), false);
+  assert.equal(multilang.missingCommand('lynmojo', cli), "Can't find the lynmojo command. Put it on the PATH or name it in lyn.mojo.binPath.");
+  assert.equal(multilang.commandExists({ cmd: process.execPath, foundOnDisk: false }), true);
+  assert.equal(multilang.commandExists({ cmd: 'no-such-program-here', foundOnDisk: false }), false);
+});
+
+await test('Lyn Mojo: errors are shown once, and the markup is checked when its server finds nothing', () => {
+  const Module = require('node:module');
+  class Position { constructor(line, character) { this.line = line; this.character = character; } isAfter(o) { return this.line > o.line || (this.line === o.line && this.character > o.character); } }
+  class Range { constructor(start, end) { this.start = start; this.end = end; } }
+  const fake = { Position, Range, DiagnosticSeverity: { Error: 0 }, Diagnostic: class { constructor(range, message, severity) { Object.assign(this, { range, message, severity }); } } };
+  const origLoad = Module._load;
+  Module._load = function (req) { return req === 'vscode' ? fake : origLoad.apply(this, arguments); };
+  let codeIntel;
+  try { codeIntel = require(path.join(extDir, 'code-intel.js')); } finally { Module._load = origLoad; delete require.cache[path.join(extDir, 'code-intel.js')]; }
+  const docOf = (text) => ({ languageId: 'lynmojo', getText: () => text, lineCount: text.split('\n').length, lineAt: (l) => ({ text: text.split('\n')[l] }),
+    positionAt: (at) => new Position(text.slice(0, at).split('\n').length - 1, at - text.lastIndexOf('\n', at - 1) - 1) });
+  const doubled = docOf('def index() -> String:\n    return <main>x</main></main>\n');
+  assert.deepEqual(codeIntel.refineDiagnostics(doubled, []).map((d) => [d.message, d.range.start.line]), [['</main> closes nothing: no <main> is open here.', 1]]);
+  const right = docOf('def index() -> String:\n    return <main>x</main>\n');
+  const error = () => new fake.Diagnostic(new Range(new Position(1, 0), new Position(1, 80)), 'Expected attribute value', 0);
+  assert.equal(codeIntel.refineDiagnostics(right, [error(), error()]).length, 1);
 });
 
 // 5. Live LSP 3.17 stdio handshake test via LspBridge across all 17 stdio LSP servers (and graceful fallback for lyngl)
@@ -223,8 +317,8 @@ for (const [langId, fp] of Object.entries(sampleFiles)) {
   });
 }
 
-// 6. Syntax-check extension.js via mock vscode activation covering all 22 languages
-await test('extension.js activates cleanly for all 22 languages with mock vscode API', () => {
+// 6. Syntax-check extension.js via mock vscode activation covering all 23 languages
+await test('extension.js activates cleanly for all 23 languages with mock vscode API', () => {
   const Module = require('node:module');
   const registeredCmds = [];
   const registeredProviders = [];
@@ -243,8 +337,11 @@ await test('extension.js activates cleanly for all 22 languages with mock vscode
       showInformationMessage: async () => undefined,
       showWarningMessage: async () => undefined,
       showErrorMessage: async () => undefined,
+      onDidChangeWindowState: () => ({ dispose() {} }),
     },
     workspace: {
+      isTrusted: true,
+      onDidGrantWorkspaceTrust: () => ({ dispose() {} }),
       textDocuments: [],
       workspaceFolders: [],
       getConfiguration: () => ({ get: (_k, d) => d }),
@@ -274,7 +371,7 @@ await test('extension.js activates cleanly for all 22 languages with mock vscode
     assert.ok(multiDef, 'Missing multi-language definition provider');
     const multiLangs = multiDef[1].map((s) => s.language);
     assert.deepEqual(multiLangs, multilang.NON_PHP_LANGUAGE_IDS);
-    assert.equal(multiLangs.length, 21);
+    assert.equal(multiLangs.length, 22);
     ext.deactivate();
   } finally {
     Module._load = origLoad;

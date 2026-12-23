@@ -4,7 +4,7 @@
     <name>Lyn</name>
     <vendor url="https://lynjsx.com">Lyn</vendor>
     <description><![CDATA[
-        <p>Support for <a href="https://lynjsx.com">Lyn</a>, server-first JSX in 20 backend languages: PHP, Go, Ruby, Perl, Python, Java, C#, Lua, Zig, Rust, Dart, Elixir, Erlang, OCaml, COBOL, Swift, Tcl, Gleam, C, C++, Pascal, Roc.</p>
+        <p>Support for <a href="https://lynjsx.com">Lyn</a>, server-first JSX in 23 backend languages: PHP, Go, Ruby, Perl, Python, Java, C#, Lua, Zig, Rust, Dart, Elixir, Erlang, OCaml, COBOL, Swift, Tcl, Gleam, C, C++, Pascal, Roc, Mojo.</p>
         <ul>
             <li>Colors for the language and for the markup in it</li>
             <li>Errors, hover, completion, definitions and outline from each language's own server, as far as that server has them</li>
@@ -108,5 +108,9 @@
             <description>The lynroc command's own server for .lynroc files.</description>
         </server>
         <fileNamePatternMapping patterns="*.lynroc" serverId="lyn.lynroc" languageId="lynroc"/>
+        <server id="lyn.lynmojo" name="Lyn Mojo" factoryClass="com.lynjsx.editor.LynServers$LynMojo">
+            <description>The lynmojo command's own server for .lynmojo files.</description>
+        </server>
+        <fileNamePatternMapping patterns="*.lynmojo" serverId="lyn.lynmojo" languageId="lynmojo"/>
     </extensions>
 </idea-plugin>

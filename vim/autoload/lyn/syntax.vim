@@ -5,6 +5,8 @@ let s:void = '\%(area\|base\|br\|col\|embed\|hr\|img\|input\|link\|meta\|param\|
 " <T>, <int> and <class T> belong to the language around the markup
 let s:nottag = '\%(\u\>\|\%(class\|typename\|int\|num\|bool\|double\|dynamic\|void\|String\|Object\)\>\)\@!'
 let s:before = '\%([A-Za-z0-9_)\]:<]\)\@1<!'
+" In the text of a page a tag may touch the word before it: Total<strong>5</strong>
+let s:touching = '\%([A-Za-z0-9_)\]:]\)\@1<='
 let s:name = '[A-Za-z][A-Za-z0-9_.:-]*'
 
 function! s:quote(text) abort
@@ -87,14 +89,17 @@ function! lyn#syntax#load(id, lang) abort
   endif
 
   " Markup. Text between tags has no color, and an apostrophe in it starts no string.
-  syntax cluster lynMarkup contains=lynElement,lynFragment,lynVoid,lynBlock,lynHtmlComment
+  syntax cluster lynMarkup contains=lynElement,lynFragment,lynVoid,lynTextElement,lynTextVoid,lynBlock,lynHtmlComment
   " An opening tag begins behind its <, which only an element has taken
   execute 'syntax region lynOpenTag matchgroup=NONE start=/<\@1<=\a/rs=s matchgroup=lynTagMark end=/\/\@1<!>/ end=/\ze\/>/ contained contains=lynTagName,lynComponent,lynAttribute,lynEvent,lynAttrString,lynBlock'
   for [l:close, l:name] in [['lynCloseTag', '\l[A-Za-z0-9_-]*'], ['lynCloseComponent', '\%(\u[A-Za-z0-9_.:-]*\|\l[A-Za-z0-9_-]*[.:][A-Za-z0-9_.:-]\+\)']]
-    execute 'syntax region lynElement matchgroup=lynTagMark start=/' . s:before . '<\ze' . s:nottag . '\z(' . l:name . '\)\%([ \t\/>]\|$\)/ matchgroup=' . l:close . ' end=/<\/\z1\s*>/ matchgroup=lynTagMark end=/\/>/ contains=lynOpenTag,@lynMarkup fold'
+    for [l:group, l:before, l:only] in [['lynElement', s:before, ''], ['lynTextElement', s:touching, ' contained']]
+      execute 'syntax region ' . l:group . ' matchgroup=lynTagMark start=/' . l:before . '<\ze' . s:nottag . '\z(' . l:name . '\)\%([ \t\/>]\|$\)/ matchgroup=' . l:close . ' end=/<\/\z1\s*>/ matchgroup=lynTagMark end=/\/>/ contains=lynOpenTag,@lynMarkup fold' . l:only
+    endfor
   endfor
   syntax region lynFragment matchgroup=lynTagMark start=/\%([A-Za-z0-9_)\]:<]\)\@1<!<>\ze\%(\_s*\%(<[^<]\|{\)\|\S\)/ end=/<\/>/ contains=@lynMarkup fold
   execute 'syntax region lynVoid matchgroup=lynTagMark start=/' . s:before . '<\ze' . s:void . '\%([ \t\/>]\|$\)/ end=/\/\=>/ contains=lynTagName,lynAttribute,lynEvent,lynAttrString,lynBlock'
+  execute 'syntax region lynTextVoid matchgroup=lynTagMark start=/' . s:touching . '<\ze' . s:void . '\%([ \t\/>]\|$\)/ end=/\/\=>/ contains=lynTagName,lynAttribute,lynEvent,lynAttrString,lynBlock contained'
   syntax match lynTagName /\%(<\|<\/\)\@2<=\l[A-Za-z0-9_-]*/ contained
   syntax match lynComponent /\%(<\|<\/\)\@2<=\%(\u[A-Za-z0-9_.:-]*\|\l[A-Za-z0-9_-]*[.:][A-Za-z0-9_.:-]\+\)/ contained
   syntax match lynAttribute /\%(<\|<\/\)\@2<![A-Za-z_@:][A-Za-z0-9_:.@-]*/ contained

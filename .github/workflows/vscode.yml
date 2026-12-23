@@ -24,8 +24,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run language intelligence tests (all 20 languages)
+      - name: Run language intelligence tests (all 23 languages)
         run: node test/intel_test.mjs
+      - name: Run extension tests (Restricted Mode in all 23 languages, the notice about a newer version)
+        run: node test/extension_test.mjs
+      - name: Run tests of the guard over the language servers
+        run: node --test test/guard_test.mjs
+      - name: Run colour tests with VS Code's own engine
+        env:
+          LYN_TM: ${{ runner.temp }}/tm
+        run: |
+          npm install --no-save --prefix "$LYN_TM" vscode-textmate@9.4.1 vscode-oniguruma@2.0.1
+          node test/colours_test.mjs
       - name: Package VSIX
         run: npx --yes @vscode/vsce package
       - name: Upload VSIX artifact

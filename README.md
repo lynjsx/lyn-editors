@@ -1,6 +1,6 @@
 # Lyn for every editor
 
-[Lyn](https://lynjsx.com) is JSX in 20 backend languages. This repository holds its plugins for every editor.
+[Lyn](https://lynjsx.com) is JSX in 23 backend languages. This repository holds its plugins for every editor.
 The VS Code extension is in [`vscode/`](vscode). In VS Code, Cursor, Windsurf and VSCodium, download the `.vsix` file of its
 [latest release](https://github.com/lynjsx/lyn-editors/releases?q=vscode-v&expanded=true) (tagged `vscode-v…`) and run
 "Extensions: Install from VSIX".
@@ -108,8 +108,8 @@ Copy `sublime/Lyn` into the folder that Preferences › Browse Packages opens. F
 
 | Tested how | Editors |
 |---|---|
-| In the editor, all 20 languages | Vim, Neovim, Helix, Kakoune, micro, nano, Emacs |
-| With the real language servers | Neovim (all 20), Emacs (5 languages) |
+| In the editor, the first 20 languages (Pascal, Roc and Mojo came later) | Vim, Neovim, Helix, Kakoune, micro, nano, Emacs |
+| With the real language servers | Neovim (the first 20), Emacs (5 languages) |
 | With JetBrains' own tests and plugin verifier, 2025.3 to 2026.3 | JetBrains |
 | Extension builds and every query runs, **not opened in the editor** | Zed |
 | Files checked, **not opened in the editor** | Sublime Text, TextMate, Visual Studio, Kate, Notepad++ |

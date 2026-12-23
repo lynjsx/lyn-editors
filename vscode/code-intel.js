@@ -66,7 +66,7 @@ function hoverOf(project, doc, hit) {
   const md = new vscode.MarkdownString();
   md.appendCodeblock(describe(index, symbol), LANGUAGES[doc.languageId].previewLang);
   const where = symbol.file === doc.uri.fsPath ? `line ${symbol.line + 1}` : `${vscode.workspace.asRelativePath(symbol.file)}:${symbol.line + 1}`;
-  md.appendMarkdown(`${hit.framework ? 'Lyn ' : ''}${KIND_NAMES[symbol.kind]}${symbol.owner ? ` of \`${symbol.owner}\`` : ''}, ${where}`);
+  md.appendMarkdown(`${hit.framework ? 'Lyn ' : ''}${symbol.label || KIND_NAMES[symbol.kind]}${symbol.owner ? ` of \`${symbol.owner}\`` : ''}, ${where}`);
   if (symbol.doc) {
     md.appendMarkdown('\n\n');
     md.appendText(symbol.doc);
@@ -123,9 +123,11 @@ async function suggestions(project, doc, position, helpers) {
   const listed = () => Promise.race([helpers(), new Promise((resolve) => { setTimeout(() => resolve([]), HELPERS_WAIT); })]);
   const items = [];
   const seen = new Set();
+  const mojo = doc.languageId === 'lynmojo';
   const add = (item, rank) => {
-    if (seen.has(item.label)) return;
-    seen.add(item.label);
+    const label = mojo ? String(item.label).replace(/\(.*$/, '') : item.label; // its server lists `state(` beside `state`
+    if (seen.has(label)) return;
+    seen.add(label);
     item.sortText = `${rank}${String(items.length).padStart(5, '0')}`;
     if (!item.range) item.range = range;
     items.push(item);
@@ -135,7 +137,7 @@ async function suggestions(project, doc, position, helpers) {
     const item = new vscode.CompletionItem(s.name, found.mode === 'member' && s.kind === 'function' ? vscode.CompletionItemKind.Method : kinds[s.kind]);
     const local = s.kind === 'variable' || s.kind === 'parameter' || s.kind === 'lambda';
     if (s.signature) item.detail = s.signature;
-    else if (local || s.kind === 'field') item.detail = s.type && s.type !== 'var' ? `${s.type} ${s.name}` : KIND_NAMES[s.kind];
+    else if (local || s.kind === 'field') item.detail = s.type && s.type !== 'var' ? (mojo ? `${s.name}: ${s.type}` : `${s.type} ${s.name}`) : KIND_NAMES[s.kind];
     else if (s.kind === 'prop') item.detail = s.type || 'prop';
     if (s.doc) item.documentation = s.doc;
     if (s.file && s.file !== doc.uri.fsPath && !item.documentation) item.documentation = vscode.workspace.asRelativePath(s.file);
@@ -191,9 +193,11 @@ async function suggestions(project, doc, position, helpers) {
  * @returns {vscode.Diagnostic[]}
  */
 function refineDiagnostics(doc, found, compiled = true) {
+  const mojo = doc.languageId === 'lynmojo';
+  if (mojo) found = found.filter((d, i) => i === found.findIndex((x) => x.message === d.message && x.range.start.line === d.range.start.line)); // its server says some errors twice
   const errors = found.filter((d) => d.severity === vscode.DiagnosticSeverity.Error);
   for (const d of found) d.range = visibleRange(doc, d.range);
-  if (compiled && errors.length === 0) return found;
+  if (compiled && errors.length === 0 && !mojo) return found; // Lyn Mojo's server lets a second </main> pass
   const text = doc.getText();
   const problems = tagProblems(doc.languageId, text);
   if (problems.length === 0) return found;
@@ -202,6 +206,7 @@ function refineDiagnostics(doc, found, compiled = true) {
     const range = new vscode.Range(doc.positionAt(p.start), doc.positionAt(p.end));
     const label = p.name ? `<${p.name}>` : '<>';
     const message = p.kind === 'stray' ? `</${p.name}> closes nothing: no ${label} is open here.`
+      : p.kind === 'outside' ? `${label} stands outside the markup: put it into the element before it, or behind return.`
       : p.kind === 'unfinished' ? `The ${label} tag has no closing >.`
         : `${label} is never closed. Add </${p.name}>, or end the tag with />.`;
     const d = new vscode.Diagnostic(range, message, vscode.DiagnosticSeverity.Error);
@@ -218,6 +223,25 @@ function refineDiagnostics(doc, found, compiled = true) {
   return [...marks, ...found.filter((d) => !replaced.includes(d))];
 }
 
+/** The structs and functions of a file with all their lines, for Lyn Mojo, whose server lists none. */
+function outline(project, doc) {
+  const Kind = vscode.SymbolKind;
+  const kinds = { component: Kind.Class, class: Kind.Struct, function: Kind.Function, field: Kind.Constant };
+  const top = [];
+  const structs = new Map();
+  const symbols = project.file(doc.uri.fsPath, doc.getText()).symbols.filter((s) => s.from === undefined && kinds[s.kind]);
+  for (const s of symbols.sort((a, b) => a.start - b.start)) {
+    const name = new vscode.Range(doc.positionAt(s.start), doc.positionAt(s.start + s.name.length));
+    const range = s.decl === undefined ? new vscode.Range(s.line, 0, s.line, doc.lineAt(s.line).text.length) : new vscode.Range(doc.positionAt(s.decl), doc.positionAt(s.to));
+    const kind = !s.owner ? kinds[s.kind] : s.kind === 'field' ? Kind.Field : Kind.Method;
+    const item = new vscode.DocumentSymbol(s.name, s.params ? `(${s.params})` : s.type || '', kind, range, name);
+    item.children = [];
+    if (s.kind === 'class') structs.set(s.name, item);
+    (structs.get(s.owner) ? structs.get(s.owner).children : top).push(item);
+  }
+  return top;
+}
+
 /** At least a word, or the line's text: a one-character mark in the margin is easy to miss. */
 function visibleRange(doc, range) {
   const line = Math.min(range.start.line, doc.lineCount - 1);
@@ -230,4 +254,4 @@ function visibleRange(doc, range) {
   return new vscode.Range(line, from, line, Math.max(from + 1, text.trimEnd().length));
 }
 
-module.exports = { projectFor, lookup, locationOf, hoverOf, serverHoverFits, sharedHover, suggestions, refineDiagnostics };
+module.exports = { projectFor, lookup, locationOf, hoverOf, serverHoverFits, sharedHover, suggestions, refineDiagnostics, outline };

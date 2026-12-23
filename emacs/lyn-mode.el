@@ -1,4 +1,4 @@
-;;; lyn-mode.el --- Lyn's JSX in 20 backend languages  -*- lexical-binding: t; -*-
+;;; lyn-mode.el --- Lyn's JSX in 23 backend languages  -*- lexical-binding: t; -*-
 
 ;; Author: Lyn <https://lynjsx.com>
 ;; Version: 0.1.0
@@ -16,7 +16,7 @@
 (require 'seq)
 (require 'subr-x)
 
-(defgroup lyn nil "Lyn's JSX in 20 backend languages." :group 'languages :prefix "lyn-")
+(defgroup lyn nil "Lyn's JSX in 23 backend languages." :group 'languages :prefix "lyn-")
 
 (defcustom lyn-indent-offset 4 "Columns for each level." :type 'integer :safe #'integerp)
 (defcustom lyn-commands nil
@@ -187,7 +187,7 @@ when you trust the projects you open.  Lyn PHP needs it, or a line in `lyn-comma
    (unless (string= (lyn--get :var) "")
      `((,(lyn--match (concat "[" (lyn--get :var) "]+[A-Za-z_][A-Za-z0-9_]*")) 0 font-lock-variable-name-face)))
    `((,(lyn--match "@+[A-Za-z_][A-Za-z0-9_.]*") 0 font-lock-preprocessor-face)
-     ("\\(?:@\\|lyn:\\)[A-Za-z]+" 0 (when (nth 4 (save-excursion (syntax-ppss (match-beginning 0)))) 'font-lock-preprocessor-face) t))))
+     ("\\(?:@\\|lyn:\\)[A-Za-z]+" 0 (when (nth 4 (save-excursion (syntax-ppss (match-beginning 0)))) 'font-lock-preprocessor-face) prepend))))
 
 ;;; Indentation: by brackets, open tags, and the line before
 (defun lyn--indent-step (from to)

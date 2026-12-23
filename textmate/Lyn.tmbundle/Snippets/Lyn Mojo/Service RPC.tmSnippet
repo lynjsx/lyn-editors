@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Service RPC</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojoservice</string>
+  <key>content</key>
+  <string>@service(&quot;${1:billing}&quot;)
+@rpc
+def ${2:handle_event}(payload: LynVal) -&gt; LynVal:
+    return lyn_obj([(&quot;ok&quot;, lyn_bool(True))]$0)</string>
+  <key>uuid</key>
+  <string>A275EA35-22ED-4A2D-AAE5-C45504954463</string>
+</dict>
+</plist>

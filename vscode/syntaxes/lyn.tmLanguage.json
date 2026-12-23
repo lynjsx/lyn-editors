@@ -158,7 +158,7 @@
               "name": "punctuation.definition.string.begin.php"
             }
           },
-          "end": "^\\s*\\1(?=;|$)",
+          "end": "^\\s*\\1(?![A-Za-z0-9_])",
           "endCaptures": {
             "0": {
               "name": "punctuation.definition.string.end.php"
@@ -173,7 +173,7 @@
               "name": "punctuation.definition.string.begin.php"
             }
           },
-          "end": "^\\s*\\1(?=;|$)",
+          "end": "^\\s*\\1(?![A-Za-z0-9_])",
           "endCaptures": {
             "0": {
               "name": "punctuation.definition.string.end.php"
@@ -351,6 +351,7 @@
     },
     "jsx": {
       "patterns": [
+        { "match": "^\\s*(<>)(?=\\s+[^\\s<])", "captures": { "1": { "name": "keyword.operator.lyn" } } },
         {
           "include": "#jsx-fragment"
         },
@@ -361,7 +362,7 @@
     },
     "jsx-fragment": {
       "name": "meta.jsx.children.lyn",
-      "begin": "<>",
+      "begin": "(?:(?<=\\breturn\\s|\\belse\\s|\\bthen\\s|\\band\\s|\\bor\\s|\\bdo\\s|\\bin\\s|\\bof\\s|\\byield\\s|\\bbegin\\s|\\bwhen\\s|\\bnot\\s)|(?<![\\w)\\]}\"'])(?<![\\w)\\]}\"']\\s)(?<![\\w)\\]}\"']\\s\\s)(?<![\\w)\\]}\"']\\s\\s\\s)(?<![\\w)\\]}\"']\\s\\s\\s\\s))<>(?![>);,]|\\s*\\))",
       "beginCaptures": {
         "0": {
           "name": "punctuation.definition.tag.begin.lyn"
@@ -521,13 +522,24 @@
         }
       ]
     },
+    "jsx-inside": {
+      "patterns": [{ "include": "#jsx-fragment-inside" }, { "include": "#jsx-element" }]
+    },
+    "jsx-fragment-inside": {
+      "name": "meta.jsx.children.lyn",
+      "begin": "<>",
+      "beginCaptures": { "0": { "name": "punctuation.definition.tag.begin.lyn" } },
+      "end": "</>",
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.lyn" } },
+      "patterns": [{ "include": "#jsx-children" }]
+    },
     "jsx-children": {
       "patterns": [
         {
           "include": "#jsx-evaluated-expr"
         },
         {
-          "include": "#jsx"
+          "include": "#jsx-inside"
         }
       ]
     },

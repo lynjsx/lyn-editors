@@ -217,6 +217,18 @@
       <key>patterns</key>
       <array>
         <dict>
+          <key>match</key>
+          <string>^\s*(&lt;&gt;)(?=\s+[^\s&lt;])</string>
+          <key>captures</key>
+          <dict>
+            <key>1</key>
+            <dict>
+              <key>name</key>
+              <string>keyword.operator.lyncb</string>
+            </dict>
+          </dict>
+        </dict>
+        <dict>
           <key>include</key>
           <string>#jsx-fragment</string>
         </dict>
@@ -239,7 +251,7 @@
       <key>name</key>
       <string>meta.jsx.fragment.lyncb</string>
       <key>begin</key>
-      <string>&lt;&gt;</string>
+      <string>(?:(?&lt;=\breturn\s|\bReturn\s|\bRETURN\s|\belse\s|\bElse\s|\bELSE\s|\bthen\s|\bThen\s|\bTHEN\s|\band\s|\bAnd\s|\bAND\s|\bor\s|\bOr\s|\bOR\s|\bdo\s|\bDo\s|\bDO\s|\bin\s|\bIn\s|\bIN\s|\bof\s|\bOf\s|\bOF\s|\byield\s|\bYield\s|\bYIELD\s|\bbegin\s|\bBegin\s|\bBEGIN\s|\bwhen\s|\bWhen\s|\bWHEN\s|\bnot\s|\bNot\s|\bNOT\s)|(?&lt;![\w)\]}&quot;'])(?&lt;![\w)\]}&quot;']\s)(?&lt;![\w)\]}&quot;']\s\s)(?&lt;![\w)\]}&quot;']\s\s\s)(?&lt;![\w)\]}&quot;']\s\s\s\s))&lt;&gt;(?![&gt;);,]|\s*\))</string>
       <key>beginCaptures</key>
       <dict>
         <key>0</key>
@@ -271,7 +283,7 @@
       <key>name</key>
       <string>meta.tag.component.lyncb</string>
       <key>begin</key>
-      <string>(?&lt;![a-zA-Z0-9_)\]])(&lt;)([A-Z][a-zA-Z0-9_-]*)(?=\s|/?&gt;)</string>
+      <string>(?&lt;![a-zA-Z0-9_)\]&lt;])(&lt;)([A-Z][a-zA-Z0-9_-]*)(?=\s|/?&gt;)</string>
       <key>beginCaptures</key>
       <dict>
         <key>1</key>
@@ -344,7 +356,7 @@
       <key>name</key>
       <string>meta.tag.html.lyncb</string>
       <key>begin</key>
-      <string>(?&lt;![a-zA-Z0-9_)\]])(&lt;)([a-z][a-zA-Z0-9:-]*)(?=\s|/?&gt;)</string>
+      <string>(?&lt;![a-zA-Z0-9_)\]&lt;])(&lt;)([a-z][a-zA-Z0-9:-]*)(?=\s|/?&gt;)</string>
       <key>beginCaptures</key>
       <dict>
         <key>1</key>
@@ -450,13 +462,250 @@
         </dict>
       </array>
     </dict>
+    <key>jsx-inside</key>
+    <dict>
+      <key>patterns</key>
+      <array>
+        <dict>
+          <key>include</key>
+          <string>#jsx-fragment-inside</string>
+        </dict>
+        <dict>
+          <key>include</key>
+          <string>#jsx-component-inside</string>
+        </dict>
+        <dict>
+          <key>include</key>
+          <string>#jsx-void-inside</string>
+        </dict>
+        <dict>
+          <key>include</key>
+          <string>#jsx-html-inside</string>
+        </dict>
+      </array>
+    </dict>
+    <key>jsx-fragment-inside</key>
+    <dict>
+      <key>name</key>
+      <string>meta.jsx.fragment.lyncb</string>
+      <key>begin</key>
+      <string>&lt;&gt;</string>
+      <key>beginCaptures</key>
+      <dict>
+        <key>0</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.begin.lyncb</string>
+        </dict>
+      </dict>
+      <key>end</key>
+      <string>&lt;/&gt;</string>
+      <key>endCaptures</key>
+      <dict>
+        <key>0</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.end.lyncb</string>
+        </dict>
+      </dict>
+      <key>patterns</key>
+      <array>
+        <dict>
+          <key>include</key>
+          <string>#jsx-children</string>
+        </dict>
+      </array>
+    </dict>
+    <key>jsx-component-inside</key>
+    <dict>
+      <key>name</key>
+      <string>meta.tag.component.lyncb</string>
+      <key>begin</key>
+      <string>(&lt;)([A-Z][a-zA-Z0-9_-]*)(?=\s|/?&gt;)</string>
+      <key>beginCaptures</key>
+      <dict>
+        <key>1</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.begin.lyncb</string>
+        </dict>
+        <key>2</key>
+        <dict>
+          <key>name</key>
+          <string>support.class.component.lyncb</string>
+        </dict>
+      </dict>
+      <key>end</key>
+      <string>(/&gt;)|(&lt;/)(\2)\s*(&gt;)</string>
+      <key>endCaptures</key>
+      <dict>
+        <key>1</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.end.lyncb</string>
+        </dict>
+        <key>2</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.begin.lyncb</string>
+        </dict>
+        <key>3</key>
+        <dict>
+          <key>name</key>
+          <string>support.class.component.lyncb</string>
+        </dict>
+        <key>4</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.end.lyncb</string>
+        </dict>
+      </dict>
+      <key>patterns</key>
+      <array>
+        <dict>
+          <key>begin</key>
+          <string>&gt;</string>
+          <key>beginCaptures</key>
+          <dict>
+            <key>0</key>
+            <dict>
+              <key>name</key>
+              <string>punctuation.definition.tag.end.lyncb</string>
+            </dict>
+          </dict>
+          <key>end</key>
+          <string>(?=&lt;/[A-Z][a-zA-Z0-9_-]*\s*&gt;)</string>
+          <key>patterns</key>
+          <array>
+            <dict>
+              <key>include</key>
+              <string>#jsx-children</string>
+            </dict>
+          </array>
+        </dict>
+        <dict>
+          <key>include</key>
+          <string>#jsx-attributes</string>
+        </dict>
+      </array>
+    </dict>
+    <key>jsx-void-inside</key>
+    <dict>
+      <key>name</key>
+      <string>meta.tag.void.html.lyncb</string>
+      <key>begin</key>
+      <string>(&lt;)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\s|/?&gt;)</string>
+      <key>beginCaptures</key>
+      <dict>
+        <key>1</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.begin.lyncb</string>
+        </dict>
+        <key>2</key>
+        <dict>
+          <key>name</key>
+          <string>entity.name.tag.html.lyncb</string>
+        </dict>
+      </dict>
+      <key>end</key>
+      <string>/?&gt;</string>
+      <key>endCaptures</key>
+      <dict>
+        <key>0</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.end.lyncb</string>
+        </dict>
+      </dict>
+      <key>patterns</key>
+      <array>
+        <dict>
+          <key>include</key>
+          <string>#jsx-attributes</string>
+        </dict>
+      </array>
+    </dict>
+    <key>jsx-html-inside</key>
+    <dict>
+      <key>name</key>
+      <string>meta.tag.html.lyncb</string>
+      <key>begin</key>
+      <string>(&lt;)([a-z][a-zA-Z0-9:-]*)(?=\s|/?&gt;)</string>
+      <key>beginCaptures</key>
+      <dict>
+        <key>1</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.begin.lyncb</string>
+        </dict>
+        <key>2</key>
+        <dict>
+          <key>name</key>
+          <string>entity.name.tag.html.lyncb</string>
+        </dict>
+      </dict>
+      <key>end</key>
+      <string>(/&gt;)|(&lt;/)(\2)\s*(&gt;)</string>
+      <key>endCaptures</key>
+      <dict>
+        <key>1</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.end.lyncb</string>
+        </dict>
+        <key>2</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.begin.lyncb</string>
+        </dict>
+        <key>3</key>
+        <dict>
+          <key>name</key>
+          <string>entity.name.tag.html.lyncb</string>
+        </dict>
+        <key>4</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.end.lyncb</string>
+        </dict>
+      </dict>
+      <key>patterns</key>
+      <array>
+        <dict>
+          <key>begin</key>
+          <string>&gt;</string>
+          <key>beginCaptures</key>
+          <dict>
+            <key>0</key>
+            <dict>
+              <key>name</key>
+              <string>punctuation.definition.tag.end.lyncb</string>
+            </dict>
+          </dict>
+          <key>end</key>
+          <string>(?=&lt;/[a-z][a-zA-Z0-9:-]*\s*&gt;)</string>
+          <key>patterns</key>
+          <array>
+            <dict>
+              <key>include</key>
+              <string>#jsx-children</string>
+            </dict>
+          </array>
+        </dict>
+        <dict>
+          <key>include</key>
+          <string>#jsx-attributes</string>
+        </dict>
+      </array>
+    </dict>
     <key>jsx-children</key>
     <dict>
       <key>patterns</key>
       <array>
         <dict>
           <key>include</key>
-          <string>#jsx</string>
+          <string>#jsx-inside</string>
         </dict>
         <dict>
           <key>include</key>
@@ -529,7 +778,7 @@
       <key>name</key>
       <string>meta.tag.void.html.lyncb</string>
       <key>begin</key>
-      <string>(?&lt;![a-zA-Z0-9_)\]])(&lt;)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\s|/?&gt;)</string>
+      <string>(?&lt;![a-zA-Z0-9_)\]&lt;])(&lt;)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\s|/?&gt;)</string>
       <key>beginCaptures</key>
       <dict>
         <key>1</key>

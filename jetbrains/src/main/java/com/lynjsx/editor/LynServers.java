@@ -135,4 +135,10 @@ public final class LynServers {
             super("lynroc");
         }
     }
+
+    public static final class LynMojo extends LynServerFactory {
+        public LynMojo() {
+            super("lynmojo");
+        }
+    }
 }
