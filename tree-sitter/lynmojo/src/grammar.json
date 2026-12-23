@@ -76,15 +76,15 @@
                 },
                 {
                   "type": "STRING",
-                  "value": "fn"
-                },
-                {
-                  "type": "STRING",
                   "value": "struct"
                 },
                 {
                   "type": "STRING",
                   "value": "trait"
+                },
+                {
+                  "type": "STRING",
+                  "value": "enum"
                 }
               ]
             },
