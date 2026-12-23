@@ -237,7 +237,7 @@
             </dict>
           </dict>
           <key>end</key>
-          <string>^\s*\1(?=;|$)</string>
+          <string>^\s*\1(?![A-Za-z0-9_])</string>
           <key>endCaptures</key>
           <dict>
             <key>0</key>
@@ -261,7 +261,7 @@
             </dict>
           </dict>
           <key>end</key>
-          <string>^\s*\1(?=;|$)</string>
+          <string>^\s*\1(?![A-Za-z0-9_])</string>
           <key>endCaptures</key>
           <dict>
             <key>0</key>
@@ -542,6 +542,18 @@
       <key>patterns</key>
       <array>
         <dict>
+          <key>match</key>
+          <string>^\s*(&lt;&gt;)(?=\s+[^\s&lt;])</string>
+          <key>captures</key>
+          <dict>
+            <key>1</key>
+            <dict>
+              <key>name</key>
+              <string>keyword.operator.lyn</string>
+            </dict>
+          </dict>
+        </dict>
+        <dict>
           <key>include</key>
           <string>#jsx-fragment</string>
         </dict>
@@ -556,7 +568,7 @@
       <key>name</key>
       <string>meta.jsx.children.lyn</string>
       <key>begin</key>
-      <string>&lt;&gt;</string>
+      <string>(?:(?&lt;=\breturn\s|\belse\s|\bthen\s|\band\s|\bor\s|\bdo\s|\bin\s|\bof\s|\byield\s|\bbegin\s|\bwhen\s|\bnot\s)|(?&lt;![\w)\]}&quot;'])(?&lt;![\w)\]}&quot;']\s)(?&lt;![\w)\]}&quot;']\s\s)(?&lt;![\w)\]}&quot;']\s\s\s)(?&lt;![\w)\]}&quot;']\s\s\s\s))&lt;&gt;(?![&gt;);,]|\s*\))</string>
       <key>beginCaptures</key>
       <dict>
         <key>0</key>
@@ -803,6 +815,52 @@
         </dict>
       </array>
     </dict>
+    <key>jsx-inside</key>
+    <dict>
+      <key>patterns</key>
+      <array>
+        <dict>
+          <key>include</key>
+          <string>#jsx-fragment-inside</string>
+        </dict>
+        <dict>
+          <key>include</key>
+          <string>#jsx-element</string>
+        </dict>
+      </array>
+    </dict>
+    <key>jsx-fragment-inside</key>
+    <dict>
+      <key>name</key>
+      <string>meta.jsx.children.lyn</string>
+      <key>begin</key>
+      <string>&lt;&gt;</string>
+      <key>beginCaptures</key>
+      <dict>
+        <key>0</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.begin.lyn</string>
+        </dict>
+      </dict>
+      <key>end</key>
+      <string>&lt;/&gt;</string>
+      <key>endCaptures</key>
+      <dict>
+        <key>0</key>
+        <dict>
+          <key>name</key>
+          <string>punctuation.definition.tag.end.lyn</string>
+        </dict>
+      </dict>
+      <key>patterns</key>
+      <array>
+        <dict>
+          <key>include</key>
+          <string>#jsx-children</string>
+        </dict>
+      </array>
+    </dict>
     <key>jsx-children</key>
     <dict>
       <key>patterns</key>
@@ -813,7 +871,7 @@
         </dict>
         <dict>
           <key>include</key>
-          <string>#jsx</string>
+          <string>#jsx-inside</string>
         </dict>
       </array>
     </dict>
