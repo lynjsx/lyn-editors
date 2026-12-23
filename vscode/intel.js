@@ -7,6 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const mojo = require('./mojo');
 
 const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param',
   'source', 'track', 'wbr']);
@@ -264,22 +265,16 @@ const SPECS = {
       /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g,
     ],
   },
-  lynmojo: {
-    exts: ['.lynmojo', '.mojo'], line: ['#'], triple: ['"""', "'''"], body: 'indent', params: 'plain', fstring: true,
-    functions: [/^[ \t]*(?:def|fn)\s+(?<name>[A-Za-z_]\w*)(?:\[[^\]]*\])?\s*\(/gm],
-    classes: [/^[ \t]*(?:struct|trait)\s+(?<name>[A-Z]\w*)/gm],
-    fields: [/^[ \t]+var\s+(?<name>[A-Za-z_]\w*)\s*(?::\s*(?<type>[^=\n]+?))?(?:\s*=|\s*$)/gm],
-    consts: [/^(?:comptime|alias|var)\s+(?<name>[A-Za-z_]\w*)\s*(?::[^=\n]+)?=/gm],
-    vars: [
-      { re: /^[ \t]+(?:var|comptime|alias)\s+(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*(?::\s*(?<type>[^=\n]+?)\s*)?(?:=(?!=)|$)/gm },
-      { re: /^[ \t]+(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*(?::\s*(?<type>[^=\n]+?)\s*)?=(?!=)/gm, first: true },
-      { re: /\bfor\s+\(?(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)?\s+in\b/g },
-      { re: /\b(?:with|except)\b[^\n:]*\bas\s+(?<names>\w+)/g },
+  lynmojo: { // the names inside functions: mojo.js
+    exts: ['.lynmojo', '.mojo'], line: ['#'], triple: ['"""', "'''"], body: 'indent', params: 'plain', tstring: true,
+    functions: [/^[ \t]*def\s+(?<name>[A-Za-z_]\w*)(?<comptime>\[(?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*\])?\s*\(/gmd],
+    classes: [/^[ \t]*(?:struct|trait|enum)\s+(?<name>[A-Za-z_]\w*)/gmd],
+    fields: [
+      /^[ \t]+(?:var|comptime)\s+(?<name>[A-Za-z_]\w*)\s*(?::\s*(?<type>[^=\n]+?))?(?:\s*=|\s*$)/gmd,
+      /^[ \t]+case[ \t]+(?<name>[A-Za-z_]\w*)[ \t]*(?:\(|$)/gmd,
     ],
-    inner: [
-      /\blambda\s+(?<names>[\w\s,*=]+?)\s*:/g,
-      /\bdef\s*\((?<names>[^()]*)\)\s*:/g,
-    ],
+    consts: [/^(?:comptime|var)\s+(?<name>[A-Za-z_]\w*)\s*(?::\s*(?<type>[^=\n]+?))?\s*=/gmd],
+    vars: [], inner: [],
   },
 };
 
@@ -307,7 +302,7 @@ const FRAMEWORK_FILES = {
   lynroc: ['platform', 'src'],
   lynmojo: ['pkg/lyn'],
 };
-const HELPER_FILE = /^(?:LynBase\.(?:cs|java)|helpers\.(?:py|rb|lua)|Helpers\.pm|(?:val|state)\.mojo)$/;
+const HELPER_FILE = /^(?:LynBase\.(?:cs|java)|helpers\.(?:py|rb|lua)|Helpers\.pm)$/;
 
 /** Words of JavaScript that also stand in the browser code some ports allow inside a page. */
 const JS_WORDS = 'async await break case catch class const continue debugger default delete do else export extends false finally for '
@@ -374,8 +369,8 @@ const RESERVED = {
     + `to try type unit until uses var while with xor true false ${JS_WORDS}`,
   lynroc: 'if then else when is as match for in var return crash dbg expect import interface app package platform module exposes '
     + `imports provides requires generates where implements Bool ${JS_WORDS}`,
-  lynmojo: 'False None True alias and as assert async await break class comptime continue def del elif else except finally '
-    + 'fn for from global if import in is lambda mut nonlocal not or owned pass raise raises return struct trait try var while with yield',
+  lynmojo: 'False None True and as assert async await break case class comptime continue def del elif else enum except finally fn '
+    + 'for from global if import in is lambda match nonlocal not or pass raise ref return struct trait try var while with yield',
 };
 const KEYWORDS_OF = Object.fromEntries(Object.entries(RESERVED).map(([id, words]) => [id, new Set(words.split(/\s+/))]));
 for (const w of [...KEYWORDS_OF.lynpa]) KEYWORDS_OF.lynpa.add(w[0].toUpperCase() + w.slice(1)).add(w.toUpperCase());
@@ -402,6 +397,7 @@ function scan(langId, text, byIndent = false) {
   const stack = []; // open elements, outermost first
   let i = 0;
   let depth = 0;
+  let holes = 0; // open { } around the place that is read
 
   const fill = (from, to, kind) => kinds.fill(kind, from, Math.min(to, n));
   const isName = (c) => c !== undefined && /[\w.:-]/.test(c);
@@ -455,7 +451,8 @@ function scan(langId, text, byIndent = false) {
     }
     if (c === "'" && langId === 'lynp' && /\w/.test(text[i - 1] || '')) return false;
     const open = spec.interpolate && (c === '"' || spec.interpolate === '${') ? spec.interpolate
-      : (spec.dollar && c === '"' && /[$@]/.test(text[i - 1] || '')) || (spec.fstring && /(?:^|\W)(?:f|rf|fr)$/i.test(text.slice(Math.max(0, i - 3), i))) ? '{' : '';
+      : (spec.dollar && c === '"' && /[$@]/.test(text[i - 1] || '')) || (spec.fstring && /(?:^|\W)(?:f|rf|fr)$/i.test(text.slice(Math.max(0, i - 3), i)))
+      || (spec.tstring && /(?:^|\W)(?:t|rt|tr)$/i.test(text.slice(Math.max(0, i - 3), i))) ? '{' : '';
     const opening = i;
     kinds[i++] = LITERAL;
     while (i < n) {
@@ -521,6 +518,12 @@ function scan(langId, text, byIndent = false) {
   }
 
   function codeUntilBrace(oneLine = false) {
+    holes++;
+    codeInBraces(oneLine);
+    holes--;
+  }
+
+  function codeInBraces(oneLine) {
     let open = 1;
     while (i < n) {
       const c = text[i];
@@ -565,7 +568,7 @@ function scan(langId, text, byIndent = false) {
     while (i < n) { // children
       const c = text[i];
       if (c === '{') { i++; codeUntilBrace(); continue; }
-      if (c === '}') return giveUp();
+      if (c === '}' && (langId !== 'lynmojo' || holes)) return giveUp(); // Lyn Mojo takes a } as text, unless a { is open around the markup
       if (c !== '<') { kinds[i++] = TEXT; continue; }
       if (text.startsWith('<!--', i)) {
         const end = text.indexOf('-->', i);
@@ -611,13 +614,14 @@ function scan(langId, text, byIndent = false) {
     code += text.slice(from, j) + (j < n ? ' ' : '');
     from = j + 1;
   }
+  if (langId === 'lynmojo') stray.push(...mojo.tagsInCode(code));
   return { kinds, code, tags, unclosed, stray };
 }
 
 /**
  * The tags to blame for markup that doesn't nest: elements that were never closed, and closing tags that close
  * nothing. When several elements share a name, indentation decides which one lacks its end.
- * @returns {Array<{name: string, start: number, end: number, kind: 'unclosed'|'stray'|'unfinished'}>}
+ * @returns {Array<{name: string, start: number, end: number, kind: 'unclosed'|'stray'|'unfinished'|'outside'}>}
  */
 function tagProblems(langId, text) {
   let res = scan(langId, text);
@@ -626,7 +630,7 @@ function tagProblems(langId, text) {
   if (aligned.unclosed.length + aligned.stray.length > 0) res = aligned;
   return [
     ...res.unclosed.map((t) => ({ name: t.name, start: t.start, end: t.unfinished ? t.nameEnd : t.end, kind: t.unfinished ? 'unfinished' : 'unclosed' })),
-    ...res.stray.map((t) => ({ name: t.name, start: t.start, end: t.end, kind: 'stray' })),
+    ...res.stray.map((t) => ({ name: t.name, start: t.start, end: t.end, kind: t.outside ? 'outside' : 'stray' })),
   ].sort((a, b) => a.start - b.start);
 }
 
@@ -696,7 +700,7 @@ function bodyEnd(spec, text, code, declStart, after) {
 
 /** The comment right above a declaration (attributes and decorators may stand between), or a Python docstring. */
 function docAbove(spec, lines, line, langId) {
-  if (langId === 'lynpy' || langId === 'lynmojo') {
+  if (langId === 'lynpy') {
     for (let i = line; i < Math.min(lines.length, line + 12); i++) {
       const m = /^\s*(?:"""|''')(.*)/.exec(lines[i]);
       if (m) return m[1].replace(/(?:"""|''')\s*$/, '').trim();
@@ -766,7 +770,7 @@ function parseParams(style, list, offset, keywords = keywordsOf('')) {
         : style === 'go' ? /^\s*(?<name>[A-Za-z_]\w*)(?:\s+(?<type>\S.*))?$/s.exec(part)
           : style === 'swift' ? /^\s*(?:(?:_|[A-Za-z_]\w*)\s+)?(?<name>[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=]+))?/.exec(part)
             : style === 'cobol' ? /^\s*(?<name>[A-Za-z][A-Za-z0-9-]*)/.exec(part)
-              : /^[\s*&]*(?:(?:comptime|mut|out|read|owned|ref|var)\s+)?(?<name>[$@%]?[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\\]+))?/.exec(part);
+              : /^[\s*&]*(?:(?:comptime|mut|ref)\s+)?(?<name>[$@%]?[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\\]+))?/.exec(part);
     if (m) {
       const name = m.groups.name;
       const searchFrom = style === 'typed' || style === 'php' ? (m.groups.type || '').length
@@ -864,7 +868,7 @@ function indexText(langId, text, file = '') {
     symbols.push(Object.assign({ file, line, col: s.start - lineStarts[line], type: '', owner: '' }, s));
     return symbols[symbols.length - 1];
   };
-  const groupStart = (m, name) => m.index + m[0].lastIndexOf(m.groups[name]);
+  const groupStart = (m, name) => (m.indices ? m.indices.groups[name][0] : m.index + m[0].lastIndexOf(m.groups[name]));
 
   const classes = [];
   for (const re of spec.classes || []) {
@@ -873,6 +877,9 @@ function indexText(langId, text, file = '') {
       const decl = m.index + m[0].length - m[0].trimStart().length;
       classes.push(add({ name: m.groups.name, kind: 'class', start, decl, to: langId === 'lynp' ? text.length : bodyEnd(spec, text, code, decl, m.index + m[0].length) }));
     }
+  }
+  if (langId === 'lynmojo') {
+    for (const c of classes) c.doc = mojo.docstring(text, c.start + /^[^\n]*/.exec(code.slice(c.start))[0].trimEnd().length) || docAbove(spec, lines, c.line, langId);
   }
   if (langId === 'lynp') classes.forEach((c, k) => { if (classes[k + 1]) c.to = classes[k + 1].decl; });
   const ownerAt = (at) => {
@@ -899,7 +906,8 @@ function indexText(langId, text, file = '') {
           const end = matchClose(code, paren, '(', ')');
           if (end > 0) {
             paramText = text.slice(paren + 1, end).replace(/\s+/g, ' ').trim();
-            params = parseParams(spec.params, code.slice(paren + 1, end), paren + 1, KEYWORDS);
+            params = langId === 'lynmojo' ? mojo.parameters(code.slice(paren + 1, end), paren + 1)
+              : parseParams(spec.params, code.slice(paren + 1, end), paren + 1, KEYWORDS);
             after = end + 1;
           }
         }
@@ -913,8 +921,7 @@ function indexText(langId, text, file = '') {
       else if (langId === 'lynpy' || langId === 'lynmojo') sigEnd = Math.max(after, code.indexOf(':', after));
       const start = langId === 'lynroc' ? decl : groupStart(m, 'name');
       const erlComp = langId === 'lyne' && /(?:^|\n)-(?:component|page)\b[^\n]*\n\s*$/.test(text.slice(0, decl));
-      const mojoComp = langId === 'lynmojo' && /(?:^|\n)[ \t]*@(?:component|page|layout|not_found)\b[^\n]*(?:\n[ \t]*@[^\n]*)*\n[ \t]*$/.test(text.slice(0, decl));
-      const component = (/^[A-Z]/.test(m.groups.name) || erlComp || mojoComp) && (langId !== 'lyng' || /\blyn\.Node\b/.test(text.slice(after, sigEnd)) || (lynDotImport(text) && /(?:^|\))\s*Node\s*$/.test(text.slice(after, sigEnd))))
+      const component = (/^[A-Z]/.test(m.groups.name) || erlComp) && (langId !== 'lyng' || /\blyn\.Node\b/.test(text.slice(after, sigEnd)) || (lynDotImport(text) && /(?:^|\))\s*Node\s*$/.test(text.slice(after, sigEnd))))
         && path.extname(file || `x${spec.exts[0]}`) === spec.exts[0];
       const fn = add({
         name: m.groups.name, kind: component ? 'component' : 'function', start, decl, bodyFrom: after, to,
@@ -922,6 +929,14 @@ function indexText(langId, text, file = '') {
         signature: text.slice(decl, sigEnd).replace(/\s+/g, ' ').trim(), doc: docAbove(spec, lines, lineAt(decl), langId),
       });
       functions.push(fn);
+      if (langId === 'lynmojo') {
+        const above = mojo.decorators(lines, lineAt(decl));
+        const page = above.some((d) => /^(?:component|page|layout|not_found)$/.test(d)) && path.extname(file || '.lynmojo') === '.lynmojo';
+        Object.assign(fn, { kind: page ? 'component' : 'function', tag: page ? mojo.tagName(fn.name) : '', reusable: above.includes('component') });
+        fn.signature = fn.signature.replace(/([(\[]) /g, '$1').replace(/,? ([)\]])/g, '$1');
+        fn.doc = mojo.docstring(text, sigEnd) || fn.doc;
+        if (m.groups.comptime) params.push(...mojo.parameters(m.groups.comptime.slice(1, -1), m.indices.groups.comptime[0] + 1));
+      }
       for (const p of params) add({ name: p.name, kind: 'parameter', type: p.type, start: p.start, from: decl, to });
     }
   }
@@ -992,8 +1007,9 @@ function indexText(langId, text, file = '') {
       for (const s of symbols.slice(before)) s.kind = 'lambda';
     }
   }
+  if (langId === 'lynmojo') for (const n of mojo.localNames(code, text, functions)) add(n);
   const pkg = langId === 'lyng' ? (/^package\s+(\w+)/m.exec(code) || [])[1] || '' : '';
-  return { symbols, scan: scanned, text, pkg, file, lines };
+  return { langId, symbols, scan: scanned, text, pkg, file, lines, module: langId === 'lynmojo' ? mojo.moduleOf(file) : '' };
 }
 
 const SKIP_DIRS = new Set(['node_modules', 'vendor', 'bin', 'obj', 'target', 'build', 'dist', 'public', 'storage', 'cache',
@@ -1089,7 +1105,8 @@ function qualifierBefore(langId, code, at) {
   const m = langId === 'lynp' || langId === 'lyn'
     ? /(\$?[A-Za-z_\\][\w\\]*(?:::\w+)*)\s*(?:->|::)$/.exec(before)
     : langId === 'lynr' ? /([A-Za-z_][\w:]*)\s*&?\.$|([A-Z]\w*)::$/.exec(before)
-      : /(\w+)\s*[?!]?[.:]$/.exec(before);
+      : langId === 'lynmojo' ? /(\w+)\s*\.$/.exec(before)
+        : /(\w+)\s*[?!]?[.:]$/.exec(before);
   if (m) return m[1] || m[2];
   return /(?:->|::|[^\s.]\s*\??\.)$/.test(before) && !/\d\.$/.test(before) ? '' : null; // '': the result of an expression
 }
@@ -1121,10 +1138,6 @@ function membersOf(project, doc, qualifier, at, open) {
     const pkg = files.filter((f) => f.pkg === qualifier && f !== doc).flatMap((f) => f.symbols.filter((s) => /^[A-Z]/.test(s.name) && !s.owner && s.kind !== 'parameter' && s.from === undefined));
     if (pkg.length) return pkg;
   }
-  if (langId === 'lynmojo' && !findLocal(doc, qualifier, at)) {
-    const mod = files.find((f) => path.basename(f.file, '.mojo') === qualifier);
-    if (mod) return mod.symbols.filter((s) => (isMember(s) || s.kind === 'class') && !s.owner && s.from === undefined);
-  }
   const bound = langId === 'lynl' ? new RegExp(String.raw`\blocal\s+${qualifier}\s*=\s*require\s*\(?\s*["']([\w./-]+)["']`).exec(doc.text)
     : langId === 'lynz' ? new RegExp(String.raw`\bconst\s+${qualifier}\s*=\s*@import\("([\w./-]+)"\)`).exec(doc.text) : null;
   if (bound) {
@@ -1150,6 +1163,7 @@ function membersOf(project, doc, qualifier, at, open) {
 
 /** The declaration of a local name visible at `at`: the closest one above, else the first one in scope. */
 function findLocal(doc, name, at) {
+  if (doc.langId === 'lynmojo') return mojo.findLocal(doc, name, at);
   const seen = doc.symbols.filter((s) => s.from !== undefined && s.name === name && s.from <= at && at <= s.to);
   const above = seen.filter((s) => s.start <= at);
   return above.sort((a, b) => b.start - a.start)[0] || seen[0] || null;
@@ -1197,6 +1211,10 @@ function resolveAt(project, file, text, at, others = new Map()) {
   const word = wordAt(langId, doc, at);
   if (!word) return null;
   const hit = (symbol, framework = false) => (symbol ? { symbol, word, framework } : null);
+  if (langId === 'lynmojo') {
+    const symbol = mojo.resolve(mojo.context(project, doc, open), word);
+    return hit(symbol, !!symbol && project.frameworkFiles().some((f) => f.file === symbol.file));
+  }
   if (word.tag) {
     if (!/^[A-Z]/.test(word.name) && !/\.$/.test(text.slice(0, word.start))) return null;
     const comps = project.all(open).flatMap((f) => f.symbols.filter((s) => s.kind === 'component' && s.name === word.name));
@@ -1239,7 +1257,7 @@ function resolveAt(project, file, text, at, others = new Map()) {
   }
   for (const f of project.frameworkFiles()) {
     if (!HELPER_FILE.test(path.basename(f.file)) && langId !== 'lyng') continue;
-    const s = f.symbols.find((x) => x.name === word.name && x.kind !== 'parameter' && x.from === undefined && (langId !== 'lynmojo' || !x.owner));
+    const s = f.symbols.find((x) => x.name === word.name && x.kind !== 'parameter' && x.from === undefined);
     if (s && langId !== 'lyng') return hit(s, true);
     if (s && f.pkg === 'lyn' && !s.owner && /^[A-Z]/.test(s.name) && lynDotImport(text)) return hit(s, true);
   }
@@ -1272,7 +1290,8 @@ function completeAt(project, file, text, at, others = new Map()) {
       const t = doc.scan.tags.filter((x) => x.start < from - 2 && x.end > x.nameEnd - 1 && (x.close === undefined || x.close >= from - 2) && !VOID_TAGS.has(x.name) && text.slice(x.end - 2, x.end) !== '/>').pop();
       return reply('tag', t ? [{ name: t.name, kind: 'html' }] : []);
     }
-    const comps = project.all(open).flatMap((f) => f.symbols.filter((s) => s.kind === 'component'));
+    const comps = langId === 'lynmojo' ? mojo.tags(mojo.context(project, doc, open))
+      : project.all(open).flatMap((f) => f.symbols.filter((s) => s.kind === 'component'));
     if (langId === 'lyng') comps.sort((a, b) => (path.dirname(b.file) === path.dirname(file)) - (path.dirname(a.file) === path.dirname(file)));
     return reply('tag', [...comps, ...HTML_TAGS.map((name) => ({ name, kind: 'html' }))]);
   }
@@ -1282,11 +1301,20 @@ function completeAt(project, file, text, at, others = new Map()) {
     const tag = doc.scan.tags.filter((t) => t.start < from && from <= t.end).pop();
     if (!tag || !/\s$/.test(before)) return reply('none', []);
     if (!/^[A-Z]/.test(lastPart(tag.name))) return reply('attributes', []);
+    if (langId === 'lynmojo') return reply('props', mojo.propsOf(mojo.context(project, doc, open), tag.name));
     const comp = pickComponent(project.all(open).flatMap((f) => f.symbols).filter((s) => s.kind === 'component' && s.name === lastPart(tag.name)), file);
     const params = comp ? parseParams(SPECS[langId].params, comp.params, 0, keywordsOf(langId)) : [];
     return reply('props', params.filter((p) => !/^\$?children$/i.test(p.name)).map((p) => ({ name: p.name.replace(/^\$/, ''), kind: 'prop', type: p.type })));
   }
-  if (kind === TEXT || (kind === LITERAL && !sigil)) return reply('none', []);
+  const inTemplate = langId === 'lynmojo' && from < at && text[from - 1] === '{' && kinds[from] === CODE; // t"{name}"
+  if (kind === TEXT || (kind === LITERAL && !sigil && !inTemplate)) return reply('none', []);
+
+  if (langId === 'lynmojo') {
+    const ctx = mojo.context(project, doc, open);
+    const dot = mojo.dotBefore(text, from);
+    if (dot < 0) return reply('code', mojo.names(ctx, at, from));
+    return reply('member', mojo.membersBefore(ctx, dot).filter((s) => !s.name.startsWith('__')), { qualifier: qualifierBefore(langId, text, from) || '' });
+  }
 
   const nameFrom = from - sigil.length;
   const qualifier = sigil ? null : qualifierBefore(langId, text, from);
@@ -1300,7 +1328,7 @@ function completeAt(project, file, text, at, others = new Map()) {
   const elsewhere = project.all(open).filter((f) => f !== doc).flatMap((f) => f.symbols.filter((s) => s.from === undefined
     && (s.kind === 'class' || (!s.owner && s.kind !== 'field' && (langId !== 'lyng' || path.dirname(f.file) === path.dirname(file))))));
   const helpers = project.frameworkFiles().filter((f) => HELPER_FILE.test(path.basename(f.file)))
-    .flatMap((f) => f.symbols.filter((s) => s.kind === 'function' && !s.name.startsWith('_') && !/\bprivate\b/.test(s.signature) && (langId !== 'lynmojo' || !s.owner)));
+    .flatMap((f) => f.symbols.filter((s) => s.kind === 'function' && !s.name.startsWith('_') && !/\bprivate\b/.test(s.signature)));
   if (langId === 'lyng' && lynDotImport(text)) {
     helpers.push(...project.frameworkFiles().filter((f) => f.pkg === 'lyn')
       .flatMap((f) => f.symbols.filter((s) => /^[A-Z]/.test(s.name) && !s.owner && s.from === undefined && s.kind !== 'parameter')));
@@ -1320,8 +1348,10 @@ function qualifierAt(project, file, text, at) {
 /** One line of code that shows a symbol: a function's signature, or the line that declares a variable. */
 function describe(index, s) {
   if (s.signature) return s.signature;
+  if (index && index.langId === 'lynmojo' && s.type && (s.kind === 'parameter' || s.kind === 'lambda')) return `${s.name}: ${s.type}`;
   const line = index ? index.lines[s.line].trim().replace(/\s*[{(]\s*$/, '') : '';
   if (s.kind === 'parameter' || s.kind === 'lambda') return s.type ? `${s.type} ${s.name}` : s.name;
+  if (index && index.langId === 'lynmojo' && s.kind === 'class') return line.replace(/\s*:.*$/, '');
   return line.length > 160 ? `${line.slice(0, 157)}...` : line || s.name;
 }
 

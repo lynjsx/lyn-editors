@@ -14,6 +14,8 @@ const {
   isLynLanguage,
   findProjectRootPath,
   resolveLanguageCli,
+  commandExists,
+  missingCommand,
   extractSymbolsFallback,
   LspBridge,
 } = require('./multilang');
@@ -95,6 +97,10 @@ async function ensureLspClient(langId, docUri) {
     client = new LspBridge(cli, rootDir ? vscode.Uri.file(rootDir).toString() : null, {
       onDiagnostics: applyLspDiagnostics,
       onLog: (msg) => { if (output) output.append(msg); },
+      onHang: () => {
+        for (const doc of vscode.workspace.textDocuments) if (doc.languageId === langId) diagnostics.set(doc.uri, intel.refineDiagnostics(doc, [], false));
+      },
+      answersWithin: LANGUAGES[langId].answersWithin,
     });
     lspClients.set(key, client);
   }
@@ -121,7 +127,7 @@ function runMultiCli(langId, args, docUri, cwdOverride) {
     let stderr = '';
     child.stdout.on('data', (d) => { stdout += d.toString(); });
     child.stderr.on('data', (d) => { stderr += d.toString(); });
-    child.on('error', (err) => resolve({ code: 1, stdout, stderr: `Failed to execute ${cli.cmd}: ${err.message}` }));
+    child.on('error', (err) => resolve({ code: 1, stdout, stderr: err.code === 'ENOENT' && !commandExists(cli) ? missingCommand(langId, cli) : `Failed to execute ${cli.cmd}: ${err.message}` }));
     child.on('close', (code) => resolve({ code: code || 0, stdout, stderr }));
   });
 }
@@ -746,6 +752,7 @@ function activate(context) {
         const subcmd = spec.buildArgs || ['build', '.'];
         const cmdStr = [cli.cmd, ...cli.prefixArgs, ...subcmd].map((s) => (/\s/.test(s) ? `"${s}"` : s)).join(' ');
         term.sendText(cmdStr);
+        if (!commandExists(cli)) vscode.window.showErrorMessage(missingCommand(langId, cli));
         return;
       }
       const root = findLynRoot(editor.document.uri);
@@ -797,6 +804,10 @@ function activate(context) {
           .map((s) => (/\s/.test(s) ? `"${s}"` : s))
           .join(' ');
         term.sendText(cmdStr);
+        if (!commandExists(cli)) {
+          vscode.window.showErrorMessage(missingCommand(langId, cli));
+          return;
+        }
         const url = browseUrl(host, port);
         const choice = await vscode.window.showInformationMessage(`${spec.name} dev server starting on ${url}.`, 'Open in Browser', 'Open Studio', 'Open Admin');
         if (choice === 'Open in Browser') vscode.env.openExternal(vscode.Uri.parse(url));
@@ -1152,6 +1163,7 @@ function activate(context) {
         const project = indexFor(doc);
         const hit = intel.lookup(project, doc, pos);
         if (hit && !hit.framework) return intel.hoverOf(project, doc, hit);
+        if (doc.languageId === 'lynmojo') return intel.sharedHover(project, doc, pos) || (hit ? intel.hoverOf(project, doc, hit) : null); // its server says the same about every word
         const client = await ensureLspClient(doc.languageId, doc.uri);
         if (client) {
           const res = await client.request('textDocument/hover', {
@@ -1176,6 +1188,7 @@ function activate(context) {
   context.subscriptions.push(
     vscode.languages.registerDocumentSymbolProvider(multiSelector, {
       async provideDocumentSymbols(doc) {
+        if (doc.languageId === 'lynmojo') return intel.outline(indexFor(doc), doc);
         const client = await ensureLspClient(doc.languageId, doc.uri);
         if (client) {
           const res = await client.request('textDocument/documentSymbol', {

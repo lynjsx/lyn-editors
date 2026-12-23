@@ -24,8 +24,13 @@
     ["<", ">"]
   ],
   "indentationRules": {
-    "increaseIndentPattern": "^.*(\\{[^}]*|\\([^)]*|\\[[^\\]]*|:\\s*$|<([A-Za-z][A-Za-z0-9_.-]*)\\b[^>]*[^/]>)$",
-    "decreaseIndentPattern": "^\\s*(\\}|\\)|\\]|elif\\b|else\\s*:|except\\b|finally\\s*:|</[A-Za-z][A-Za-z0-9_.-]*>)"
+    "increaseIndentPattern": "^.*(\\{[^}]*|\\([^)]*|\\[[^\\]]*|:\\s*$|<(?!(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\\b)[A-Za-z][A-Za-z0-9_.:-]*(\\s[^>]*[^/>])?>|<>)$|^\\s*\\}?>$",
+    "decreaseIndentPattern": "^\\s*(\\}|\\)|\\]|elif\\b|else\\s*:|except\\b|finally\\s*:|</([A-Za-z][A-Za-z0-9_.:-]*)?>)"
   },
+  "onEnterRules": [
+    { "beforeText": ":\\s*$", "afterText": "^\\s*[}\\])]", "action": { "indent": "indentOutdent" } },
+    { "beforeText": "<(?!(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\\b)([A-Za-z][A-Za-z0-9_.:-]*)?(\\s[^<]*[^/<])?>$", "afterText": "^</([A-Za-z][A-Za-z0-9_.:-]*)?>", "action": { "indent": "indentOutdent" } }
+  ],
+  "folding": { "offSide": true },
   "wordPattern": "([a-zA-Z_][a-zA-Z0-9_]*)"
 }

@@ -11,7 +11,7 @@ import java.util.List;
 
 public class LynPluginTest extends BasePlatformTestCase {
     public void testEveryLanguageIsHighlighted() {
-        assertEquals(20, LynLanguage.ALL.size());
+        assertEquals(23, LynLanguage.ALL.size());
         for (LynLanguage l : LynLanguage.ALL) {
             var file = myFixture.configureByText("page." + l.extension(), "<section class=\"card\"><TicketCard title=\"Opera\" onClick={add} /></section>\n");
             assertEquals(l.name(), "textmate", file.getFileType().getName().toLowerCase());

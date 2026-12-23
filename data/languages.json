@@ -1,5 +1,5 @@
 {
-  "from": "vscode 0.9.9",
+  "from": "vscode 0.9.10",
   "languages": [
     {
       "id": "lyn",
@@ -3463,9 +3463,9 @@
       ],
       "define": [
         "def",
-        "fn",
         "struct",
-        "trait"
+        "trait",
+        "enum"
       ],
       "markers": [
         "Makefile",
@@ -3474,7 +3474,6 @@
       ],
       "words": {
         "keyword": [
-          "alias",
           "and",
           "as",
           "assert",
@@ -3490,13 +3489,14 @@
           "del",
           "elif",
           "else",
+          "enum",
           "except",
           "finally",
-          "fn",
           "for",
           "from",
           "global",
           "if",
+          "imm",
           "import",
           "in",
           "is",
@@ -3507,17 +3507,16 @@
           "not",
           "or",
           "out",
-          "owned",
           "pass",
           "raise",
           "raises",
-          "read",
           "ref",
           "return",
           "struct",
           "trait",
           "try",
           "var",
+          "where",
           "while",
           "with",
           "yield"

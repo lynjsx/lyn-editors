@@ -34,9 +34,9 @@ async function test(name, fn) {
 console.log('=== Lyn Unified 23-Language VS Code Extension Verification ===');
 
 // 1. package.json manifest & all referenced files
-await test('package.json v0.9.9 registers all 23 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
+await test('package.json v0.9.10 registers all 23 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(extDir, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.9.9');
+  assert.equal(pkg.version, '0.9.10');
 
   const lynLangs = pkg.contributes.languages.filter((l) => EXPECTED_LANGS.includes(l.id));
   assert.deepEqual(lynLangs.map((l) => l.id), EXPECTED_LANGS);
@@ -177,6 +177,120 @@ await test('resolveLanguageCli auto-discovers CLI binaries & extracts symbols ac
     const problems = intel.tagProblems(langId, text);
     assert.deepEqual(problems, [], `False-positive tagProblems on real sample ${fp}: ${JSON.stringify(problems)}`);
   }
+});
+
+// 4b. What is Mojo's own in Lyn Mojo's files
+const read = (...parts) => JSON.parse(fs.readFileSync(path.join(extDir, ...parts), 'utf8'));
+
+/** The rule of a grammar that starts first on a line, looked for in one of its lists: [its place, the text, its scopes]. */
+function firstRule(grammar, list, line, from = 0) {
+  let best = null;
+  const visit = (rule, depth) => {
+    if (rule.include) { const next = grammar.repository[rule.include.slice(1)]; if (next && depth < 9) visit(next, depth + 1); return; }
+    const source = rule.match || rule.begin;
+    if (!source) { for (const r of rule.patterns || []) visit(r, depth + 1); return; }
+    const re = new RegExp(source, 'g');
+    re.lastIndex = from;
+    const m = re.exec(line);
+    if (m && (!best || m.index < best[0])) best = [m.index, m[0], rule.name || Object.values(rule.captures || {}).map((c) => c.name).join(' ')];
+  };
+  for (const r of grammar.repository[list].patterns) visit(r, 0);
+  return best || [-1, '', ''];
+}
+
+await test('Lyn Mojo: colors for the words, strings and tags of Mojo 1.3.0', () => {
+  const g = read('syntaxes', 'lynmojo.tmLanguage.json');
+  const scope = (list, line, from) => firstRule(g, list, line, from)[2];
+  // A tag may touch the text before it; in code a < behind a name is "less than"
+  assert.match(scope('jsx-children', 'Total<strong>5</strong>'), /meta\.tag/);
+  assert.match(scope('jsx-children', 'first line<br/>'), /meta\.tag/);
+  const rules = JSON.stringify(g.repository['less-than']);
+  assert.match(rules, /comparison/);
+  const less = new RegExp(g.repository['less-than'].match);
+  for (const code of ['a <b and b> c', 'a<b', 'xs[0]<b', 'a << b']) assert.ok(less.test(code), code);
+  for (const code of ['return <b>x</b>', '(<b>x</b>)', 'x if y else <b>x</b>']) assert.notEqual((less.exec(code) || {}).index, code.indexOf('<'), code);
+  // Words
+  const word = (line) => { const [, text, name] = firstRule(g, 'mojo-keywords', line); return /^keyword/.test(name) ? text : ''; };
+  assert.deepEqual(['enum', 'match', 'where', 'ref'].map((w) => word(`${w} x`)), ['enum', 'match', 'where', 'ref']);
+  assert.equal(word('imm label'), 'imm');
+  for (const plain of ['fn ', 'alias ', 'owned ', 'read(', 'out = 1', 'x.match(', 'x.global']) assert.equal(word(plain), '', plain);
+  // Strings: t"{name}" holds code, and there is no f"" and no b""
+  assert.match(scope('mojo-strings', 't"{x}"'), /interpolated/);
+  assert.equal(firstRule(g, 'mojo-strings', 'f"{x}"')[0], 1);
+  const define = JSON.parse(fs.readFileSync(path.join(extDir, '..', 'data', 'hosts.json'), 'utf8')).lynmojo.define;
+  assert.deepEqual(define, ['def', 'struct', 'trait', 'enum']);
+});
+
+await test('Lyn Mojo: indentation after a tag and a handler, and folding', () => {
+  const conf = read('language-configurations', 'lynmojo.json');
+  const deeper = new RegExp(conf.indentationRules.increaseIndentPattern);
+  const back = new RegExp(conf.indentationRules.decreaseIndentPattern);
+  for (const line of ['    <section>', '<ul class="a">', '<>', 'def f():', 'onClick={def():', '    }>', '    return (']) assert.ok(deeper.test(line), line);
+  for (const line of ['<br>', '<input type="text">', '<Card />', '<p>x</p>', 'var x = 1']) assert.ok(!deeper.test(line), line);
+  for (const line of ['</section>', '  </>', '  }', 'else:']) assert.ok(back.test(line), line);
+  const between = (before, after) => conf.onEnterRules.some((r) => new RegExp(r.beforeText).test(before) && new RegExp(r.afterText).test(after));
+  assert.ok(between('<section>', '</section>') && between('onClick={def():', '}>') && !between('<br>', 'text'));
+  assert.equal(conf.folding.offSide, true);
+});
+
+await test('Lyn Mojo: a page made with the snippet is a page of its own, and keeps its title', () => {
+  const snippets = read('snippets', 'lynmojo.json');
+  assert.ok(snippets.Page.body.includes('def ${2:items}(props: LynVal) -> String:')); // `index` is the home page
+  assert.ok(!/page\.title/.test(snippets.Layout.body.join('\n'))); // a layout runs last, so its title would win
+});
+
+await test('Lyn Mojo: Build builds, and functions with brackets in their parameters are listed', () => {
+  assert.deepEqual(multilang.LANGUAGES.lynmojo.buildArgs, ['build', '.']);
+  const names = multilang.extractSymbolsFallback('lynmojo', '@component\ndef card[n: List[Int]](props: LynVal, at: Tuple[Int, Int] = (1, 2)) -> String:\n    pass\n\ndef go():\n    pass\n');
+  assert.deepEqual(names.map((s) => [s.name, s.line, s.isComponent]), [['card', 1, true], ['go', 4, false]]);
+});
+
+await test('a missing command is named, with the setting that can name it', () => {
+  const cli = multilang.resolveLanguageCli('lynmojo', path.join(path.parse(extDir).root, 'nowhere', 'a.lynmojo'), [], { 'mojo.binPath': '/nowhere/lynmojo' });
+  assert.equal(multilang.commandExists(cli), false);
+  assert.equal(multilang.missingCommand('lynmojo', cli), "Can't find the lynmojo command. Put it on the PATH or name it in lyn.mojo.binPath.");
+  assert.equal(multilang.commandExists({ cmd: process.execPath, foundOnDisk: false }), true);
+  assert.equal(multilang.commandExists({ cmd: 'no-such-program-here', foundOnDisk: false }), false);
+});
+
+await test('a server that never answers a change is stopped, and after the third time not started again', async () => {
+  const server = "let b='';process.stdin.on('data',(d)=>{b+=d;const m=/\\r\\n\\r\\n(\\{.*?\"method\":\"initialize\".*)/s.exec(b);if(m){b='';const r='{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{}}}';process.stdout.write('Content-Length: '+r.length+'\\r\\n\\r\\n'+r);}});";
+  let hangs = 0;
+  let stopped = () => {};
+  const bridge = new multilang.LspBridge({ cmd: process.execPath, prefixArgs: ['-e', server, '--'], cwd: extDir }, null, { answersWithin: 60, onHang: () => { hangs++; stopped(); } });
+  for (let i = 1; i <= 3; i++) {
+    bridge.nextId = 1;
+    assert.equal(await bridge.start(), true, `start ${i}`);
+    const { proc } = bridge;
+    const gone = new Promise((resolve, reject) => {
+      const late = setTimeout(() => { proc.kill(); reject(new Error('the server was not stopped')); }, 3000);
+      proc.on('exit', () => { clearTimeout(late); resolve(); });
+    });
+    bridge.notify('textDocument/didChange', { textDocument: { uri: 'file:///a.lynmojo' }, contentChanges: [{ text: '<' }] });
+    await gone;
+    await new Promise((resolve) => { setTimeout(resolve, 20); });
+  }
+  assert.equal(hangs, 3);
+  assert.equal(await bridge.start(), false);
+  assert.ok(multilang.LANGUAGES.lynmojo.answersWithin > 0);
+});
+
+await test('Lyn Mojo: errors are shown once, and the markup is checked when its server finds nothing', () => {
+  const Module = require('node:module');
+  class Position { constructor(line, character) { this.line = line; this.character = character; } isAfter(o) { return this.line > o.line || (this.line === o.line && this.character > o.character); } }
+  class Range { constructor(start, end) { this.start = start; this.end = end; } }
+  const fake = { Position, Range, DiagnosticSeverity: { Error: 0 }, Diagnostic: class { constructor(range, message, severity) { Object.assign(this, { range, message, severity }); } } };
+  const origLoad = Module._load;
+  Module._load = function (req) { return req === 'vscode' ? fake : origLoad.apply(this, arguments); };
+  let codeIntel;
+  try { codeIntel = require(path.join(extDir, 'code-intel.js')); } finally { Module._load = origLoad; delete require.cache[path.join(extDir, 'code-intel.js')]; }
+  const docOf = (text) => ({ languageId: 'lynmojo', getText: () => text, lineCount: text.split('\n').length, lineAt: (l) => ({ text: text.split('\n')[l] }),
+    positionAt: (at) => new Position(text.slice(0, at).split('\n').length - 1, at - text.lastIndexOf('\n', at - 1) - 1) });
+  const doubled = docOf('def index() -> String:\n    return <main>x</main></main>\n');
+  assert.deepEqual(codeIntel.refineDiagnostics(doubled, []).map((d) => [d.message, d.range.start.line]), [['</main> closes nothing: no <main> is open here.', 1]]);
+  const right = docOf('def index() -> String:\n    return <main>x</main>\n');
+  const error = () => new fake.Diagnostic(new Range(new Position(1, 0), new Position(1, 80)), 'Expected attribute value', 0);
+  assert.equal(codeIntel.refineDiagnostics(right, [error(), error()]).length, 1);
 });
 
 // 5. Live LSP 3.17 stdio handshake test via LspBridge across all 17 stdio LSP servers (and graceful fallback for lyngl)

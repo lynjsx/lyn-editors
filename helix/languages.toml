@@ -1,5 +1,5 @@
 # Made by scripts/build.mjs
-# Lyn's 20 languages for Helix. Merge it into ~/.config/helix/languages.toml, see README.md.
+# Lyn's 23 languages for Helix. Merge it into ~/.config/helix/languages.toml, see README.md.
 
 [language-server.lyn-lsp]
 command = "php"

@@ -10,7 +10,7 @@
   <string>mojopage</string>
   <key>content</key>
   <string>@page(&quot;/${1:items}&quot;)
-def ${2:index}(props: LynVal) -&gt; String:
+def ${2:items}(props: LynVal) -&gt; String:
     page.title(&quot;${3:Items}&quot;)
     return (
         &lt;main&gt;

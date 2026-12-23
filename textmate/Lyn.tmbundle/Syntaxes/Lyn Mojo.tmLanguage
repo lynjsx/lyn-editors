@@ -49,6 +49,10 @@
         </dict>
         <dict>
           <key>include</key>
+          <string>#less-than</string>
+        </dict>
+        <dict>
+          <key>include</key>
           <string>#jsx</string>
         </dict>
         <dict>
@@ -140,7 +144,7 @@
     <key>struct-declaration</key>
     <dict>
       <key>match</key>
-      <string>\b(struct|trait)\s+([A-Z][a-zA-Z0-9_]*)\b</string>
+      <string>\b(struct|trait|enum)\s+([A-Za-z_][a-zA-Z0-9_]*)\b</string>
       <key>captures</key>
       <dict>
         <key>1</key>
@@ -158,7 +162,7 @@
     <key>component-declaration</key>
     <dict>
       <key>match</key>
-      <string>\b(def|fn)\s+([A-Z][a-zA-Z0-9_]*)\b</string>
+      <string>\b(def)\s+([A-Z][a-zA-Z0-9_]*)\b</string>
       <key>captures</key>
       <dict>
         <key>1</key>
@@ -176,7 +180,7 @@
     <key>function-declaration</key>
     <dict>
       <key>match</key>
-      <string>\b(def|fn)\s+([a-z_][a-zA-Z0-9_]*)\b</string>
+      <string>\b(def)\s+([a-z_][a-zA-Z0-9_]*)\b</string>
       <key>captures</key>
       <dict>
         <key>1</key>
@@ -233,13 +237,19 @@
           <key>name</key>
           <string>keyword.control.mojo</string>
           <key>match</key>
-          <string>\b(if|elif|else|for|while|break|continue|return|yield|try|except|finally|raise|raises|with|as|pass|match|case|assert|del|await)\b</string>
+          <string>(?&lt;!\.)\b(if|elif|else|for|while|break|continue|return|yield|try|except|finally|raise|raises|with|as|pass|match|case|assert|del|await)\b</string>
         </dict>
         <dict>
           <key>name</key>
           <string>keyword.other.mojo</string>
           <key>match</key>
-          <string>\b(def|fn|struct|trait|var|comptime|alias|mut|out|read|owned|ref|deinit|from|import|lambda|and|or|not|in|is|async|global|nonlocal|class)\b</string>
+          <string>(?&lt;!\.)\b(def|struct|trait|enum|var|comptime|ref|from|import|lambda|and|or|not|in|is|async|global|nonlocal|class)\b</string>
+        </dict>
+        <dict>
+          <key>name</key>
+          <string>keyword.other.mojo</string>
+          <key>match</key>
+          <string>(?&lt;!\.)\b(mut|out|imm|deinit|where)(?=\s+(?!(?:if|else|for|in|is|and|or|not)\b)[A-Za-z_])</string>
         </dict>
         <dict>
           <key>name</key>
@@ -271,7 +281,7 @@
           <key>name</key>
           <string>string.quoted.docstring.multi.mojo</string>
           <key>begin</key>
-          <string>[fFrRbB]{0,2}&quot;&quot;&quot;</string>
+          <string>[tTrR]{0,2}&quot;&quot;&quot;</string>
           <key>end</key>
           <string>&quot;&quot;&quot;</string>
           <key>patterns</key>
@@ -288,7 +298,7 @@
           <key>name</key>
           <string>string.quoted.docstring.multi.mojo</string>
           <key>begin</key>
-          <string>[fFrRbB]{0,2}'''</string>
+          <string>[tTrR]{0,2}'''</string>
           <key>end</key>
           <string>'''</string>
           <key>patterns</key>
@@ -305,24 +315,24 @@
           <key>name</key>
           <string>string.interpolated.mojo</string>
           <key>begin</key>
-          <string>[fF][rR]?&quot;</string>
+          <string>(?:[tT][rR]?|[rR][tT])&quot;</string>
           <key>end</key>
-          <string>&quot;</string>
+          <string>&quot;|(?&lt;!\\)\n</string>
           <key>patterns</key>
           <array>
             <dict>
               <key>name</key>
               <string>constant.character.escape.mojo</string>
               <key>match</key>
-              <string>\\.</string>
+              <string>\\.|\{\{|\}\}</string>
             </dict>
             <dict>
               <key>name</key>
               <string>meta.embedded.interpolation.mojo</string>
               <key>begin</key>
-              <string>\{(?!\{)</string>
+              <string>\{</string>
               <key>end</key>
-              <string>\}</string>
+              <string>\}|(?=\n)</string>
               <key>beginCaptures</key>
               <dict>
                 <key>0</key>
@@ -353,24 +363,24 @@
           <key>name</key>
           <string>string.interpolated.mojo</string>
           <key>begin</key>
-          <string>[fF][rR]?'</string>
+          <string>(?:[tT][rR]?|[rR][tT])'</string>
           <key>end</key>
-          <string>'</string>
+          <string>'|(?&lt;!\\)\n</string>
           <key>patterns</key>
           <array>
             <dict>
               <key>name</key>
               <string>constant.character.escape.mojo</string>
               <key>match</key>
-              <string>\\.</string>
+              <string>\\.|\{\{|\}\}</string>
             </dict>
             <dict>
               <key>name</key>
               <string>meta.embedded.interpolation.mojo</string>
               <key>begin</key>
-              <string>\{(?!\{)</string>
+              <string>\{</string>
               <key>end</key>
-              <string>\}</string>
+              <string>\}|(?=\n)</string>
               <key>beginCaptures</key>
               <dict>
                 <key>0</key>
@@ -401,9 +411,9 @@
           <key>name</key>
           <string>string.quoted.double.mojo</string>
           <key>begin</key>
-          <string>[rRbB]?&quot;</string>
+          <string>[rR]?&quot;</string>
           <key>end</key>
-          <string>&quot;</string>
+          <string>&quot;|(?&lt;!\\)\n</string>
           <key>patterns</key>
           <array>
             <dict>
@@ -418,9 +428,9 @@
           <key>name</key>
           <string>string.quoted.single.mojo</string>
           <key>begin</key>
-          <string>[rRbB]?'</string>
+          <string>[rR]?'</string>
           <key>end</key>
-          <string>'</string>
+          <string>'|(?&lt;!\\)\n</string>
           <key>patterns</key>
           <array>
             <dict>
@@ -484,6 +494,13 @@
         </dict>
       </dict>
     </dict>
+    <key>less-than</key>
+    <dict>
+      <key>name</key>
+      <string>keyword.operator.comparison.mojo</string>
+      <key>match</key>
+      <string>&lt;&lt;=?|(?&lt;=[a-zA-Z0-9_)\]])&lt;(?!=)|(?&lt;=[a-zA-Z0-9_)\]] )(?&lt;!\breturn )(?&lt;!\belse )(?&lt;!\band )(?&lt;!\bor )&lt;(?=[a-zA-Z&gt;])</string>
+    </dict>
     <key>jsx</key>
     <dict>
       <key>patterns</key>
@@ -543,7 +560,7 @@
       <key>name</key>
       <string>meta.tag.component.lynmojo</string>
       <key>begin</key>
-      <string>(?&lt;![a-zA-Z0-9_)\]])(&lt;)([A-Z][a-zA-Z0-9_-]*)(?=\s|/?&gt;)</string>
+      <string>(&lt;)([A-Z][a-zA-Z0-9_-]*)(?=\s|/?&gt;)</string>
       <key>beginCaptures</key>
       <dict>
         <key>1</key>
@@ -616,7 +633,7 @@
       <key>name</key>
       <string>meta.tag.void.html.lynmojo</string>
       <key>begin</key>
-      <string>(?&lt;![a-zA-Z0-9_)\]])(&lt;)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\s|/?&gt;)</string>
+      <string>(&lt;)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\s|/?&gt;)</string>
       <key>beginCaptures</key>
       <dict>
         <key>1</key>
@@ -653,7 +670,7 @@
       <key>name</key>
       <string>meta.tag.html.lynmojo</string>
       <key>begin</key>
-      <string>(?&lt;![a-zA-Z0-9_)\]])(&lt;)([a-z][a-zA-Z0-9:-]*)(?=\s|/?&gt;)</string>
+      <string>(&lt;)([a-z][a-zA-Z0-9:-]*)(?=\s|/?&gt;)</string>
       <key>beginCaptures</key>
       <dict>
         <key>1</key>
@@ -750,8 +767,20 @@
           <string>punctuation.separator.key-value.lynmojo</string>
         </dict>
         <dict>
-          <key>include</key>
-          <string>#mojo-strings</string>
+          <key>name</key>
+          <string>string.quoted.double.lynmojo</string>
+          <key>begin</key>
+          <string>&quot;</string>
+          <key>end</key>
+          <string>&quot;</string>
+        </dict>
+        <dict>
+          <key>name</key>
+          <string>string.quoted.single.lynmojo</string>
+          <key>begin</key>
+          <string>'</string>
+          <key>end</key>
+          <string>'</string>
         </dict>
         <dict>
           <key>include</key>

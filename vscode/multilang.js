@@ -604,7 +604,8 @@ const LANGUAGES = {
     settingKey: 'mojo',
     siblingRepo: 'lyn-mojo',
     localBins: [['bin', 'lynmojo']],
-    buildArgs: ['check', '.'],
+    buildArgs: ['build', '.'],
+    answersWithin: 2000,
     previewLang: 'mojo',
     defaultPort: 8080,
     arrowStyle: 'lambda e: ',
@@ -625,7 +626,7 @@ const LANGUAGES = {
       { label: 'schedule', insert: 'schedule("${1:*/5 * * * *}")', detail: 'Register 5-field Vixie cron scheduled task' },
       { label: 'service', insert: 'service("${1:billing}")', detail: 'Assign RPC to split microservice' },
     ],
-    fnRegex: /^[ \t]*(?:def|fn)\s+([A-Za-z_][A-Za-z0-9_]*)(?:\[[^\]]*\])?\s*\(([^)]*)\)/gm,
+    fnRegex: /^[ \t]*def\s+([A-Za-z_][A-Za-z0-9_]*)(?:\[(?:[^\[\]]|\[[^\[\]]*\])*\])?\s*\(((?:[^()]|\([^()]*\))*)\)/gm,
   },
 };
 
@@ -719,6 +720,18 @@ function resolveLanguageCli(langId, docFsPath, workspacePaths = [], config = {})
   return { cmd: spec.cliName, prefixArgs: [], cwd: projectRoot, foundOnDisk: false };
 }
 
+/** Whether the command `resolveLanguageCli` returned is there to run: a file, or a program on the PATH. */
+function commandExists(cli) {
+  if (cli.foundOnDisk) return true;
+  if (/[\\/]/.test(cli.cmd)) return fs.existsSync(cli.cmd);
+  const endings = process.platform === 'win32' ? ['', ...(process.env.PATHEXT || '.EXE;.CMD;.BAT').split(';')] : [''];
+  return (process.env.PATH || '').split(path.delimiter).some((dir) => dir && endings.some((end) => fs.existsSync(path.join(dir, cli.cmd + end))));
+}
+
+function missingCommand(langId, cli) {
+  return `Can't find the ${path.basename(cli.cmd)} command. Put it on the PATH or name it in lyn.${LANGUAGES[langId].settingKey}.binPath.`;
+}
+
 /**
  * Extracts local component and function declarations from source text for fallback outline/completions.
  */
@@ -756,6 +769,10 @@ class LspBridge {
     this.rootUri = rootUri;
     this.onDiagnostics = callbacks.onDiagnostics || (() => {});
     this.onLog = callbacks.onLog || (() => {});
+    this.onHang = callbacks.onHang || (() => {});
+    this.answersWithin = callbacks.answersWithin || 0; // ms; 0: this server need not answer a change
+    this.waiting = null;
+    this.hangs = 0;
     this.proc = null;
     this.buf = Buffer.alloc(0);
     this.nextId = 1;
@@ -809,6 +826,7 @@ class LspBridge {
       this.proc.stdout.on('data', (chunk) => this._onData(chunk));
       this.proc.stderr.on('data', (chunk) => this.onLog(chunk.toString()));
       this.proc.on('exit', () => {
+        clearTimeout(this.waiting);
         this._rejectAll();
         this.proc = null;
         this.ready = null;
@@ -890,6 +908,18 @@ class LspBridge {
 
   notify(method, params) {
     this._send({ jsonrpc: '2.0', method, params });
+    if (!this.answersWithin || !this.proc || !/did(?:Open|Change)$/.test(method)) return;
+    clearTimeout(this.waiting);
+    this.waiting = setTimeout(() => this._hung(), this.answersWithin);
+  }
+
+  /** A server that never answers can take all memory: stop it. The next change starts it again, but not for ever. */
+  _hung() {
+    if (!this.proc) return;
+    this.failed = ++this.hangs >= 3;
+    this.onLog(`[LSP] ${this.cli.cmd} lsp didn't answer a change and was stopped.${this.failed ? ' "Lyn: Restart Language Servers (LSP)" starts it again.' : ''}\n`);
+    this.proc.kill('SIGKILL');
+    this.onHang();
   }
 
   _onData(chunk) {
@@ -925,12 +955,14 @@ class LspBridge {
         this.pending.delete(msg.id);
         resolve(msg.error ? null : msg.result);
       } else if (msg.method === 'textDocument/publishDiagnostics' && msg.params) {
+        clearTimeout(this.waiting);
         this.onDiagnostics(msg.params);
       }
     }
   }
 
   stop() {
+    clearTimeout(this.waiting);
     if (!this.proc) return;
     try {
       this.notify('shutdown', null);
@@ -956,6 +988,8 @@ module.exports = {
   isLynLanguage,
   findProjectRootPath,
   resolveLanguageCli,
+  commandExists,
+  missingCommand,
   extractSymbolsFallback,
   LspBridge,
 };

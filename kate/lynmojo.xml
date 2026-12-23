@@ -4,7 +4,6 @@
 <language name="Lyn Mojo" section="Sources" version="1" kateversion="5.79" extensions="*.lynmojo" license="MIT" author="Lyn">
   <highlighting>
     <list name="keyword">
-        <item>alias</item>
         <item>and</item>
         <item>as</item>
         <item>assert</item>
@@ -20,13 +19,14 @@
         <item>del</item>
         <item>elif</item>
         <item>else</item>
+        <item>enum</item>
         <item>except</item>
         <item>finally</item>
-        <item>fn</item>
         <item>for</item>
         <item>from</item>
         <item>global</item>
         <item>if</item>
+        <item>imm</item>
         <item>import</item>
         <item>in</item>
         <item>is</item>
@@ -37,17 +37,16 @@
         <item>not</item>
         <item>or</item>
         <item>out</item>
-        <item>owned</item>
         <item>pass</item>
         <item>raise</item>
         <item>raises</item>
-        <item>read</item>
         <item>ref</item>
         <item>return</item>
         <item>struct</item>
         <item>trait</item>
         <item>try</item>
         <item>var</item>
+        <item>where</item>
         <item>while</item>
         <item>with</item>
         <item>yield</item>

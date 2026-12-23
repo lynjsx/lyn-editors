@@ -485,8 +485,8 @@ def save_item(label: String) -> LynVal:
     return lyn_arr([lyn_str(cleaned)])
 
 @component
-def Row(item: LynVal) -> String:
-    return <li>{item.get_str("name", "")}</li>
+def row(props: LynVal) -> String:
+    return <li>{props.get("item").get_str("name", "")}</li>
 
 @page("/items")
 def Items(props: LynVal) -> String:
@@ -753,7 +753,7 @@ const FORMS = {
   lyngl: [['let total = 3', 'total'], ['let #(first, second) = #(1, 2)', 'second'], ['case x {\n@Ok(value) -> value¦\n@Error(_) -> 0\n}', 'value', 'self'], ['use item <- list.each(items)', 'item'], ['let assert Ok(got) = f()', 'got']],
   lync: [['int total = 0;', 'total'], ['const char *label = "x";', 'label'], ['LynVal *aa = NULL, *bb = NULL;', 'bb'], ['for (int idx = 0; idx < 3; idx++) {\n@use(idx¦);\n}', 'idx', 'self'], ['int64_t count3 = 0;', 'count3']],
   lyncpp: [['auto total = 0;', 'total'], ['const std::string monday = "a", weekLabel = "b";', 'weekLabel'], ['int64_t id2 = 0, project_id = 0;', 'project_id'], ['for (const auto& item : items) {\n@use(item¦);\n}', 'item', 'self'], ['auto [first, second] = pair;', 'second'], ['try { x(); } catch (const std::exception& err) {\n@use(err¦);\n}', 'err', 'self'], ['std::vector<int> nums;', 'nums']],
-  lynmojo: [['var total: Int = 0', 'total'], ['comptime limit = 10', 'limit'], ['for idx, item in enumerate(items):\n@print(idx¦)', 'idx', 'self'], ['var out = lyn_arr()', 'out'], ['var actor = load_actor()', 'actor'], ['try:\n@pass\nexcept Error as problem:\n@print(problem¦)', 'problem', 'self']],
+  lynmojo: [['var total: Int = 0', 'total'], ['comptime limit = 10', 'limit'], ['for idx, item in enumerate(items):\n@print(idx¦)', 'idx', 'self'], ['var out = lyn_arr()', 'out'], ['var (left, right) = pair()', 'right'], ['ref first = items[0]', 'first'], ['for ref entry in rows:\n@print(entry¦)', 'entry', 'self'], ['try:\n@pass\nexcept err:\n@print(err¦)', 'err', 'self'], ['with a() as one, b() as two:\n@print(two¦)', 'two', 'self'], ['var actor = load_actor()', 'actor'], ['try:\n@pass\nexcept Error as problem:\n@print(problem¦)', 'problem', 'self']],
 };
 // A block inside the function, where the name is typed (¦).
 const NESTED = { lyn: 'if ($x > 2) { ¦ }', lyng: 'if x > 2 { ¦ }', lynr: 'if x > 2\n@¦\nend', lynp: 'if ($x > 2) { ¦ }', lynpy: 'if x > 2:\n@¦', lynj: 'if (x > 2) { ¦ }', lyncs: 'if (x > 2) { ¦ }', lynl: 'if x > 2 then\n@¦\nend', lynz: 'if (x > 2) { ¦ }', lynrs: 'if x > 2 { ¦ }', lynd: 'if (x > 2) { ¦ }', lynx: 'if x > 2 do\n@¦\nend', lyne: 'case X > 2 of true -> ¦; _ -> ok end,', lyno: 'if x > 2 then ¦ else ();', lyns: 'if x > 2 { ¦ }', lynt: 'if {$x > 2} { ¦ }', lyngl: 'case x > 2 { True -> ¦ False -> 0 }', lync: 'if (x > 2) { ¦ }', lyncpp: 'if (x > 2) { ¦ }', lynmojo: 'if x > 2:\n@¦' };
@@ -873,7 +873,7 @@ Index! = |_props| {
   assert.deepEqual(tagProblems('lynroc', text), []);
 });
 
-test('lynmojo: Mojo 1.3.0 def/fn/struct, var/comptime, ownership params, inline def(e):, and pkg/lyn/*.mojo modules', () => {
+test('lynmojo: Mojo 1.3.0 def/struct, var/comptime, parameters with imm/mut, inline def(e):, and pkg/lyn/*.mojo modules', () => {
   const fw = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-mojo-'));
   fs.mkdirSync(path.join(fw, 'pkg', 'lyn'), { recursive: true });
   fs.writeFileSync(path.join(fw, 'pkg', 'lyn', 'db.mojo'), '# Run a SQL query.\ndef query(sql: String) -> LynVal:\n    return LynVal()\n');
@@ -886,7 +886,7 @@ test('lynmojo: Mojo 1.3.0 def/fn/struct, var/comptime, ownership params, inline 
   const pagePath = path.join(root, 'ui/Pages/index.lynmojo');
   const text = `import board_engine
 
-fn helper(mut target: LynVal, read label: String, owned tag: String) -> String:
+def helper(mut target: LynVal, imm label: String, var tag: String) -> String:
     return label
 
 @rpc
@@ -919,9 +919,9 @@ def index(props: LynVal) -> String:
         </section>
     )
 `;
-  // Ownership params (mut / read / owned) resolve cleanly
+  // Parameters with a word in front (mut, imm, var) resolve to their own name
   const labelHit = resolveAt(index, pagePath, text, text.indexOf('return label') + 8);
-  assert.ok(labelHit, 'read label param did not resolve');
+  assert.ok(labelHit, 'imm label param did not resolve');
   assert.equal(labelHit.symbol.name, 'label');
   assert.equal(labelHit.symbol.type, 'String');
 
@@ -961,4 +961,167 @@ def index(props: LynVal) -> String:
 
   // Zero false-positive tag problems
   assert.deepEqual(tagProblems('lynmojo', text), []);
+});
+
+/** A Lyn Mojo app in a folder of its own, with a small Lyn beside it. `«name»` is the declaration `¦` must lead to. */
+function mojoApp(files = {}) {
+  const fw = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-mojo-'));
+  const lyn = {
+    'val.mojo': 'struct LynVal(Copyable):\n    var raw: String\n    def get(self, key: String) -> LynVal:\n        return self\n    def get_str(self, key: String, default: String = "") -> String:\n        return default\n'
+      + '    def items(self) -> List[LynVal]:\n        return []\n\ndef lyn_obj() -> LynVal:\n    return LynVal()\n',
+    'state.mojo': '# A note for the authors.\ndef state(init: Int) -> Int:\n    return init\n',
+    'db.mojo': '"""The database."""\n\ndef query(sql: String) -> LynVal:\n    return LynVal()\n\ndef exec(sql: String) -> Int:\n    return 0\n',
+  };
+  for (const [name, text] of Object.entries(lyn)) {
+    fs.mkdirSync(path.join(fw, 'pkg/lyn'), { recursive: true });
+    fs.writeFileSync(path.join(fw, 'pkg/lyn', name), text);
+  }
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-intel-mojo-'));
+  for (const [name, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+    fs.writeFileSync(path.join(root, name), text);
+  }
+  const index = new ProjectIndex('lynmojo', root, fw);
+  const page = path.join(root, 'ui/Pages/index.lynmojo');
+  const read = (marked) => ({ at: marked.replace(/[«»]/g, '').indexOf('¦'), text: marked.replace(/[«»¦]/g, '') });
+  return {
+    index, page,
+    /** `file:line` of what the name at ¦ stands for, or null */
+    find(marked, file = page) {
+      const { at, text } = read(marked);
+      const hit = resolveAt(index, file, text, at);
+      return hit && `${path.relative(hit.framework ? fw : root, hit.symbol.file)}:${hit.symbol.line + 1}`;
+    },
+    offers(marked) {
+      const { at, text } = read(marked);
+      return completeAt(index, page, text, at).items.map((s) => s.name);
+    },
+    /** The name at ¦ is found at its « », and offered when only its first letter is there. */
+    right(marked) {
+      const want = marked.replace('¦', '').indexOf('«');
+      const { at, text } = read(marked);
+      const hit = resolveAt(index, page, text, at);
+      assert.ok(hit, `nothing found: ${marked}`);
+      const { start } = index.file(page, text).symbols.find((s) => s.name === hit.symbol.name && s.line === hit.symbol.line && s.col === hit.symbol.col);
+      assert.equal(start, want, marked);
+      const { name } = hit.symbol;
+      const typed = completeAt(index, page, text.slice(0, at + 1) + text.slice(at + name.length), at + 1);
+      assert.ok(typed.items.some((s) => s.name === name), `not offered: ${marked}`);
+    },
+  };
+}
+const inMojo = (body, params = 'xs: List[Int]') => `def part(${params}) -> String:\n${body.replace(/^/gm, '    ')}\n    return ""\n`;
+
+test('lynmojo: <StatusBadge /> is the component status_badge, with the attributes it reads', () => {
+  const badge = '# A small label.\n@component\ndef status_badge(props: LynVal) -> String:\n    var label = props.get_str("label", "Open")\n    var big = props.get_bool("big", False)\n    return <b>{label}</b>\n';
+  const app = mojoApp({ 'ui/Components/badge.lynmojo': badge });
+  const page = '@page("/")\ndef index(props: LynVal) -> String:\n    return <p>MARK</p>\n';
+  assert.equal(app.find(page.replace('MARK', '<Status¦Badge label="4 open" />')), 'ui/Components/badge.lynmojo:3');
+  const tags = app.offers(page.replace('MARK', '<¦'));
+  assert.ok(tags.includes('StatusBadge') && !tags.includes('status_badge') && !tags.includes('Index'), tags.slice(0, 4).join());
+  assert.deepEqual(app.offers(page.replace('MARK', '<StatusBadge ¦ />')), ['label', 'big']);
+  assert.equal(app.find(page.replace('MARK', '<status¦_badge />')), null); // a tag of its own for lynmojo
+  const { tagName } = createRequire(import.meta.url)('../mojo.js');
+  assert.deepEqual(['row', 'status_badge', 'k_p_i_card', 'card2', 'Row', 'statusBadge', '_x'].map(tagName), ['Row', 'StatusBadge', 'KPICard', 'Card2', '', '', '']);
+});
+
+test('lynmojo: a comprehension\'s name is known in all of its brackets, and nowhere else', () => {
+  const app = mojoApp();
+  app.right(inMojo('var rows = xs\nreturn <ul>{[<li>{¦x.get_str("n")}</li> for «x» in rows]}</ul>'));
+  app.right(inMojo('var n = [lambda a: a, 1]\nreturn <ul>{[<li>{¦a}</li> for «a» in xs]}</ul>'));
+  app.right(inMojo('return <ul>{[<li>{[<b>{¦x}</b> for «x» in y]}</li> for x in xs]}</ul>'));
+  app.right(inMojo('var pairs = [(¦i, v) for («i», v) in enumerate(xs)]'));
+  assert.equal(app.find(inMojo('var ys = [x for x in xs]\nprint(¦x)')), null);
+  assert.ok(!app.offers(inMojo('var ys = [x for x in xs]\nprint(¦)')).includes('x'));
+});
+
+test('lynmojo: names end with their block, their handler and their lambda', () => {
+  const app = mojoApp();
+  app.right(inMojo('for «i» in xs:\n    print(¦i)'));
+  app.right(inMojo('for «n» in xs:\n    print(¦n)'));
+  app.right(inMojo('var «a» = 1\nif a:\n    var b = 2\nprint(¦a)'));
+  app.right(inMojo('var «a» = 1\nif xs:\n    var a = ¦a + 1'));
+  for (const gone of ['if xs:\n    var k = 1\nprint(¦k)', 'for k in xs:\n    pass\nprint(¦k)', 'try:\n    pass\nexcept k:\n    pass\nprint(¦k)',
+    'return (\n    <p onClick={def(k): go(k)} onInput={def(e): go(¦k)}>x</p>\n)', 'log(\n    k="red",\n    size=¦k,\n)', 'print(¦k)\nvar k = 1']) {
+    assert.equal(app.find(inMojo(gone)), null, gone);
+    assert.ok(!app.offers(inMojo(gone.replace('¦k', '¦'))).includes('k'), gone);
+  }
+});
+
+test('lynmojo: the ways Mojo 1.3.0 declares a name', () => {
+  const app = mojoApp();
+  for (const body of ['var («a», b) = two()\nprint(¦a)', 'var a, «b» = two()\nprint(¦b)', 'ref «a» = xs[0]\nprint(¦a)', 'for ref «a» in xs:\n    print(¦a)',
+    'for (i, «a») in enumerate(xs):\n    print(¦a)', 'try:\n    pass\nexcept «e»:\n    print(¦e)', 'try:\n    pass\nexcept Error as «e»:\n    print(¦e)',
+    'with one() as a, two() as «b»:\n    print(¦b)', 'match xs:\n    case var «other»:\n        print(¦other)', 'var f = lambda («a»: Int) -> Int: ¦a + 1',
+    'var «alias» = 1\nprint(¦alias)', 'var «mut» = 1\nprint(¦mut)', 'var «first» = 1\nprint(xs[¦first:2])', 'var «total» = 1\nprint(t"{¦total} in all")',
+    'comptime «N» = 4\nprint(¦N)', 'var «a»: Int\na = 1\nprint(¦a)']) app.right(inMojo(body));
+  for (const params of ['imm «a»: Int', 'mut «a»: Int', 'deinit «a»: Int', 'ref [_] «a»: Int', 'xs: Dict[Int, Int], «a»: Int = 3', '*«a»: Int']) app.right(inMojo('print(¦a)', params));
+  app.right('def part[«size»: Tuple[Int, Int]](a: Int):\n    print(¦size)\n');
+  app.right('struct «_Point»(Copyable):\n    var x: Int\n\ndef part(p: ¦_Point):\n    pass\n');
+  app.right('struct «point»:\n    var x: Int\n\ndef part(p: ¦point):\n    pass\n');
+  app.right('enum «Colour»:\n    case red\n\ndef part(p: ¦Colour):\n    pass\n');
+  app.right('struct Box:\n    comptime «SIZE» = 4\n    def full(self) -> Int:\n        return Self.¦SIZE\n');
+});
+
+test('lynmojo: data has the members of LynVal, everything else has not', () => {
+  const app = mojoApp();
+  const has = (body) => app.offers(inMojo(body, 'props: LynVal, xs: List[Int]')).includes('get_str');
+  for (const body of ['var rows = db.query("x")\nrows.¦', 'props.get("a").¦', 'props["a"].¦', 'for r in props.items():\n    r.¦', 'var s = [r.¦ for r in props.items()]',
+    'var s = state(lyn_obj())\ns.¦', 'var s = find(props, lambda a: a.¦)', 'var one = db.query("x")[0]\none.¦']) assert.ok(has(body), body);
+  for (const body of ['var s = "text"\ns.¦', 'var n = 3\nn.¦', 'var n = db.exec("x")\nn.¦', 'var s = String(props)\ns.¦', 'props.get_str("a").¦', 'for i in range(3):\n    i.¦',
+    'return <p onClick={def(e): e.¦}>x</p>', 'var n = len(props)\nn.¦', 'xs.¦']) assert.ok(!has(body), body);
+  assert.equal(app.find(inMojo('for r in props.items():\n    r.get¦_str("a")', 'props: LynVal')), 'pkg/lyn/val.mojo:5');
+  assert.ok(app.offers('def part() -> Ly¦:\n    pass\n').includes('LynVal'));
+});
+
+test('lynmojo: imports say which module a name is from', () => {
+  const app = mojoApp({
+    'app/alpha.mojo': 'def total(a: Int) -> Int:\n    return a\n',
+    'app/beta.mojo': '\ndef total(a: Int) -> Int:\n    return a\n\ncomptime LIMIT = 3\n',
+    'ui/Actions/actions.lynmojo': '@rpc\ndef total(a: Int) -> LynVal:\n    return lyn_obj()\n',
+    'ui/Components/card.lynmojo': '\n\n\ndef info_card(props: LynVal) -> String:\n    return ""\n',
+  });
+  const after = (imports, use) => `${imports}\n${inMojo(use)}`;
+  for (const [imports, use, where] of [
+    ['from beta import total', 'tot¦al(1)', 'app/beta.mojo:2'], ['from beta import total as sum_up', 'sum¦_up(1)', 'app/beta.mojo:2'], ['from beta import (\n    LIMIT,\n    total,\n)', 'tot¦al(1)', 'app/beta.mojo:2'],
+    ['import beta as b', 'b.tot¦al(1)', 'app/beta.mojo:2'], ['import alpha, beta', 'beta.tot¦al(1)', 'app/beta.mojo:2'], ['import beta', 'be¦ta.total(1)', 'app/beta.mojo:1'],
+    ['', 'tot¦al(1)', 'ui/Actions/actions.lynmojo:2'], ['import lm_ui_components_card', 'lm_ui_components_card.info¦_card(x)', 'ui/Components/card.lynmojo:4'],
+    ['', 'd¦b.query("x")', 'pkg/lyn/db.mojo:1'], ['', 'db.que¦ry("x")', 'pkg/lyn/db.mojo:3'],
+  ]) assert.equal(app.find(after(imports, use)), where, `${imports} / ${use}`);
+  assert.equal(app.find('from alpha import tot¦al\n'), 'app/alpha.mojo:1');
+  for (const [imports, name] of [['from beta import LIMIT', 'LIMIT'], ['from beta import total as sum_up', 'sum_up'], ['import beta as b', 'b'], ['', 'db']]) assert.ok(app.offers(after(imports, 'print(¦)')).includes(name), name);
+  assert.deepEqual(app.offers(after('import beta as b', 'b.¦')), ['total', 'LIMIT']);
+});
+
+test('lynmojo: hover shows docstrings, and parameters as Mojo writes them', () => {
+  const app = mojoApp();
+  const shown = (text, name) => {
+    const doc = app.index.file(app.page, text);
+    const s = doc.symbols.find((x) => x.name === name);
+    return [describe(doc, s), s.doc || ''];
+  };
+  assert.deepEqual(shown('def add(\n    a: Int,\n    b: Int,\n) -> Int:\n    """\n    Adds.\n\n    Twice.\n    """\n    return a\n', 'add'), ['def add(a: Int, b: Int) -> Int', 'Adds.\n\nTwice.']);
+  assert.deepEqual(shown('struct Point(Copyable):\n    """A place."""\n    var x: Int\n', 'Point'), ['struct Point(Copyable)', 'A place.']);
+  assert.equal(shown('# A place.\nstruct Point:\n    var x: Int\n', 'Point')[1], 'A place.');
+  assert.equal(shown('def f(props: LynVal):\n    pass\n', 'props')[0], 'props: LynVal');
+});
+
+test('lynmojo: tags after the outermost element, and } between tags', () => {
+  const kinds = (markup) => tagProblems('lynmojo', `def index() -> String:\n    return (\n        ${markup}\n    )\n`).map((p) => `${p.kind} ${p.name}`);
+  assert.deepEqual(kinds('<main><p>x</p></main></main>'), ['stray main']);
+  assert.deepEqual(kinds('<main></main></section>'), ['stray section']);
+  assert.deepEqual(kinds('<><p>x</p></></>'), ['stray ']);
+  assert.deepEqual(kinds('<main></main><p>y</p>'), ['outside p']);
+  assert.deepEqual(kinds('<div><p>a } b</p></div>'), []);
+  assert.deepEqual(kinds('<div>{[<p>{x}</p> for x in xs]}</div>'), []);
+  assert.ok(kinds('<div>{<p>x}</div>').includes('unclosed p'));
+  assert.deepEqual(tagProblems('lynmojo', 'def f(a: Int, b: Int) -> Bool:\n    return a <b and b> a or a << 2 > b\n'), []);
+});
+
+test('lynmojo: a long comment after else: costs no time', () => {
+  const app = mojoApp();
+  const text = `if xs:\n    pass\nelse:\n${'    # some words about what happens here, which nobody has to read twice\n'.repeat(150)}    print(xs)`;
+  const start = process.cpuUsage().user;
+  app.index.file(app.page, inMojo(text));
+  assert.ok(process.cpuUsage(undefined).user - start < 500000, 'reading 150 lines of comment took over half a second');
 });

@@ -28,6 +28,8 @@ Unified language support for the entire **LynJSx ecosystem** across all **23 lan
 | **Lyn Roc** | `.lynroc` | `lynroc lsp` | `# @Page`, `# @Layout`, `# @NotFound`, `# @Rpc`, `# @Route`, `# @Admin`, `# @Permission`, `# @Auth`, `# @Schedule`, `# @Module` |
 | **Lyn Mojo** | `.lynmojo` | `lynmojo lsp` | `@page`, `@layout`, `@not_found`, `@component`, `@rpc`, `@public`, `@auth`, `@permission`, `@rate_limit`, `@admin`, `@route`, `@schedule`, `@service` |
 
+Lyn Mojo itself isn't published yet. Its language server checks the markup; mistakes in the Mojo code show with `Lyn: Check Project`.
+
 ## Features
 
 - **Native Host + JSX Syntax Highlighting** for all 23 languages, including capitalized component declarations, `<Component />` tags, reactive primitives (`state`, `context`, `live`, `call`, `isAllowed`/`is_allowed`), directives/attributes, `on*` event attributes, and `permission="..."` RBAC attributes.
@@ -48,7 +50,7 @@ Unified language support for the entire **LynJSx ecosystem** across all **23 lan
 ## Installation
 
 ```bash
-code --install-extension lyn-vscode-0.9.9.vsix --force
+code --install-extension lyn-vscode-0.9.10.vsix --force
 ```
 
 Override any CLI binary path in settings (`lyn.<lang>.binPath` or `lyn.phpPath`) if it is not in your project directory, sibling repo, or on `PATH`.

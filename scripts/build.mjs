@@ -105,7 +105,7 @@ name = "Lyn"
 version = ${quote(version)}
 schema_version = 1
 authors = ["Lyn <https://lynjsx.com>"]
-description = "Lyn's JSX in 20 backend languages: highlighting, outline, snippets and the languages' own servers."
+description = "Lyn's JSX in ${languages.length} backend languages: highlighting, outline, snippets and the languages' own servers."
 repository = ${quote(REPO)}
 snippets = [
 ${languages.map((l) => `  ${quote(`./snippets/${l.name.toLowerCase()}.json`)},`).join('\n')}
@@ -120,7 +120,7 @@ ${languages.map((l) => `    (${quote(`${l.id}-lsp`)}, ${quote(l.cli)}, &[${l.pro
 `);
 
 write('helix/languages.toml', `# ${MADE}
-# Lyn's 20 languages for Helix. Merge it into ~/.config/helix/languages.toml, see README.md.
+# Lyn's ${languages.length} languages for Helix. Merge it into ~/.config/helix/languages.toml, see README.md.
 
 ${languages.map((l) => `[language-server.${l.id}-lsp]
 command = ${quote(command(l)[0])}
@@ -174,7 +174,7 @@ write('emacs/lyn-languages.el', `;;; lyn-languages.el --- The languages of lyn-m
 
 // ---- Sublime Text and TextMate: the grammars of the VS Code extension as property lists
 const bundle = 'textmate/Lyn.tmbundle';
-write(`${bundle}/info.plist`, plistFile({ name: 'Lyn', uuid: uuid('bundle'), contactName: 'Lyn', description: "Lyn's JSX in 20 backend languages." }));
+write(`${bundle}/info.plist`, plistFile({ name: 'Lyn', uuid: uuid('bundle'), contactName: 'Lyn', description: `Lyn's JSX in ${languages.length} backend languages.` }));
 for (const l of languages) {
   const g = JSON.parse(read(`data/syntaxes/${l.id}.tmLanguage.json`));
   delete g.$schema;
@@ -334,7 +334,7 @@ ${single(l) ? `color yellow "(^|[[:space:](=,:?>|&{]|\\[)'([^'\\]|\\\\.)*'"\n` :
 // Kakoune takes no backslash in front of a slash
 const kre = (s) => re(s).replaceAll('\\/', '/');
 write('kakoune/lyn.kak', `# ${MADE}
-# Lyn's 20 languages for Kakoune
+# Lyn's ${languages.length} languages for Kakoune
 
 # Kakoune's own comment.kak declares these too, unless your autoload folder replaces Kakoune's
 try %{ declare-option -docstring 'characters to insert at the beginning of a commented line' str comment_line '#' }
@@ -436,7 +436,7 @@ write('jetbrains/src/main/resources/META-INF/plugin.xml', `<!-- ${MADE} -->
     <name>Lyn</name>
     <vendor url="https://lynjsx.com">Lyn</vendor>
     <description><![CDATA[
-        <p>Support for <a href="https://lynjsx.com">Lyn</a>, server-first JSX in 20 backend languages: ${languages.map((l) => l.name.replace('Lyn ', '')).join(', ')}.</p>
+        <p>Support for <a href="https://lynjsx.com">Lyn</a>, server-first JSX in ${languages.length} backend languages: ${languages.map((l) => l.name.replace('Lyn ', '')).join(', ')}.</p>
         <ul>
             <li>Colors for the language and for the markup in it</li>
             <li>Errors, hover, completion, definitions and outline from each language's own server, as far as that server has them</li>

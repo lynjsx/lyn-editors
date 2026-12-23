@@ -4,7 +4,7 @@ name = "Lyn"
 version = "0.1.0"
 schema_version = 1
 authors = ["Lyn <https://lynjsx.com>"]
-description = "Lyn's JSX in 20 backend languages: highlighting, outline, snippets and the languages' own servers."
+description = "Lyn's JSX in 23 backend languages: highlighting, outline, snippets and the languages' own servers."
 repository = "https://github.com/lynjsx/lyn-editors"
 snippets = [
   "./snippets/lyn php.json",

@@ -31,7 +31,7 @@ intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
         ideaVersion { sinceBuild = "253"; untilBuild = provider { null } }
-        changeNotes = "<p>The first version: 20 languages, highlighting, icons, snippets and language servers.</p>"
+        changeNotes = "<p>The first version: 23 languages, highlighting, icons, snippets and language servers.</p>"
     }
     // The token and the keys come from the environment, and are only needed to publish
     publishing { token = providers.environmentVariable("JETBRAINS_TOKEN") }

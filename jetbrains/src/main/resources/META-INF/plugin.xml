@@ -4,7 +4,7 @@
     <name>Lyn</name>
     <vendor url="https://lynjsx.com">Lyn</vendor>
     <description><![CDATA[
-        <p>Support for <a href="https://lynjsx.com">Lyn</a>, server-first JSX in 20 backend languages: PHP, Go, Ruby, Perl, Python, Java, C#, Lua, Zig, Rust, Dart, Elixir, Erlang, OCaml, COBOL, Swift, Tcl, Gleam, C, C++, Pascal, Roc, Mojo.</p>
+        <p>Support for <a href="https://lynjsx.com">Lyn</a>, server-first JSX in 23 backend languages: PHP, Go, Ruby, Perl, Python, Java, C#, Lua, Zig, Rust, Dart, Elixir, Erlang, OCaml, COBOL, Swift, Tcl, Gleam, C, C++, Pascal, Roc, Mojo.</p>
         <ul>
             <li>Colors for the language and for the markup in it</li>
             <li>Errors, hover, completion, definitions and outline from each language's own server, as far as that server has them</li>

@@ -3,13 +3,13 @@
   "completions": [
     {
       "trigger": "mojopage",
-      "contents": "@page(\"/${1:items}\")\ndef ${2:index}(props: LynVal) -> String:\n    page.title(\"${3:Items}\")\n    return (\n        <main>\n            <h1>${0:Items}</h1>\n        </main>\n    )",
+      "contents": "@page(\"/${1:items}\")\ndef ${2:items}(props: LynVal) -> String:\n    page.title(\"${3:Items}\")\n    return (\n        <main>\n            <h1>${0:Items}</h1>\n        </main>\n    )",
       "details": "A routed page component in Lyn Mojo (Mojo 1.3.0)",
       "kind": "snippet"
     },
     {
       "trigger": "mojolayout",
-      "contents": "@layout\ndef layout(props: LynVal) -> String:\n    page.title(\"${1:App}\")\n    page.head(\"<link rel=\\\"stylesheet\\\" href=\\\"/style.css\\\">\")\n    return (\n        <div class=\"page\">\n            <lyn-slot data-pe-slot=\"Layout\"></lyn-slot>$0\n        </div>\n    )",
+      "contents": "@layout\ndef layout(props: LynVal) -> String:\n    page.head(\"<link rel=\\\"stylesheet\\\" href=\\\"${1:/style.css}\\\">\")\n    return (\n        <div class=\"page\">\n            <lyn-slot data-pe-slot=\"Layout\"></lyn-slot>$0\n        </div>\n    )",
       "details": "A shared directory layout wrapper",
       "kind": "snippet"
     },

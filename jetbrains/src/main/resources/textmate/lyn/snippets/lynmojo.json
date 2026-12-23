@@ -3,7 +3,7 @@
     "prefix": "mojopage",
     "body": [
       "@page(\"/${1:items}\")",
-      "def ${2:index}(props: LynVal) -> String:",
+      "def ${2:items}(props: LynVal) -> String:",
       "    page.title(\"${3:Items}\")",
       "    return (",
       "        <main>",
@@ -18,8 +18,7 @@
     "body": [
       "@layout",
       "def layout(props: LynVal) -> String:",
-      "    page.title(\"${1:App}\")",
-      "    page.head(\"<link rel=\\\"stylesheet\\\" href=\\\"/style.css\\\">\")",
+      "    page.head(\"<link rel=\\\"stylesheet\\\" href=\\\"${1:/style.css}\\\">\")",
       "    return (",
       "        <div class=\"page\">",
       "            <lyn-slot data-pe-slot=\"Layout\"></lyn-slot>$0",

@@ -1,11 +1,13 @@
 # Changelog
 
-## 0.9.9
-- Added full **Lyn Mojo (`.lynmojo`)** language support (expanding the unified extension to **all 23 Lyn languages** + host `.tcl`):
-  - Native Mojo 1.3.0 + JSX TextMate grammar (`syntaxes/lynmojo.tmLanguage.json`) with Mojo 1.3.0 keywords (`def`, `fn`, `struct`, `trait`, `var`, `comptime`, `alias`, `raises`, `mut`, `out`, `read`, `owned`, `from`, `import`, `if`, `elif`, `else`, `for`, `in`, `while`, `try`, `except`, `return`, `pass`, `and`, `or`, `not`, `True`, `False`, `None`, `lambda`), Lyn decorators (`@page`, `@layout`, `@not_found`, `@component`, `@rpc`, `@public`, `@auth`, `@permission`, `@rate_limit`, `@admin`, `@route`, `@schedule`, `@service`), Mojo types (`LynVal`, `String`, `Int`, `Float64`, `Bool`, `List`, `Dict`, `Tuple`, `Pointer`), reactive hooks (`state`, `context`, `live`), runtime module helpers (`db`, `auth`, `page`, `http`, `html`, `cache`, `queue`, `mail`, `storage`, `crypto`, `clock`, `env`, `service`), void HTML tags (`#jsx-void`), `on*` event attributes, and `permission="..."` RBAC attributes.
-  - Mojo flame-orange light & dark SVG file icons (`icons/lynmojo-light.svg`, `icons/lynmojo-dark.svg`), Mojo language configuration (`language-configurations/lynmojo.json`), and 15 idiomatic Mojo 1.3.0 `.lynmojo` snippets (`snippets/lynmojo.json`).
-  - Project-wide code intelligence (`intel.js` with `def`/`fn`/`struct`/`trait` declarations, `var`/`comptime`/`alias` locals, `mut`/`out`/`read`/`owned` parameters, `lambda`/`def(e):` event handlers, `@page`/`@component`/`@layout`/`@not_found` components, and `pkg/lyn/*.mojo` framework indexing), CLI auto-discovery (`lyn.mojo.binPath` / `bin/lynmojo`), and live LSP 3.17 stdio integration (`lynmojo lsp`).
-  - Tree-sitter parser (`tree-sitter/lynmojo`) and full cross-editor support (JetBrains, Zed, Helix, Vim/Neovim, Emacs, Sublime, TextMate, Visual Studio, Kate, Kakoune, micro, nano, Notepad++).
+## 0.9.10
+- **Lyn Mojo** (`.lynmojo`) is the 23rd language.
+  - Colors, icons, closing tags and 15 snippets: type `mojo` to see them.
+  - Suggestions, hover and go to definition for your variables, functions, structs and imports, for components with their attributes (`<StatusBadge label="4 open" />` for `def status_badge`), and for Lyn's helpers such as `db.query`.
+  - Mistakes in the markup are underlined as you type. Mistakes in the Mojo code show with "Lyn: Check Project".
+  - Start the server, build, and open Studio or the admin from the command menu. After a change, start the server again to see it.
+  - It needs the `lynmojo` command: in the project, in a `lyn-mojo` folder next to it, on the PATH, or named in `lyn.mojo.binPath`. Lyn Mojo itself isn't published yet; colors, snippets and suggestions for your own code work without it.
+  - When a command is missing, the message now says so and names the setting, in every language.
 
 ## 0.9.8
 - Added full **Lyn Pascal (`.lynpa`)** language support (expanding the unified extension to **21 Lyn languages** + host `.tcl`):
