@@ -1,0 +1,550 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn Mojo",
+  "scopeName": "source.lynmojo",
+  "fileTypes": [
+    "lynmojo"
+  ],
+  "patterns": [
+    {
+      "include": "#mojo-body"
+    }
+  ],
+  "repository": {
+    "mojo-body": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#lyn-decorators"
+        },
+        {
+          "include": "#struct-declaration"
+        },
+        {
+          "include": "#component-declaration"
+        },
+        {
+          "include": "#function-declaration"
+        },
+        {
+          "include": "#lyn-hooks"
+        },
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#mojo-strings"
+        },
+        {
+          "include": "#mojo-keywords"
+        },
+        {
+          "include": "#mojo-types"
+        },
+        {
+          "include": "#mojo-constants"
+        },
+        {
+          "include": "#mojo-numbers"
+        },
+        {
+          "include": "#mojo-operators"
+        },
+        {
+          "include": "#mojo-classes"
+        },
+        {
+          "include": "#mojo-calls"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.mojo",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "lyn-decorators": {
+      "patterns": [
+        {
+          "match": "^\\s*(@)(page|layout|not_found|component|rpc|public|auth|permission|rate_limit|admin|route|schedule|service|middleware)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.decorator.lynmojo"
+            },
+            "2": {
+              "name": "entity.name.function.decorator.lyn.lynmojo"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(@)([a-zA-Z_][a-zA-Z0-9_.]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.decorator.mojo"
+            },
+            "2": {
+              "name": "entity.name.function.decorator.mojo"
+            }
+          }
+        }
+      ]
+    },
+    "struct-declaration": {
+      "match": "\\b(struct|trait)\\s+([A-Z][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.mojo"
+        },
+        "2": {
+          "name": "entity.name.type.class.mojo"
+        }
+      }
+    },
+    "component-declaration": {
+      "match": "\\b(def|fn)\\s+([A-Z][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.mojo"
+        },
+        "2": {
+          "name": "entity.name.type.class.component.lynmojo"
+        }
+      }
+    },
+    "function-declaration": {
+      "match": "\\b(def|fn)\\s+([a-z_][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.mojo"
+        },
+        "2": {
+          "name": "entity.name.function.mojo"
+        }
+      }
+    },
+    "lyn-hooks": {
+      "patterns": [
+        {
+          "match": "\\b(db|auth|page|http|html|cache|queue|mail|storage|crypto|clock|env|service|host)(\\.)([a-z_][a-zA-Z0-9_]*)(?![a-zA-Z0-9_])",
+          "captures": {
+            "1": {
+              "name": "support.class.lynmojo"
+            },
+            "2": {
+              "name": "punctuation.accessor.mojo"
+            },
+            "3": {
+              "name": "entity.name.function.call.mojo"
+            }
+          }
+        },
+        {
+          "match": "\\b(state|state_use|context|ctx_provide|ctx_get|live|live_use|live_publish|call|navigate|dispatch|isAllowed|is_allowed|lyn_null|lyn_bool|lyn_int|lyn_float|lyn_str|lyn_json|lyn_val|lyn_to_json|lyn_arr|lyn_obj|lyn_obj_raw|lyn_throw|lyn_throw_str|format_money|ucfirst|initials|short_date|contains_ci|rpc_arg_str|rpc_arg_int|rpc_arg_float|rpc_arg_bool|rpc_arg_val|len|range|print|append|map|filter|min|max|abs|enumerate|zip|sorted)(?=\\s*\\()",
+          "name": "support.function.builtin.lynmojo"
+        }
+      ]
+    },
+    "mojo-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.mojo",
+          "match": "\\b(if|elif|else|for|while|break|continue|return|yield|try|except|finally|raise|raises|with|as|pass|match|case|assert|del|await)\\b"
+        },
+        {
+          "name": "keyword.other.mojo",
+          "match": "\\b(def|fn|struct|trait|var|comptime|alias|mut|out|read|owned|ref|deinit|from|import|lambda|and|or|not|in|is|async|global|nonlocal|class)\\b"
+        },
+        {
+          "name": "variable.language.self.mojo",
+          "match": "\\bself\\b"
+        }
+      ]
+    },
+    "mojo-types": {
+      "name": "support.type.lynmojo",
+      "match": "\\b(LynVal|HtmlAttr|String|StringSlice|StaticString|Int|UInt|Int8|Int16|Int32|Int64|UInt8|UInt16|UInt32|UInt64|Float16|Float32|Float64|Bool|List|Dict|Set|Tuple|Optional|Variant|Pointer|UnsafePointer|OpaquePointer|SIMD|DType|Scalar|Span|Slice|Self|AnyType|Copyable|Movable|ImplicitlyCopyable|Boolable|Equatable|Sized|Writable|Stringable|Representable|Hashable|CollectionElement)\\b"
+    },
+    "mojo-constants": {
+      "name": "constant.language.mojo",
+      "match": "\\b(True|False|None)\\b"
+    },
+    "mojo-strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.docstring.multi.mojo",
+          "begin": "[fFrRbB]{0,2}\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mojo",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.docstring.multi.mojo",
+          "begin": "[fFrRbB]{0,2}'''",
+          "end": "'''",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mojo",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.interpolated.mojo",
+          "begin": "[fF][rR]?\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mojo",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.embedded.interpolation.mojo",
+              "begin": "\\{(?!\\{)",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.begin.mojo"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.end.mojo"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#mojo-body"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.interpolated.mojo",
+          "begin": "[fF][rR]?'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mojo",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.embedded.interpolation.mojo",
+              "begin": "\\{(?!\\{)",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.begin.mojo"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.end.mojo"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#mojo-body"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.mojo",
+          "begin": "[rRbB]?\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mojo",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.mojo",
+          "begin": "[rRbB]?'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mojo",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "mojo-numbers": {
+      "name": "constant.numeric.mojo",
+      "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][+-]?\\d[\\d_]*)?)\\b"
+    },
+    "mojo-operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.lynmojo",
+          "match": "->|:=|=>"
+        },
+        {
+          "name": "keyword.operator.comparison.mojo",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.arithmetic.mojo",
+          "match": "\\+=|-=|\\*=|/=|//=|\\*\\*|\\+|-|\\*|/|%"
+        }
+      ]
+    },
+    "mojo-classes": {
+      "name": "support.class.mojo",
+      "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+    },
+    "mojo-calls": {
+      "match": "\\b([a-z_][a-zA-Z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.mojo"
+        }
+      }
+    },
+    "jsx": {
+      "patterns": [
+        {
+          "include": "#jsx-fragment"
+        },
+        {
+          "include": "#jsx-component"
+        },
+        {
+          "include": "#jsx-void"
+        },
+        {
+          "include": "#jsx-html"
+        }
+      ]
+    },
+    "jsx-fragment": {
+      "name": "meta.jsx.fragment.lynmojo",
+      "begin": "<>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.begin.lynmojo"
+        }
+      },
+      "end": "</>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lynmojo"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-children"
+        }
+      ]
+    },
+    "jsx-component": {
+      "name": "meta.tag.component.lynmojo",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([A-Z][a-zA-Z0-9_-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynmojo"
+        },
+        "2": {
+          "name": "support.class.component.lynmojo"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lynmojo"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lynmojo"
+        },
+        "3": {
+          "name": "support.class.component.lynmojo"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lynmojo"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lynmojo"
+            }
+          },
+          "end": "(?=</[A-Z][a-zA-Z0-9_-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-void": {
+      "name": "meta.tag.void.html.lynmojo",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynmojo"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lynmojo"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.lynmojo"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-html": {
+      "name": "meta.tag.html.lynmojo",
+      "begin": "(?<![a-zA-Z0-9_)\\]])(<)([a-z][a-zA-Z0-9:-]*)(?=\\s|/?>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lynmojo"
+        },
+        "2": {
+          "name": "entity.name.tag.html.lynmojo"
+        }
+      },
+      "end": "(/>)|(</)(\\2)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.lynmojo"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.begin.lynmojo"
+        },
+        "3": {
+          "name": "entity.name.tag.html.lynmojo"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.lynmojo"
+        }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.lynmojo"
+            }
+          },
+          "end": "(?=</[a-z][a-zA-Z0-9:-]*\\s*>)",
+          "patterns": [
+            {
+              "include": "#jsx-children"
+            }
+          ]
+        },
+        {
+          "include": "#jsx-attributes"
+        }
+      ]
+    },
+    "jsx-attributes": {
+      "patterns": [
+        {
+          "match": "\\b(on[A-Z][a-zA-Z0-9_]*)\\b",
+          "name": "entity.other.attribute-name.event.lynmojo"
+        },
+        {
+          "match": "\\b(permission)\\b(?=\\s*=)",
+          "name": "entity.other.attribute-name.permission.lynmojo"
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_:-]*)\\b(?=\\s*=|\\s|/?>)",
+          "name": "entity.other.attribute-name.lynmojo"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.lynmojo"
+        },
+        {
+          "include": "#mojo-strings"
+        },
+        {
+          "include": "#jsx-expression"
+        }
+      ]
+    },
+    "jsx-children": {
+      "patterns": [
+        {
+          "name": "comment.block.html.lynmojo",
+          "begin": "<!--",
+          "end": "-->"
+        },
+        {
+          "include": "#jsx"
+        },
+        {
+          "include": "#jsx-expression"
+        },
+        {
+          "name": "constant.character.entity.html.lynmojo",
+          "match": "&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#x[0-9a-fA-F]+);"
+        }
+      ]
+    },
+    "jsx-expression": {
+      "name": "meta.embedded.expression.lynmojo",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.lynmojo"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.lynmojo"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#mojo-body"
+        }
+      ]
+    },
+    "brace-balance": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#brace-balance"
+        },
+        {
+          "include": "#mojo-body"
+        }
+      ]
+    }
+  }
+}

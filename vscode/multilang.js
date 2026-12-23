@@ -26,7 +26,7 @@ const SHARED_HOVERS = {
 };
 
 /**
- * Registry of all 22 Lyn ecosystem languages supported by the unified extension.
+ * Registry of all 23 Lyn ecosystem languages supported by the unified extension.
  */
 const LANGUAGES = {
   lyn: {
@@ -596,6 +596,37 @@ const LANGUAGES = {
     ],
     fnRegex: /^([A-Za-z_][A-Za-z0-9_]*!?)\s*=\s*\|([^|\n]*)\|/gm,
   },
+  lynmojo: {
+    id: 'lynmojo',
+    name: 'Lyn Mojo',
+    ext: '.lynmojo',
+    cliName: 'lynmojo',
+    settingKey: 'mojo',
+    siblingRepo: 'lyn-mojo',
+    localBins: [['bin', 'lynmojo']],
+    buildArgs: ['check', '.'],
+    previewLang: 'mojo',
+    defaultPort: 8080,
+    arrowStyle: 'lambda e: ',
+    commentPrefix: '#',
+    directivePrefix: '@',
+    directives: [
+      { label: 'page', insert: 'page("/${1:path}")', detail: 'Page component route' },
+      { label: 'layout', insert: 'layout', detail: 'Directory layout wrapper' },
+      { label: 'not_found', insert: 'not_found', detail: '404 Not Found handler' },
+      { label: 'component', insert: 'component', detail: 'Reusable UI component' },
+      { label: 'rpc', insert: 'rpc', detail: 'Server-side RPC callable from event handlers' },
+      { label: 'public', insert: 'public', detail: 'Allow unauthenticated RPC/endpoint access' },
+      { label: 'auth', insert: 'auth', detail: 'Require authenticated session' },
+      { label: 'permission', insert: 'permission("${1:items.manage}")', detail: 'Require granular RBAC permission' },
+      { label: 'rate_limit', insert: 'rate_limit(${1:60}, ${2:60})', detail: 'Sliding window rate limit (max, seconds)' },
+      { label: 'admin', insert: 'admin(group="${1:Dashboard}", type="${2|table,stats,chart,log,detail,form,action|}", title="${3:Overview}", order=${4:1})', detail: 'Expose RPC in /_lyn/admin' },
+      { label: 'route', insert: 'route("${1|GET,POST,PUT,PATCH,DELETE|}", "/api/${2:items}")', detail: 'Custom HTTP/JSON API route' },
+      { label: 'schedule', insert: 'schedule("${1:*/5 * * * *}")', detail: 'Register 5-field Vixie cron scheduled task' },
+      { label: 'service', insert: 'service("${1:billing}")', detail: 'Assign RPC to split microservice' },
+    ],
+    fnRegex: /^[ \t]*(?:def|fn)\s+([A-Za-z_][A-Za-z0-9_]*)(?:\[[^\]]*\])?\s*\(([^)]*)\)/gm,
+  },
 };
 
 const ALL_LANGUAGE_IDS = Object.keys(LANGUAGES);
@@ -704,11 +735,12 @@ function extractSymbolsFallback(langId, text) {
     const prefix = text.slice(0, m.index);
     const line = prefix.split('\n').length - 1;
     const isErlComp = langId === 'lyne' && /(?:^|\n)-(?:component|page|layout)\b[^\n]*\n\s*$/.test(prefix);
+    const isMojoComp = langId === 'lynmojo' && /(?:^|\n)[ \t]*@(?:component|page|layout|not_found)\b[^\n]*(?:\n[ \t]*@[^\n]*)*\n[ \t]*$/.test(prefix);
     out.push({
       name,
       params,
       line,
-      isComponent: /^[A-Z]/.test(name) || isErlComp,
+      isComponent: /^[A-Z]/.test(name) || isErlComp || isMojoComp,
     });
   }
   return out;

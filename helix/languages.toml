@@ -386,3 +386,20 @@ language-servers = ["lynroc-lsp"]
 [[grammar]]
 name = "lynroc"
 source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynroc" }
+
+[language-server.lynmojo-lsp]
+command = "lynmojo"
+args = ["lsp"]
+
+[[language]]
+name = "lynmojo"
+scope = "source.lynmojo"
+file-types = ["lynmojo"]
+roots = ["lyn.json", "Makefile", "pixi.toml", "mojoproject.toml"]
+comment-tokens = ["#"]
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["lynmojo-lsp"]
+
+[[grammar]]
+name = "lynmojo"
+source = { git = "https://github.com/lynjsx/lyn-editors", rev = "4a248dcda9425b5debd09754d2283b04627be541", subpath = "tree-sitter/lynmojo" }

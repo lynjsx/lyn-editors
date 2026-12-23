@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.9
+- Added full **Lyn Mojo (`.lynmojo`)** language support (expanding the unified extension to **all 23 Lyn languages** + host `.tcl`):
+  - Native Mojo 1.3.0 + JSX TextMate grammar (`syntaxes/lynmojo.tmLanguage.json`) with Mojo 1.3.0 keywords (`def`, `fn`, `struct`, `trait`, `var`, `comptime`, `alias`, `raises`, `mut`, `out`, `read`, `owned`, `from`, `import`, `if`, `elif`, `else`, `for`, `in`, `while`, `try`, `except`, `return`, `pass`, `and`, `or`, `not`, `True`, `False`, `None`, `lambda`), Lyn decorators (`@page`, `@layout`, `@not_found`, `@component`, `@rpc`, `@public`, `@auth`, `@permission`, `@rate_limit`, `@admin`, `@route`, `@schedule`, `@service`), Mojo types (`LynVal`, `String`, `Int`, `Float64`, `Bool`, `List`, `Dict`, `Tuple`, `Pointer`), reactive hooks (`state`, `context`, `live`), runtime module helpers (`db`, `auth`, `page`, `http`, `html`, `cache`, `queue`, `mail`, `storage`, `crypto`, `clock`, `env`, `service`), void HTML tags (`#jsx-void`), `on*` event attributes, and `permission="..."` RBAC attributes.
+  - Mojo flame-orange light & dark SVG file icons (`icons/lynmojo-light.svg`, `icons/lynmojo-dark.svg`), Mojo language configuration (`language-configurations/lynmojo.json`), and 15 idiomatic Mojo 1.3.0 `.lynmojo` snippets (`snippets/lynmojo.json`).
+  - Project-wide code intelligence (`intel.js` with `def`/`fn`/`struct`/`trait` declarations, `var`/`comptime`/`alias` locals, `mut`/`out`/`read`/`owned` parameters, `lambda`/`def(e):` event handlers, `@page`/`@component`/`@layout`/`@not_found` components, and `pkg/lyn/*.mojo` framework indexing), CLI auto-discovery (`lyn.mojo.binPath` / `bin/lynmojo`), and live LSP 3.17 stdio integration (`lynmojo lsp`).
+  - Tree-sitter parser (`tree-sitter/lynmojo`) and full cross-editor support (JetBrains, Zed, Helix, Vim/Neovim, Emacs, Sublime, TextMate, Visual Studio, Kate, Kakoune, micro, nano, Notepad++).
+
 ## 0.9.8
 - Added full **Lyn Pascal (`.lynpa`)** language support (expanding the unified extension to **21 Lyn languages** + host `.tcl`):
   - Native Free Pascal + JSX TextMate grammar (`syntaxes/lynpa.tmLanguage.json`) with `// @Page` / `@Route` / `@Layout` / `@NotFound` / `@Component` / `@Rpc` / `@Public` / `@Auth` / `@Permission` / `@Admin` / `@RateLimit` / `@Middleware` / `@Service` / `@Schedule` / `@Unit` directives, Pascal types & builtins, void HTML tags (`#jsx-void`), `on*` event attributes, and `permission="..."` RBAC attributes.

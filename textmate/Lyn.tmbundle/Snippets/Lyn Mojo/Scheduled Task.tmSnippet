@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Scheduled Task</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojosched</string>
+  <key>content</key>
+  <string>@schedule(&quot;${1:*/5 * * * *}&quot;)
+def ${2:periodic_job}() -&gt; Bool:
+    ${0:return True}</string>
+  <key>uuid</key>
+  <string>60B16CBD-6827-442B-A02F-683F20776083</string>
+</dict>
+</plist>

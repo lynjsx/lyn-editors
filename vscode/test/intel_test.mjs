@@ -1,4 +1,4 @@
-// Code intelligence (intel.js) in each of the 22 languages. `¦` marks the cursor.
+// Code intelligence (intel.js) in each of the 23 languages. `¦` marks the cursor.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -477,6 +477,31 @@ Items! = |_props| {
     </section>
 }
 `, local: 'draft', param: 'label', lambda: 'entry', fn: 'save_item!', helper: 'cleaned' },
+  lynmojo: {
+    text: `# Saves one item.
+@rpc
+def save_item(label: String) -> LynVal:
+    var cleaned = String(label.strip())
+    return lyn_arr([lyn_str(cleaned)])
+
+@component
+def Row(item: LynVal) -> String:
+    return <li>{item.get_str("name", "")}</li>
+
+@page("/items")
+def Items(props: LynVal) -> String:
+    var draft = state("")
+    var items = load_items()
+    return (
+        <section class="items">
+            <header>
+                <h1>Items and draft</h1>
+            </header>
+            {map(items, lambda entry: <Row item={entry} />)}
+            <button onClick={def(e): save_item(draft)}>Save</button>
+        </section>
+    )
+`, local: 'draft', param: 'label', lambda: 'entry', fn: 'save_item', helper: 'cleaned' },
 };
 
 function project(langId, files = {}) {
@@ -728,9 +753,10 @@ const FORMS = {
   lyngl: [['let total = 3', 'total'], ['let #(first, second) = #(1, 2)', 'second'], ['case x {\n@Ok(value) -> value¦\n@Error(_) -> 0\n}', 'value', 'self'], ['use item <- list.each(items)', 'item'], ['let assert Ok(got) = f()', 'got']],
   lync: [['int total = 0;', 'total'], ['const char *label = "x";', 'label'], ['LynVal *aa = NULL, *bb = NULL;', 'bb'], ['for (int idx = 0; idx < 3; idx++) {\n@use(idx¦);\n}', 'idx', 'self'], ['int64_t count3 = 0;', 'count3']],
   lyncpp: [['auto total = 0;', 'total'], ['const std::string monday = "a", weekLabel = "b";', 'weekLabel'], ['int64_t id2 = 0, project_id = 0;', 'project_id'], ['for (const auto& item : items) {\n@use(item¦);\n}', 'item', 'self'], ['auto [first, second] = pair;', 'second'], ['try { x(); } catch (const std::exception& err) {\n@use(err¦);\n}', 'err', 'self'], ['std::vector<int> nums;', 'nums']],
+  lynmojo: [['var total: Int = 0', 'total'], ['comptime limit = 10', 'limit'], ['for idx, item in enumerate(items):\n@print(idx¦)', 'idx', 'self'], ['var out = lyn_arr()', 'out'], ['var actor = load_actor()', 'actor'], ['try:\n@pass\nexcept Error as problem:\n@print(problem¦)', 'problem', 'self']],
 };
 // A block inside the function, where the name is typed (¦).
-const NESTED = { lyn: 'if ($x > 2) { ¦ }', lyng: 'if x > 2 { ¦ }', lynr: 'if x > 2\n@¦\nend', lynp: 'if ($x > 2) { ¦ }', lynpy: 'if x > 2:\n@¦', lynj: 'if (x > 2) { ¦ }', lyncs: 'if (x > 2) { ¦ }', lynl: 'if x > 2 then\n@¦\nend', lynz: 'if (x > 2) { ¦ }', lynrs: 'if x > 2 { ¦ }', lynd: 'if (x > 2) { ¦ }', lynx: 'if x > 2 do\n@¦\nend', lyne: 'case X > 2 of true -> ¦; _ -> ok end,', lyno: 'if x > 2 then ¦ else ();', lyns: 'if x > 2 { ¦ }', lynt: 'if {$x > 2} { ¦ }', lyngl: 'case x > 2 { True -> ¦ False -> 0 }', lync: 'if (x > 2) { ¦ }', lyncpp: 'if (x > 2) { ¦ }' };
+const NESTED = { lyn: 'if ($x > 2) { ¦ }', lyng: 'if x > 2 { ¦ }', lynr: 'if x > 2\n@¦\nend', lynp: 'if ($x > 2) { ¦ }', lynpy: 'if x > 2:\n@¦', lynj: 'if (x > 2) { ¦ }', lyncs: 'if (x > 2) { ¦ }', lynl: 'if x > 2 then\n@¦\nend', lynz: 'if (x > 2) { ¦ }', lynrs: 'if x > 2 { ¦ }', lynd: 'if (x > 2) { ¦ }', lynx: 'if x > 2 do\n@¦\nend', lyne: 'case X > 2 of true -> ¦; _ -> ok end,', lyno: 'if x > 2 then ¦ else ();', lyns: 'if x > 2 { ¦ }', lynt: 'if {$x > 2} { ¦ }', lyngl: 'case x > 2 { True -> ¦ False -> 0 }', lync: 'if (x > 2) { ¦ }', lyncpp: 'if (x > 2) { ¦ }', lynmojo: 'if x > 2:\n@¦' };
 
 /** The page with the declaration and the block where the name is typed, right after the page's own local. */
 function nestedUse(langId, decl, name, how) {
@@ -738,7 +764,7 @@ function nestedUse(langId, decl, name, how) {
   const lines = p.text.split('\n');
   const i = lines.findIndex((l) => new RegExp(`(^|[^\\w$])${p.local.replace(/[$]/g, '\\$')}\\b`).test(l));
   const indent = lines[i].match(/^\s*/)[0];
-  const step = langId === 'lyng' ? '\t' : langId === 'lynpy' ? '    ' : '  ';
+  const step = langId === 'lyng' ? '\t' : (langId === 'lynpy' || langId === 'lynmojo') ? '    ' : '  ';
   const bare = name.replace(/^[$@%]/, '');
   const typed = (name.match(/^[$@%]/) || [langId === 'lynt' ? '$' : ''])[0] + bare.slice(0, Math.max(1, bare.length - 1));
   const block = how === 'self' ? decl.replace(new RegExp(`${name.replace(/[$]/g, '\\$').replace(/^\\?[$@%]/, '[$@%]?')}¦`), `${typed}¦`)
@@ -845,4 +871,94 @@ Index! = |_props| {
 
   // Zero false-positive tag problems
   assert.deepEqual(tagProblems('lynroc', text), []);
+});
+
+test('lynmojo: Mojo 1.3.0 def/fn/struct, var/comptime, ownership params, inline def(e):, and pkg/lyn/*.mojo modules', () => {
+  const fw = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-mojo-'));
+  fs.mkdirSync(path.join(fw, 'pkg', 'lyn'), { recursive: true });
+  fs.writeFileSync(path.join(fw, 'pkg', 'lyn', 'db.mojo'), '# Run a SQL query.\ndef query(sql: String) -> LynVal:\n    return LynVal()\n');
+  fs.writeFileSync(path.join(fw, 'pkg', 'lyn', 'page.mojo'), '# Set page title.\ndef title(value: String):\n    pass\n');
+  fs.writeFileSync(path.join(fw, 'pkg', 'lyn', 'val.mojo'), 'struct LynVal:\n    var raw: String\n    def get_str(self, key: String, default: String = "") -> String:\n        return default\n\n# Build JSON object.\ndef lyn_obj() -> LynVal:\n    return LynVal()\n');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lyn-intel-mojo-'));
+  fs.mkdirSync(path.join(root, 'app'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'app', 'board_engine.mojo'), '# Current signed-in user.\ndef current_user() -> LynVal:\n    return lyn_obj()\n');
+  const index = new ProjectIndex('lynmojo', root, fw);
+  const pagePath = path.join(root, 'ui/Pages/index.lynmojo');
+  const text = `import board_engine
+
+fn helper(mut target: LynVal, read label: String, owned tag: String) -> String:
+    return label
+
+@rpc
+@public
+def ping_server(message: String = "") -> LynVal:
+    var out = lyn_obj()
+    return out
+
+@page("/")
+def index(props: LynVal) -> String:
+    page.title("SprintFlow")
+    var user = board_engine.current_user()
+    var rows = db.query("SELECT * FROM tasks")
+    var count = state(0)
+    var theme = context("theme", "light")
+    var feed = live("tasks", rows)
+    return (
+        <section>
+            <h1>{props.get_str("title", "")}</h1>
+            <form onSubmit={def(ev):
+                ev.preventDefault()
+                count = count + 1
+                var reply = ping_server(theme)
+            }>
+                <button type="submit">{count}</button>
+            </form>
+            <ul>
+                {[<li key={r.get_str("id", "")}>{r.get_str("title", "")}</li> for r in feed.items()]}
+            </ul>
+        </section>
+    )
+`;
+  // Ownership params (mut / read / owned) resolve cleanly
+  const labelHit = resolveAt(index, pagePath, text, text.indexOf('return label') + 8);
+  assert.ok(labelHit, 'read label param did not resolve');
+  assert.equal(labelHit.symbol.name, 'label');
+  assert.equal(labelHit.symbol.type, 'String');
+
+  // Contextual keyword variable `var out = ...` resolves cleanly
+  const outHit = resolveAt(index, pagePath, text, text.indexOf('return out') + 8);
+  assert.ok(outHit, 'var out did not resolve');
+  assert.equal(outHit.symbol.name, 'out');
+
+  // Inline def(ev): parameter resolves inside event handler
+  const evHit = resolveAt(index, pagePath, text, text.indexOf('ev.preventDefault') + 1);
+  assert.ok(evHit, 'inline def(ev) param did not resolve');
+  assert.equal(evHit.symbol.name, 'ev');
+
+  // @page("/") def index(...) is recognized as a component
+  const indexSym = index.file(pagePath, text).symbols.find((s) => s.name === 'index');
+  assert.equal(indexSym.kind, 'component');
+
+  // Framework modules db.query, page.title, LynVal.get_str, and bare lyn_obj resolve
+  const dbQuery = resolveAt(index, pagePath, text, text.indexOf('db.query') + 4);
+  assert.ok(dbQuery && dbQuery.framework, 'db.query did not resolve from pkg/lyn/db.mojo');
+  assert.match(dbQuery.symbol.doc, /Run a SQL query/);
+
+  const pageTitle = resolveAt(index, pagePath, text, text.indexOf('page.title') + 6);
+  assert.ok(pageTitle && pageTitle.framework, 'page.title did not resolve from pkg/lyn/page.mojo');
+
+  const lynObj = resolveAt(index, pagePath, text, text.indexOf('lyn_obj') + 2);
+  assert.ok(lynObj && lynObj.framework, 'lyn_obj did not resolve from pkg/lyn/val.mojo');
+
+  const getStr = resolveAt(index, pagePath, text, text.indexOf('props.get_str') + 7);
+  assert.ok(getStr && getStr.framework, 'props.get_str did not resolve from struct LynVal');
+  assert.equal(getStr.symbol.owner, 'LynVal');
+
+  // Cross-file project module board_engine.current_user resolves
+  const curUser = resolveAt(index, pagePath, text, text.indexOf('board_engine.current_user') + 14);
+  assert.ok(curUser && !curUser.framework, 'board_engine.current_user did not resolve from app/board_engine.mojo');
+  assert.match(curUser.symbol.doc, /Current signed-in user/);
+
+  // Zero false-positive tag problems
+  assert.deepEqual(tagProblems('lynmojo', text), []);
 });

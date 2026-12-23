@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Component</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojocomp</string>
+  <key>content</key>
+  <string>@component
+def ${1:card}(props: LynVal) -&gt; String:
+    var title = props.get_str(&quot;title&quot;, &quot;&quot;)
+    return (
+        &lt;section class=&quot;${2:card}&quot;&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;$0
+        &lt;/section&gt;
+    )</string>
+  <key>uuid</key>
+  <string>B2E572A5-3217-4E1B-AA1F-1C6B10EF9C91</string>
+</dict>
+</plist>

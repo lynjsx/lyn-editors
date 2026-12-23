@@ -176,6 +176,14 @@
         "lsp"
       ],
       "selector": "source.lynroc"
+    },
+    "lyn-lynmojo": {
+      "enabled": true,
+      "command": [
+        "lynmojo",
+        "lsp"
+      ],
+      "selector": "source.lynmojo"
     }
   }
 }

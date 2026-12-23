@@ -29,6 +29,7 @@ snippets = [
   "./snippets/lyn c++.json",
   "./snippets/lyn pascal.json",
   "./snippets/lyn roc.json",
+  "./snippets/lyn mojo.json",
 ]
 
 [grammars.lyn]
@@ -228,3 +229,12 @@ path = "tree-sitter/lynroc"
 [language_servers.lynroc-lsp]
 name = "Lyn Roc"
 languages = ["Lyn Roc"]
+
+[grammars.lynmojo]
+repository = "https://github.com/lynjsx/lyn-editors"
+rev = "4a248dcda9425b5debd09754d2283b04627be541"
+path = "tree-sitter/lynmojo"
+
+[language_servers.lynmojo-lsp]
+name = "Lyn Mojo"
+languages = ["Lyn Mojo"]

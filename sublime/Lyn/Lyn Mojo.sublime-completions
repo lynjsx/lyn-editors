@@ -1,0 +1,95 @@
+{
+  "scope": "source.lynmojo",
+  "completions": [
+    {
+      "trigger": "mojopage",
+      "contents": "@page(\"/${1:items}\")\ndef ${2:index}(props: LynVal) -> String:\n    page.title(\"${3:Items}\")\n    return (\n        <main>\n            <h1>${0:Items}</h1>\n        </main>\n    )",
+      "details": "A routed page component in Lyn Mojo (Mojo 1.3.0)",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojolayout",
+      "contents": "@layout\ndef layout(props: LynVal) -> String:\n    page.title(\"${1:App}\")\n    page.head(\"<link rel=\\\"stylesheet\\\" href=\\\"/style.css\\\">\")\n    return (\n        <div class=\"page\">\n            <lyn-slot data-pe-slot=\"Layout\"></lyn-slot>$0\n        </div>\n    )",
+      "details": "A shared directory layout wrapper",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojonotfound",
+      "contents": "@not_found\ndef not_found(props: LynVal) -> String:\n    page.title(\"404 — Not Found\")\n    return (\n        <section>\n            <h1>404 — Page Not Found</h1>\n            <p><a href=\"/\">${0:Return home}</a></p>\n        </section>\n    )",
+      "details": "Custom 404 Not Found page component",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojocomp",
+      "contents": "@component\ndef ${1:card}(props: LynVal) -> String:\n    var title = props.get_str(\"title\", \"\")\n    return (\n        <section class=\"${2:card}\">\n            <h2>{title}</h2>$0\n        </section>\n    )",
+      "details": "A reusable JSX component in Lyn Mojo",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojoscomp",
+      "contents": "@page(\"/${1:counter}\")\ndef ${2:counter}(props: LynVal) -> String:\n    var ${3:count} = state(${4:0})\n    return (\n        <section>\n            <button type=\"button\" onClick={def(): ${3:count} = ${3:count} + 1}>\n                Count: {${3:count}}$0\n            </button>\n        </section>\n    )",
+      "details": "An interactive reactive island component using state()",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojostate",
+      "contents": "var ${1:value} = state(${0:\"\"})",
+      "details": "Declare reactive client island state with state()",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojoctx",
+      "contents": "var ${1:theme} = context(\"${2:theme}\", ${0:\"light\"})",
+      "details": "Read or provide shared cross-island reactive context",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojolive",
+      "contents": "var ${1:feed} = live(\"${2:updates}\", ${0:lyn_arr()})",
+      "details": "Subscribe reactive island state to a realtime SSE live() channel",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojorpc",
+      "contents": "@rpc\n@public\ndef ${1:save_item}(${2:name: String}) -> LynVal:\n    var clean = String(${3:name}.strip())\n    if clean.byte_length() == 0:\n        return lyn_throw(422, \"${4:Name is required.}\")\n    return lyn_obj([(\"ok\", lyn_bool(True)), (\"name\", lyn_str(clean))]$0)",
+      "details": "Server-side RPC function callable from interactive islands",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojoroute",
+      "contents": "@route(\"${1:GET}\", \"/api/${2:items}\")\ndef ${3:api_items}(req: LynVal) -> LynVal:\n    return lyn_obj([(\"ok\", lyn_bool(True))]$0)",
+      "details": "Custom HTTP / JSON REST API endpoint",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojoadmin",
+      "contents": "@admin(group=\"${1:Dashboard}\", type=\"${2:table}\", title=\"${3:Overview}\", order=${4:1})\ndef ${5:admin_overview}() -> LynVal:\n    return db.query(\"${0:SELECT * FROM items ORDER BY id DESC}\")",
+      "details": "Auto-discovered /_lyn/admin Console panel",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojoperm",
+      "contents": "@rpc\n@auth\n@permission(\"${1:items.manage}\")\ndef ${2:delete_item}(id: Int) -> LynVal:\n    _ = db.exec(\"DELETE FROM ${3:items} WHERE id = ?\", [lyn_int(id)])\n    return lyn_obj([(\"ok\", lyn_bool(True))]$0)",
+      "details": "RBAC permission-gated server action",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojodb",
+      "contents": "var ${1:rows} = db.query(\"${2:SELECT id, name FROM items WHERE active = ?}\", [${0:lyn_int(1)}])",
+      "details": "Parameterized SQLite query via db.query()",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojosched",
+      "contents": "@schedule(\"${1:*/5 * * * *}\")\ndef ${2:periodic_job}() -> Bool:\n    ${0:return True}",
+      "details": "5-field Vixie cron scheduled task",
+      "kind": "snippet"
+    },
+    {
+      "trigger": "mojoservice",
+      "contents": "@service(\"${1:billing}\")\n@rpc\ndef ${2:handle_event}(payload: LynVal) -> LynVal:\n    return lyn_obj([(\"ok\", lyn_bool(True))]$0)",
+      "details": "Microservice RPC handler assigned via @service",
+      "kind": "snippet"
+    }
+  ]
+}

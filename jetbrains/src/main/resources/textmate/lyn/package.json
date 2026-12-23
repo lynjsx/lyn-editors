@@ -225,6 +225,16 @@
           ".lynroc"
         ],
         "configuration": "./lynroc.configuration.json"
+      },
+      {
+        "id": "lynmojo",
+        "aliases": [
+          "Lyn Mojo"
+        ],
+        "extensions": [
+          ".lynmojo"
+        ],
+        "configuration": "./lynmojo.configuration.json"
       }
     ],
     "grammars": [
@@ -337,6 +347,11 @@
         "language": "lynroc",
         "scopeName": "source.lynroc",
         "path": "./syntaxes/lynroc.tmLanguage.json"
+      },
+      {
+        "language": "lynmojo",
+        "scopeName": "source.lynmojo",
+        "path": "./syntaxes/lynmojo.tmLanguage.json"
       }
     ],
     "snippets": [
@@ -427,6 +442,10 @@
       {
         "language": "lynroc",
         "path": "./snippets/lynroc.json"
+      },
+      {
+        "language": "lynmojo",
+        "path": "./snippets/lynmojo.json"
       }
     ]
   }

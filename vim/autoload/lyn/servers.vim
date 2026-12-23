@@ -22,4 +22,5 @@ let lyn#servers#all = {
 \ 'lyncpp': {'id': 'lyncpp', 'name': 'Lyn C++', 'cli': 'lyncpp', 'project': ['bin/lyncpp'], 'markers': ['Makefile', 'CMakeLists.txt']},
 \ 'lynpa': {'id': 'lynpa', 'name': 'Lyn Pascal', 'cli': 'lynpa', 'project': ['bin/lynpa'], 'markers': ['Makefile']},
 \ 'lynroc': {'id': 'lynroc', 'name': 'Lyn Roc', 'cli': 'lynroc', 'project': ['bin/lynroc'], 'markers': ['Makefile', 'platform/main.roc']},
+\ 'lynmojo': {'id': 'lynmojo', 'name': 'Lyn Mojo', 'cli': 'lynmojo', 'project': ['bin/lynmojo'], 'markers': ['Makefile', 'pixi.toml', 'mojoproject.toml']},
 \ }

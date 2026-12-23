@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Admin Panel</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojoadmin</string>
+  <key>content</key>
+  <string>@admin(group=&quot;${1:Dashboard}&quot;, type=&quot;${2:table}&quot;, title=&quot;${3:Overview}&quot;, order=${4:1})
+def ${5:admin_overview}() -&gt; LynVal:
+    return db.query(&quot;${0:SELECT * FROM items ORDER BY id DESC}&quot;)</string>
+  <key>uuid</key>
+  <string>9A8552C5-1A37-4AF7-AAB7-B447748FBCB1</string>
+</dict>
+</plist>

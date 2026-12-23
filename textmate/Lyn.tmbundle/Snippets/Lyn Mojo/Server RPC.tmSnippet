@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Server RPC</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojorpc</string>
+  <key>content</key>
+  <string>@rpc
+@public
+def ${1:save_item}(${2:name: String}) -&gt; LynVal:
+    var clean = String(${3:name}.strip())
+    if clean.byte_length() == 0:
+        return lyn_throw(422, &quot;${4:Name is required.}&quot;)
+    return lyn_obj([(&quot;ok&quot;, lyn_bool(True)), (&quot;name&quot;, lyn_str(clean))]$0)</string>
+  <key>uuid</key>
+  <string>E0B9643D-E82F-4CAB-A027-60BFA07F680B</string>
+</dict>
+</plist>

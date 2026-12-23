@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>State</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojostate</string>
+  <key>content</key>
+  <string>var ${1:value} = state(${0:&quot;&quot;})</string>
+  <key>uuid</key>
+  <string>D2495E45-527B-4A3B-AA73-F80BB8CBF07D</string>
+</dict>
+</plist>

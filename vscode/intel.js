@@ -264,6 +264,23 @@ const SPECS = {
       /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g,
     ],
   },
+  lynmojo: {
+    exts: ['.lynmojo', '.mojo'], line: ['#'], triple: ['"""', "'''"], body: 'indent', params: 'plain', fstring: true,
+    functions: [/^[ \t]*(?:def|fn)\s+(?<name>[A-Za-z_]\w*)(?:\[[^\]]*\])?\s*\(/gm],
+    classes: [/^[ \t]*(?:struct|trait)\s+(?<name>[A-Z]\w*)/gm],
+    fields: [/^[ \t]+var\s+(?<name>[A-Za-z_]\w*)\s*(?::\s*(?<type>[^=\n]+?))?(?:\s*=|\s*$)/gm],
+    consts: [/^(?:comptime|alias|var)\s+(?<name>[A-Za-z_]\w*)\s*(?::[^=\n]+)?=/gm],
+    vars: [
+      { re: /^[ \t]+(?:var|comptime|alias)\s+(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*(?::\s*(?<type>[^=\n]+?)\s*)?(?:=(?!=)|$)/gm },
+      { re: /^[ \t]+(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*(?::\s*(?<type>[^=\n]+?)\s*)?=(?!=)/gm, first: true },
+      { re: /\bfor\s+\(?(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)?\s+in\b/g },
+      { re: /\b(?:with|except)\b[^\n:]*\bas\s+(?<names>\w+)/g },
+    ],
+    inner: [
+      /\blambda\s+(?<names>[\w\s,*=]+?)\s*:/g,
+      /\bdef\s*\((?<names>[^()]*)\)\s*:/g,
+    ],
+  },
 };
 
 /** The framework's own helpers, read from the checkout the language's CLI runs from (first file: unqualified names). */
@@ -288,8 +305,9 @@ const FRAMEWORK_FILES = {
   lyncpp: ['include', 'src'],
   lynpa: ['src'],
   lynroc: ['platform', 'src'],
+  lynmojo: ['pkg/lyn'],
 };
-const HELPER_FILE = /^(?:LynBase\.(?:cs|java)|helpers\.(?:py|rb|lua)|Helpers\.pm)$/;
+const HELPER_FILE = /^(?:LynBase\.(?:cs|java)|helpers\.(?:py|rb|lua)|Helpers\.pm|(?:val|state)\.mojo)$/;
 
 /** Words of JavaScript that also stand in the browser code some ports allow inside a page. */
 const JS_WORDS = 'async await break case catch class const continue debugger default delete do else export extends false finally for '
@@ -356,6 +374,8 @@ const RESERVED = {
     + `to try type unit until uses var while with xor true false ${JS_WORDS}`,
   lynroc: 'if then else when is as match for in var return crash dbg expect import interface app package platform module exposes '
     + `imports provides requires generates where implements Bool ${JS_WORDS}`,
+  lynmojo: 'False None True alias and as assert async await break class comptime continue def del elif else except finally '
+    + 'fn for from global if import in is lambda mut nonlocal not or owned pass raise raises return struct trait try var while with yield',
 };
 const KEYWORDS_OF = Object.fromEntries(Object.entries(RESERVED).map(([id, words]) => [id, new Set(words.split(/\s+/))]));
 for (const w of [...KEYWORDS_OF.lynpa]) KEYWORDS_OF.lynpa.add(w[0].toUpperCase() + w.slice(1)).add(w.toUpperCase());
@@ -676,7 +696,7 @@ function bodyEnd(spec, text, code, declStart, after) {
 
 /** The comment right above a declaration (attributes and decorators may stand between), or a Python docstring. */
 function docAbove(spec, lines, line, langId) {
-  if (langId === 'lynpy') {
+  if (langId === 'lynpy' || langId === 'lynmojo') {
     for (let i = line; i < Math.min(lines.length, line + 12); i++) {
       const m = /^\s*(?:"""|''')(.*)/.exec(lines[i]);
       if (m) return m[1].replace(/(?:"""|''')\s*$/, '').trim();
@@ -746,7 +766,7 @@ function parseParams(style, list, offset, keywords = keywordsOf('')) {
         : style === 'go' ? /^\s*(?<name>[A-Za-z_]\w*)(?:\s+(?<type>\S.*))?$/s.exec(part)
           : style === 'swift' ? /^\s*(?:(?:_|[A-Za-z_]\w*)\s+)?(?<name>[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=]+))?/.exec(part)
             : style === 'cobol' ? /^\s*(?<name>[A-Za-z][A-Za-z0-9-]*)/.exec(part)
-              : /^[\s*&]*(?:(?:comptime|mut|ref)\s+)?(?<name>[$@%]?[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\\]+))?/.exec(part);
+              : /^[\s*&]*(?:(?:comptime|mut|out|read|owned|ref|var)\s+)?(?<name>[$@%]?[A-Za-z_]\w*)(?:\s*:\s*(?<type>[^=\\]+))?/.exec(part);
     if (m) {
       const name = m.groups.name;
       const searchFrom = style === 'typed' || style === 'php' ? (m.groups.type || '').length
@@ -890,10 +910,11 @@ function indexText(langId, text, file = '') {
           : spec.body === 'dot' ? after + Math.max(0, code.slice(after, to).indexOf('->'))
             : code.slice(after, to).search(/[{;]|=>/);
       if (spec.body === 'brace') sigEnd = sigEnd < 0 ? after : after + sigEnd;
-      else if (langId === 'lynpy') sigEnd = Math.max(after, code.indexOf(':', after));
+      else if (langId === 'lynpy' || langId === 'lynmojo') sigEnd = Math.max(after, code.indexOf(':', after));
       const start = langId === 'lynroc' ? decl : groupStart(m, 'name');
       const erlComp = langId === 'lyne' && /(?:^|\n)-(?:component|page)\b[^\n]*\n\s*$/.test(text.slice(0, decl));
-      const component = (/^[A-Z]/.test(m.groups.name) || erlComp) && (langId !== 'lyng' || /\blyn\.Node\b/.test(text.slice(after, sigEnd)) || (lynDotImport(text) && /(?:^|\))\s*Node\s*$/.test(text.slice(after, sigEnd))))
+      const mojoComp = langId === 'lynmojo' && /(?:^|\n)[ \t]*@(?:component|page|layout|not_found)\b[^\n]*(?:\n[ \t]*@[^\n]*)*\n[ \t]*$/.test(text.slice(0, decl));
+      const component = (/^[A-Z]/.test(m.groups.name) || erlComp || mojoComp) && (langId !== 'lyng' || /\blyn\.Node\b/.test(text.slice(after, sigEnd)) || (lynDotImport(text) && /(?:^|\))\s*Node\s*$/.test(text.slice(after, sigEnd))))
         && path.extname(file || `x${spec.exts[0]}`) === spec.exts[0];
       const fn = add({
         name: m.groups.name, kind: component ? 'component' : 'function', start, decl, bodyFrom: after, to,
@@ -1100,6 +1121,10 @@ function membersOf(project, doc, qualifier, at, open) {
     const pkg = files.filter((f) => f.pkg === qualifier && f !== doc).flatMap((f) => f.symbols.filter((s) => /^[A-Z]/.test(s.name) && !s.owner && s.kind !== 'parameter' && s.from === undefined));
     if (pkg.length) return pkg;
   }
+  if (langId === 'lynmojo' && !findLocal(doc, qualifier, at)) {
+    const mod = files.find((f) => path.basename(f.file, '.mojo') === qualifier);
+    if (mod) return mod.symbols.filter((s) => (isMember(s) || s.kind === 'class') && !s.owner && s.from === undefined);
+  }
   const bound = langId === 'lynl' ? new RegExp(String.raw`\blocal\s+${qualifier}\s*=\s*require\s*\(?\s*["']([\w./-]+)["']`).exec(doc.text)
     : langId === 'lynz' ? new RegExp(String.raw`\bconst\s+${qualifier}\s*=\s*@import\("([\w./-]+)"\)`).exec(doc.text) : null;
   if (bound) {
@@ -1214,7 +1239,7 @@ function resolveAt(project, file, text, at, others = new Map()) {
   }
   for (const f of project.frameworkFiles()) {
     if (!HELPER_FILE.test(path.basename(f.file)) && langId !== 'lyng') continue;
-    const s = f.symbols.find((x) => x.name === word.name && x.kind !== 'parameter' && x.from === undefined);
+    const s = f.symbols.find((x) => x.name === word.name && x.kind !== 'parameter' && x.from === undefined && (langId !== 'lynmojo' || !x.owner));
     if (s && langId !== 'lyng') return hit(s, true);
     if (s && f.pkg === 'lyn' && !s.owner && /^[A-Z]/.test(s.name) && lynDotImport(text)) return hit(s, true);
   }
@@ -1275,7 +1300,7 @@ function completeAt(project, file, text, at, others = new Map()) {
   const elsewhere = project.all(open).filter((f) => f !== doc).flatMap((f) => f.symbols.filter((s) => s.from === undefined
     && (s.kind === 'class' || (!s.owner && s.kind !== 'field' && (langId !== 'lyng' || path.dirname(f.file) === path.dirname(file))))));
   const helpers = project.frameworkFiles().filter((f) => HELPER_FILE.test(path.basename(f.file)))
-    .flatMap((f) => f.symbols.filter((s) => s.kind === 'function' && !s.name.startsWith('_') && !/\bprivate\b/.test(s.signature)));
+    .flatMap((f) => f.symbols.filter((s) => s.kind === 'function' && !s.name.startsWith('_') && !/\bprivate\b/.test(s.signature) && (langId !== 'lynmojo' || !s.owner)));
   if (langId === 'lyng' && lynDotImport(text)) {
     helpers.push(...project.frameworkFiles().filter((f) => f.pkg === 'lyn')
       .flatMap((f) => f.symbols.filter((s) => /^[A-Z]/.test(s.name) && !s.owner && s.from === undefined && s.kind !== 'parameter')));

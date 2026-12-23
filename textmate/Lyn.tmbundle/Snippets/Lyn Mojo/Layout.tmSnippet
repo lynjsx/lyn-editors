@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Layout</string>
+  <key>scope</key>
+  <string>source.lynmojo</string>
+  <key>tabTrigger</key>
+  <string>mojolayout</string>
+  <key>content</key>
+  <string>@layout
+def layout(props: LynVal) -&gt; String:
+    page.title(&quot;${1:App}&quot;)
+    page.head(&quot;&lt;link rel=\&quot;stylesheet\&quot; href=\&quot;/style.css\&quot;&gt;&quot;)
+    return (
+        &lt;div class=&quot;page&quot;&gt;
+            &lt;lyn-slot data-pe-slot=&quot;Layout&quot;&gt;&lt;/lyn-slot&gt;$0
+        &lt;/div&gt;
+    )</string>
+  <key>uuid</key>
+  <string>C4550C15-4447-484B-AC4F-089740D70027</string>
+</dict>
+</plist>

@@ -1,8 +1,8 @@
 {
   "name": "lyn-vscode",
   "displayName": "Lyn (Multi-Language JSX)",
-  "description": "Unified language support for the Lyn ecosystem across all 22 languages — Lyn PHP (.lyn), Lyn Go (.lyng), Lyn Rails (.lynr), Lyn Perl (.lynp), Lyn Python (.lynpy), Lyn Java (.lynj), Lyn C# (.lyncs), Lyn Lua (.lynl), Lyn Zig (.lynz), Lyn Rust (.lynrs), Lyn Dart (.lynd), Lyn Elixir (.lynx), Lyn Erlang (.lyne), Lyn OCaml (.lyno), Lyn COBOL (.lyncb), Lyn Swift (.lyns), Lyn Tcl (.lynt), Lyn Gleam (.lyngl), Lyn C (.lync), Lyn C++ (.lyncpp), Lyn Pascal (.lynpa), and Lyn Roc (.lynroc): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
-  "version": "0.9.8",
+  "description": "Unified language support for the Lyn ecosystem across all 23 languages — Lyn PHP (.lyn), Lyn Go (.lyng), Lyn Rails (.lynr), Lyn Perl (.lynp), Lyn Python (.lynpy), Lyn Java (.lynj), Lyn C# (.lyncs), Lyn Lua (.lynl), Lyn Zig (.lynz), Lyn Rust (.lynrs), Lyn Dart (.lynd), Lyn Elixir (.lynx), Lyn Erlang (.lyne), Lyn OCaml (.lyno), Lyn COBOL (.lyncb), Lyn Swift (.lyns), Lyn Tcl (.lynt), Lyn Gleam (.lyngl), Lyn C (.lync), Lyn C++ (.lyncpp), Lyn Pascal (.lynpa), Lyn Roc (.lynroc), and Lyn Mojo (.lynmojo): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
+  "version": "0.9.9",
   "publisher": "lyn-framework",
   "license": "MIT",
   "icon": "icon.png",
@@ -60,6 +60,7 @@
     "freepascal",
     "fpc",
     "roc",
+    "mojo",
     "lyng",
     "lynr",
     "lynp",
@@ -81,6 +82,7 @@
     "lyncpp",
     "lynpa",
     "lynroc",
+    "lynmojo",
     "jsx",
     "components",
     "lsp"
@@ -107,7 +109,8 @@
     "onLanguage:lync",
     "onLanguage:lyncpp",
     "onLanguage:lynpa",
-    "onLanguage:lynroc"
+    "onLanguage:lynroc",
+    "onLanguage:lynmojo"
   ],
   "main": "./extension.js",
   "contributes": {
@@ -333,6 +336,16 @@
         }
       },
       {
+        "id": "lynmojo",
+        "aliases": ["Lyn Mojo", "Lyn-Mojo", "lynmojo"],
+        "extensions": [".lynmojo"],
+        "configuration": "./language-configurations/lynmojo.json",
+        "icon": {
+          "light": "./icons/lynmojo-light.svg",
+          "dark": "./icons/lynmojo-dark.svg"
+        }
+      },
+      {
         "id": "tcl",
         "aliases": ["Tcl", "tcl"],
         "extensions": [".tcl", ".tm", ".tk"],
@@ -367,6 +380,7 @@
       { "language": "lyncpp", "scopeName": "source.lyncpp", "path": "./syntaxes/lyncpp.tmLanguage.json" },
       { "language": "lynpa", "scopeName": "source.lynpa", "path": "./syntaxes/lynpa.tmLanguage.json" },
       { "language": "lynroc", "scopeName": "source.lynroc", "path": "./syntaxes/lynroc.tmLanguage.json" },
+      { "language": "lynmojo", "scopeName": "source.lynmojo", "path": "./syntaxes/lynmojo.tmLanguage.json" },
       { "language": "tcl", "scopeName": "source.tcl", "path": "./syntaxes/tcl.tmLanguage.json" }
     ],
     "snippets": [
@@ -391,7 +405,8 @@
       { "language": "lync", "path": "./snippets/lync.json" },
       { "language": "lyncpp", "path": "./snippets/lyncpp.json" },
       { "language": "lynpa", "path": "./snippets/lynpa.json" },
-      { "language": "lynroc", "path": "./snippets/lynroc.json" }
+      { "language": "lynroc", "path": "./snippets/lynroc.json" },
+      { "language": "lynmojo", "path": "./snippets/lynmojo.json" }
     ],
     "commands": [
       {
@@ -454,17 +469,17 @@
       "editor/title": [
         {
           "command": "lyn.compilePreview",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/",
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc|mojo)?$/",
           "group": "navigation"
         },
         {
           "command": "lyn.serve",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/",
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc|mojo)?$/",
           "group": "navigation"
         },
         {
           "command": "lyn.openStudio",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/",
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc|mojo)?$/",
           "group": "navigation"
         },
         {
@@ -476,19 +491,19 @@
       "commandPalette": [
         {
           "command": "lyn.compilePreview",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc|mojo)?$/"
         },
         {
           "command": "lyn.build",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc|mojo)?$/"
         },
         {
           "command": "lyn.check",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc|mojo)?$/"
         },
         {
           "command": "lyn.list",
-          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc)?$/"
+          "when": "editorLangId =~ /^lyn(g|r|p|py|j|cs|l|z|rs|d|x|e|o|cb|s|t|gl|c|cpp|pa|roc|mojo)?$/"
         }
       ]
     },
@@ -620,6 +635,11 @@
           "default": "",
           "description": "Custom path to the Lyn Roc CLI (`lynroc`) binary. Leave empty to auto-detect."
         },
+        "lyn.mojo.binPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Lyn Mojo CLI (`lynmojo`) binary. Leave empty to auto-detect."
+        },
         "lyn.diagnostics.enable": {
           "type": "boolean",
           "default": true,
@@ -691,7 +711,8 @@
       { "language": "lync" },
       { "language": "lyncpp" },
       { "language": "lynpa" },
-      { "language": "lynroc" }
+      { "language": "lynroc" },
+      { "language": "lynmojo" }
     ]
   }
 }
