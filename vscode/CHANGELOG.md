@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **A second file extension for every language**: `l` and the language's own. `.lphp`, `.lgo`, `.lrb`, `.lpy`, `.lrs` and the others (the list is in the README) are the same as `.lyn`, `.lyng`, `.lynr`, `.lynpy`, `.lynrs`: colors, icons, snippets, suggestions, errors and debugging work in both, also from one to the other. The Lyn of your project has to know them too: this comes with each language's next release.
+
 ## 0.9.10
 - **Lyn Mojo** (`.lynmojo`) is the 23rd language.
   - Colors, icons, closing tags and 15 snippets: type `mojo` to see them.

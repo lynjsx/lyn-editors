@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynroc</string>
+    <string>lroc</string>
   </array>
   <key>patterns</key>
   <array>

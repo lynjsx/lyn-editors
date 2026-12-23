@@ -5,7 +5,8 @@
       "scope": "source.lynl",
       "path": ".",
       "file-types": [
-        "lynl"
+        "lynl",
+        "llua"
       ],
       "highlights": "queries/highlights.scm"
     }

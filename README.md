@@ -23,6 +23,10 @@ The VS Code extension is in [`vscode/`](vscode). In VS Code, Cursor, Windsurf an
 | micro | ✓ | – | – | – | – | `micro` |
 | nano | ✓ | ✓ | – | – | – | `nano` |
 
+Each language has two file extensions, and every plugin knows both: Lyn's own (`.lyn`, `.lynpy`, `.lynrs`) and `l` with the
+language's (`.lphp`, `.lpy`, `.lrs`). The [whole list](vscode/README.md). Vim has other languages for `.lex` (Lex; here Elixir) and
+`.lc` (Elsa; here C), so there these two are Lyn's only below a folder with a `lyn.json`.
+
 ## The language server
 
 Every Lyn language has its own server: `lynpy lsp`, `lynr lsp` and so on. The plugins find it on the `PATH`.

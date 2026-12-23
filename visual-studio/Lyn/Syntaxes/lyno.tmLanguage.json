@@ -3,7 +3,8 @@
   "name": "Lyn OCaml",
   "scopeName": "source.lyno",
   "fileTypes": [
-    "lyno"
+    "lyno",
+    "lml"
   ],
   "patterns": [
     {

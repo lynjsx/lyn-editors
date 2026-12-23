@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lyn</string>
+    <string>lphp</string>
   </array>
   <key>patterns</key>
   <array>

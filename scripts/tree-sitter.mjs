@@ -16,11 +16,11 @@ const heredoc = { lyn: 'HEREDOC_PHP', lynr: 'HEREDOC_RUBY', lynp: 'HEREDOC_RUBY'
 async function make(l) {
   const dir = path.join(root, 'tree-sitter', l.id);
   fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
-  const { words, projectBins, markers, scope, name, cli: _, ext, ...syntax } = l;
+  const { words, projectBins, markers, scope, name, cli: _, ext, ext2, ...syntax } = l;
   fs.writeFileSync(path.join(dir, 'grammar.js'), `// Made by scripts/tree-sitter.mjs\nmodule.exports = require('../common/grammar.js')(${JSON.stringify(syntax)});\n`);
   fs.writeFileSync(path.join(dir, 'src/scanner.c'), `// Made by scripts/tree-sitter.mjs\n#define LYN(name) tree_sitter_${l.id}_external_scanner_##name\n${heredoc[l.id] ? `#define HEREDOC ${heredoc[l.id]}\n` : ''}${fs.readFileSync(path.join(root, 'tree-sitter/common/scanner.h'), 'utf8')}`);
   fs.writeFileSync(path.join(dir, 'tree-sitter.json'), JSON.stringify({
-    grammars: [{ name: l.id, scope: l.scope, path: '.', 'file-types': [l.ext], highlights: 'queries/highlights.scm' }],
+    grammars: [{ name: l.id, scope: l.scope, path: '.', 'file-types': [l.ext, l.ext2], highlights: 'queries/highlights.scm' }],
     metadata: { version: '0.1.0', license: 'MIT', description: `${l.name} grammar`, links: { repository: 'https://github.com/lynjsx/lyn-editors' } }, bindings: {},
   }, null, 2) + '\n');
   await run(cli, ['generate', '--abi', '14'], { cwd: dir, maxBuffer: 1e8 });

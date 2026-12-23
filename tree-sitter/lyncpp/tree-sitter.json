@@ -5,7 +5,8 @@
       "scope": "source.lyncpp",
       "path": ".",
       "file-types": [
-        "lyncpp"
+        "lyncpp",
+        "lcpp"
       ],
       "highlights": "queries/highlights.scm"
     }

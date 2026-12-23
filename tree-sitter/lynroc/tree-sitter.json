@@ -5,7 +5,8 @@
       "scope": "source.lynroc",
       "path": ".",
       "file-types": [
-        "lynroc"
+        "lynroc",
+        "lroc"
       ],
       "highlights": "queries/highlights.scm"
     }

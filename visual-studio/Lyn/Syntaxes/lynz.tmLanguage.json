@@ -3,7 +3,8 @@
   "name": "Lyn Zig",
   "scopeName": "source.lynz",
   "fileTypes": [
-    "lynz"
+    "lynz",
+    "lzig"
   ],
   "patterns": [
     {

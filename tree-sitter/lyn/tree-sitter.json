@@ -5,7 +5,8 @@
       "scope": "source.lyn",
       "path": ".",
       "file-types": [
-        "lyn"
+        "lyn",
+        "lphp"
       ],
       "highlights": "queries/highlights.scm"
     }

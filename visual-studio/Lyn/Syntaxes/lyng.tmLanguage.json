@@ -3,7 +3,8 @@
   "name": "Lyn Go",
   "scopeName": "source.lyng",
   "fileTypes": [
-    "lyng"
+    "lyng",
+    "lgo"
   ],
   "patterns": [
     {

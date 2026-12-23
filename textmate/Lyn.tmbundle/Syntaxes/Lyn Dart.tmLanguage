@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynd</string>
+    <string>ldart</string>
   </array>
   <key>patterns</key>
   <array>

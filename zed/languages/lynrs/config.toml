@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Rust"
 grammar = "lynrs"
-path_suffixes = ["lynrs"]
+path_suffixes = ["lynrs", "lrs"]
 line_comments = ["// "]
 block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 0 }
 brackets = [

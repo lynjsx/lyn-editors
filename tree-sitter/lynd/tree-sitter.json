@@ -5,7 +5,8 @@
       "scope": "source.lynd",
       "path": ".",
       "file-types": [
-        "lynd"
+        "lynd",
+        "ldart"
       ],
       "highlights": "queries/highlights.scm"
     }

@@ -18,7 +18,7 @@ let failed = 0;
 const report = (name, problems, note = '') => { if (problems.length) failed++; console.log(`${problems.length ? 'FAIL' : 'ok  '} ${name}${note && `: ${note}`}`); for (const p of problems.slice(0, 8)) console.log(`     ${p.slice(0, 300)}`); };
 const left = (name, why) => console.log(`--   ${name}: left out, ${why}`);
 
-const examples = Object.fromEntries(languages.map((l) => [l.ext, []]));
+const examples = Object.fromEntries(languages.flatMap((l) => { const files = []; return [[l.ext, files], [l.ext2, files]]; }));
 for (const e of fs.readdirSync(dev, { withFileTypes: true })) {
   if (e.isDirectory() && (e.name.startsWith('lyn-') || e.name === 'phpeir') && e.name !== path.basename(root)) {
     for (const f of walk(path.join(dev, e.name), (n) => examples[path.extname(n).slice(1)])) examples[path.extname(f).slice(1)].push(f);

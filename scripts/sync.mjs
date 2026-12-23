@@ -59,7 +59,7 @@ const languages = Object.values(LANGUAGES).map((spec) => {
   for (const mode of ['light', 'dark']) fs.copyFileSync(path.join(from, `icons/${id}-${mode}.svg`), path.join(root, `data/icons/${id}-${mode}.svg`));
   const name = spec.name.replace('Rails', 'Ruby');
   return {
-    id, name, ext: spec.ext.slice(1), scope: grammar.scopeName, host: spec.previewLang, cli: spec.cliName,
+    id, name, ext: spec.ext.slice(1), ext2: spec.ext2.slice(1), scope: grammar.scopeName, host: spec.previewLang, cli: spec.cliName,
     projectBins: id === 'lyn' ? ['vendor/bin/lyn', 'bin/lyn'] : spec.localBins.map((p) => p.join('/')).concat(id === 'lynpy' ? ['.venv/bin/lynpy', 'venv/bin/lynpy'] : []),
     ...hosts[id], words: collect(grammar),
   };

@@ -5,7 +5,8 @@
       "scope": "source.lyncs",
       "path": ".",
       "file-types": [
-        "lyncs"
+        "lyncs",
+        "lcs"
       ],
       "highlights": "queries/highlights.scm"
     }

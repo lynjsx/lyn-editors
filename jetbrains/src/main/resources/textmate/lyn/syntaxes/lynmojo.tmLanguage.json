@@ -3,7 +3,8 @@
   "name": "Lyn Mojo",
   "scopeName": "source.lynmojo",
   "fileTypes": [
-    "lynmojo"
+    "lynmojo",
+    "lmojo"
   ],
   "patterns": [
     {

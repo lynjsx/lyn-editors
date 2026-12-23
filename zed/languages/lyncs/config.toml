@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn C#"
 grammar = "lyncs"
-path_suffixes = ["lyncs"]
+path_suffixes = ["lyncs", "lcs"]
 line_comments = ["// "]
 block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 0 }
 brackets = [

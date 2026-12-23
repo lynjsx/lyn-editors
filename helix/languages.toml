@@ -8,7 +8,7 @@ args = ["vendor/bin/lyn", "lsp"]
 [[language]]
 name = "lyn"
 scope = "source.lyn"
-file-types = ["lyn"]
+file-types = ["lyn", "lphp"]
 roots = ["lyn.json", "composer.json"]
 comment-tokens = ["//", "#"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -27,7 +27,7 @@ args = ["lsp"]
 [[language]]
 name = "lyng"
 scope = "source.lyng"
-file-types = ["lyng"]
+file-types = ["lyng", "lgo"]
 roots = ["lyn.json", "go.mod"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -45,7 +45,7 @@ args = ["lsp"]
 [[language]]
 name = "lynr"
 scope = "source.lynr"
-file-types = ["lynr"]
+file-types = ["lynr", "lrb"]
 roots = ["lyn.json", "Gemfile"]
 comment-tokens = ["#"]
 indent = { tab-width = 4, unit = "    " }
@@ -62,7 +62,7 @@ args = ["lsp"]
 [[language]]
 name = "lynp"
 scope = "source.lynp"
-file-types = ["lynp"]
+file-types = ["lynp", "lpl"]
 roots = ["lyn.json", "cpanfile", "Makefile.PL"]
 comment-tokens = ["#"]
 indent = { tab-width = 4, unit = "    " }
@@ -79,7 +79,7 @@ args = ["lsp"]
 [[language]]
 name = "lynpy"
 scope = "source.lynpy"
-file-types = ["lynpy"]
+file-types = ["lynpy", "lpy"]
 roots = ["lyn.json", "pyproject.toml"]
 comment-tokens = ["#"]
 indent = { tab-width = 4, unit = "    " }
@@ -96,7 +96,7 @@ args = ["lsp"]
 [[language]]
 name = "lynj"
 scope = "source.lynj"
-file-types = ["lynj"]
+file-types = ["lynj", "ljava"]
 roots = ["lyn.json", "pom.xml", "build.gradle"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -114,7 +114,7 @@ args = ["lsp"]
 [[language]]
 name = "lyncs"
 scope = "source.lyncs"
-file-types = ["lyncs"]
+file-types = ["lyncs", "lcs"]
 roots = ["lyn.json"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -132,7 +132,7 @@ args = ["lsp"]
 [[language]]
 name = "lynl"
 scope = "source.lynl"
-file-types = ["lynl"]
+file-types = ["lynl", "llua"]
 roots = ["lyn.json"]
 comment-tokens = ["--"]
 block-comment-tokens = { start = "--[[", end = "]]" }
@@ -150,7 +150,7 @@ args = ["lsp"]
 [[language]]
 name = "lynz"
 scope = "source.lynz"
-file-types = ["lynz"]
+file-types = ["lynz", "lzig"]
 roots = ["lyn.json", "build.zig"]
 comment-tokens = ["//"]
 indent = { tab-width = 4, unit = "    " }
@@ -167,7 +167,7 @@ args = ["lsp"]
 [[language]]
 name = "lynrs"
 scope = "source.lynrs"
-file-types = ["lynrs"]
+file-types = ["lynrs", "lrs"]
 roots = ["lyn.json", "Cargo.toml"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -185,7 +185,7 @@ args = ["lsp"]
 [[language]]
 name = "lynd"
 scope = "source.lynd"
-file-types = ["lynd"]
+file-types = ["lynd", "ldart"]
 roots = ["lyn.json", "pubspec.yaml"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -203,7 +203,7 @@ args = ["lsp"]
 [[language]]
 name = "lynx"
 scope = "source.lynx"
-file-types = ["lynx"]
+file-types = ["lynx", "lex"]
 roots = ["lyn.json", "mix.exs"]
 comment-tokens = ["#"]
 indent = { tab-width = 4, unit = "    " }
@@ -220,7 +220,7 @@ args = ["lsp"]
 [[language]]
 name = "lyne"
 scope = "source.lyne"
-file-types = ["lyne"]
+file-types = ["lyne", "lerl"]
 roots = ["lyn.json", "rebar.config"]
 comment-tokens = ["%"]
 indent = { tab-width = 4, unit = "    " }
@@ -237,7 +237,7 @@ args = ["lsp"]
 [[language]]
 name = "lyno"
 scope = "source.lyno"
-file-types = ["lyno"]
+file-types = ["lyno", "lml"]
 roots = ["lyn.json", "dune-project"]
 block-comment-tokens = { start = "(*", end = "*)" }
 indent = { tab-width = 4, unit = "    " }
@@ -254,7 +254,7 @@ args = ["lsp"]
 [[language]]
 name = "lyncb"
 scope = "source.lyncb"
-file-types = ["lyncb"]
+file-types = ["lyncb", "lcob"]
 roots = ["lyn.json"]
 comment-tokens = ["*>"]
 indent = { tab-width = 4, unit = "    " }
@@ -271,7 +271,7 @@ args = ["lsp"]
 [[language]]
 name = "lyns"
 scope = "source.lyns"
-file-types = ["lyns"]
+file-types = ["lyns", "lswift"]
 roots = ["lyn.json", "Package.swift"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -289,7 +289,7 @@ args = ["lsp"]
 [[language]]
 name = "lynt"
 scope = "source.lynt"
-file-types = ["lynt"]
+file-types = ["lynt", "ltcl"]
 roots = ["lyn.json"]
 comment-tokens = ["#"]
 indent = { tab-width = 4, unit = "    " }
@@ -306,7 +306,7 @@ args = ["lsp"]
 [[language]]
 name = "lyngl"
 scope = "source.lyngl"
-file-types = ["lyngl"]
+file-types = ["lyngl", "lgleam"]
 roots = ["lyn.json", "gleam.toml"]
 comment-tokens = ["//"]
 indent = { tab-width = 4, unit = "    " }
@@ -323,7 +323,7 @@ args = ["lsp"]
 [[language]]
 name = "lync"
 scope = "source.lync"
-file-types = ["lync"]
+file-types = ["lync", "lc"]
 roots = ["lyn.json", "Makefile", "CMakeLists.txt"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -341,7 +341,7 @@ args = ["lsp"]
 [[language]]
 name = "lyncpp"
 scope = "source.lyncpp"
-file-types = ["lyncpp"]
+file-types = ["lyncpp", "lcpp"]
 roots = ["lyn.json", "Makefile", "CMakeLists.txt"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "/*", end = "*/" }
@@ -359,7 +359,7 @@ args = ["lsp"]
 [[language]]
 name = "lynpa"
 scope = "source.lynpa"
-file-types = ["lynpa"]
+file-types = ["lynpa", "lpas"]
 roots = ["lyn.json", "Makefile"]
 comment-tokens = ["//"]
 block-comment-tokens = { start = "(*", end = "*)" }
@@ -377,7 +377,7 @@ args = ["lsp"]
 [[language]]
 name = "lynroc"
 scope = "source.lynroc"
-file-types = ["lynroc"]
+file-types = ["lynroc", "lroc"]
 roots = ["lyn.json", "Makefile", "platform/main.roc"]
 comment-tokens = ["#"]
 indent = { tab-width = 4, unit = "    " }
@@ -394,7 +394,7 @@ args = ["lsp"]
 [[language]]
 name = "lynmojo"
 scope = "source.lynmojo"
-file-types = ["lynmojo"]
+file-types = ["lynmojo", "lmojo"]
 roots = ["lyn.json", "Makefile", "pixi.toml", "mojoproject.toml"]
 comment-tokens = ["#"]
 indent = { tab-width = 4, unit = "    " }

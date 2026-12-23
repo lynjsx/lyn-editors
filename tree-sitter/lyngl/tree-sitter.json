@@ -5,7 +5,8 @@
       "scope": "source.lyngl",
       "path": ".",
       "file-types": [
-        "lyngl"
+        "lyngl",
+        "lgleam"
       ],
       "highlights": "queries/highlights.scm"
     }

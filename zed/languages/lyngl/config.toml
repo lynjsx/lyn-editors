@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Gleam"
 grammar = "lyngl"
-path_suffixes = ["lyngl"]
+path_suffixes = ["lyngl", "lgleam"]
 line_comments = ["// "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

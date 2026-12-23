@@ -3,7 +3,8 @@
   "name": "Lyn Dart",
   "scopeName": "source.lynd",
   "fileTypes": [
-    "lynd"
+    "lynd",
+    "ldart"
   ],
   "patterns": [
     {

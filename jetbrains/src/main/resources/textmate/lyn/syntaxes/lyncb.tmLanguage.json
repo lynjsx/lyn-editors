@@ -3,7 +3,8 @@
   "name": "Lyn COBOL",
   "scopeName": "source.lyncb",
   "fileTypes": [
-    "lyncb"
+    "lyncb",
+    "lcob"
   ],
   "patterns": [
     {

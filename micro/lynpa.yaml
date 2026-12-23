@@ -2,7 +2,7 @@
 filetype: lynpa
 
 detect:
-    filename: '\.lynpa$'
+    filename: '\.(lynpa|lpas)$'
 
 rules:
     - statement: '(?i)\b(Admin|Auth|Component|Layout|Middleware|NotFound|Page|Permission|Public|RateLimit|Route|Rpc|Schedule|Service|Unit|abstract|and|array|as|begin|break|case|cdecl|class|const|continue|default|div|do|downto|else|end|except|exit|external|file|finalization|finally|for|function|goto|if|implementation|in|inherited|initialization|inline|interface|is|let|mod|not|object|of|on|or|out|overload|override|packed|private|procedure|program|property|protected|public|published|raise|read|record|repeat|result|self|set|shl|shr|stdcall|then|threadvar|to|try|type|unit|until|uses|var|virtual|while|with|write|xor)\b'

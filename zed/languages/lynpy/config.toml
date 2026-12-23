@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Python"
 grammar = "lynpy"
-path_suffixes = ["lynpy"]
+path_suffixes = ["lynpy", "lpy"]
 line_comments = ["# "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

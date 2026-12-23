@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynj</string>
+    <string>ljava</string>
   </array>
   <key>patterns</key>
   <array>

@@ -3,7 +3,8 @@
   "name": "Lyn C++",
   "scopeName": "source.lyncpp",
   "fileTypes": [
-    "lyncpp"
+    "lyncpp",
+    "lcpp"
   ],
   "patterns": [
     {

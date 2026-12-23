@@ -3,7 +3,8 @@
   "name": "Lyn Erlang",
   "scopeName": "source.lyne",
   "fileTypes": [
-    "lyne"
+    "lyne",
+    "lerl"
   ],
   "patterns": [
     {

@@ -3,7 +3,8 @@
   "name": "Lyn Roc",
   "scopeName": "source.lynroc",
   "fileTypes": [
-    "lynroc"
+    "lynroc",
+    "lroc"
   ],
   "patterns": [
     {

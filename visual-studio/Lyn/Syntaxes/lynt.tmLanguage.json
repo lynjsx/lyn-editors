@@ -3,7 +3,8 @@
   "name": "Lyn Tcl",
   "scopeName": "source.lynt",
   "fileTypes": [
-    "lynt"
+    "lynt",
+    "ltcl"
   ],
   "patterns": [
     {

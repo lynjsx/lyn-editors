@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn COBOL"
 grammar = "lyncb"
-path_suffixes = ["lyncb"]
+path_suffixes = ["lyncb", "lcob"]
 line_comments = ["*> "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

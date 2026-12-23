@@ -12,6 +12,8 @@ const rev = read('data/grammar-rev').trim();
 const VOID = 'area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr';
 const NOT_TAGS = 'class|typename|int|num|bool|double|dynamic|void|String|Object';
 const MADE = 'Made by scripts/build.mjs';
+// The two extensions of a language: .lynpy and .lpy
+const exts = (l) => [l.ext, l.ext2];
 let count = 0;
 
 function write(file, text) {
@@ -90,7 +92,7 @@ for (const l of languages) {
   write(`${zed}/config.toml`, `# ${MADE}
 name = ${quote(l.name)}
 grammar = ${quote(l.id)}
-path_suffixes = [${quote(l.ext)}]
+path_suffixes = [${exts(l).map(quote).join(', ')}]
 ${l.line.length ? `line_comments = [${l.line.map((c) => quote(c + ' ')).join(', ')}]\n` : ''}${l.block.length ? `block_comment = { start = ${quote(l.block[0][0])}, prefix = "", end = ${quote(l.block[0][1])}, tab_size = 0 }\n` : ''}brackets = [
 ${pairs.map(([a, b]) => `  { start = ${quote(a)}, end = ${quote(b)}, close = true, newline = ${a !== '"'}${a === '"' ? ', not_in = ["string", "comment"]' : ''} },`).join('\n')}
 ]
@@ -129,7 +131,7 @@ args = [${command(l).slice(1).map(quote).join(', ')}]
 [[language]]
 name = ${quote(l.id)}
 scope = ${quote(l.scope)}
-file-types = [${quote(l.ext)}]
+file-types = [${exts(l).map(quote).join(', ')}]
 roots = [${['lyn.json', ...l.markers].map(quote).join(', ')}]
 ${l.line.length ? `comment-tokens = [${l.line.map(quote).join(', ')}]\n` : ''}${l.block.length ? `block-comment-tokens = { start = ${quote(l.block[0][0])}, end = ${quote(l.block[0][1])} }\n` : ''}indent = { tab-width = 4, unit = "    " }
 ${l.id === 'lyn' ? '# This server is a file in the project. Take the # away if you trust the projects you open.\n# ' : ''}language-servers = [${quote(`${l.id}-lsp`)}]
@@ -144,11 +146,14 @@ source = { git = ${quote(REPO)}, rev = ${quote(rev)}, subpath = ${quote(`tree-si
 const ft = (l) => (l.id === 'lynx' ? 'lynelixir' : l.id);
 const vimString = (s) => `'${s.replace(/'/g, "''")}'`;
 const vimValue = (v) => (Array.isArray(v) ? `[${v.map(vimValue).join(', ')}]` : typeof v === 'number' ? String(v) : vimString(v));
-write('vim/ftdetect/lyn.vim', `" ${MADE}\n${languages.map((l) => `autocmd BufNewFile,BufRead *.${l.ext} setfiletype ${ft(l)}`).join('\n')}\n`);
+// Vim gives these to other languages already (Lex, Elsa): they are Lyn's only in a project with a lyn.json
+const taken = ['lex', 'lc'];
+const detect = (l, ext) => `autocmd BufNewFile,BufRead *.${ext} ${taken.includes(ext) ? `if findfile('lyn.json', expand('<afile>:p:h') . ';') !=# '' | set filetype=${ft(l)} | endif` : `setfiletype ${ft(l)}`}`;
+write('vim/ftdetect/lyn.vim', `" ${MADE}\n${languages.flatMap((l) => exts(l).map((e) => detect(l, e))).join('\n')}\n`);
 for (const l of languages) {
   const spec = { line: l.line, block: l.block, strings: l.strings, long: l.long || [], raw: l.rawStrings ? 1 : 0, char: l.char ? 1 : 0, var: l.var || '', dash: l.ident || '', define: l.define.map((d) => d.replace('.', '')), icase: l.ignoreCase ? 1 : 0, ...l.words };
   write(`vim/syntax/${ft(l)}.vim`, `" ${MADE}\nif exists('b:current_syntax') | finish | endif\ncall lyn#syntax#load('${l.id}', {\n${Object.entries(spec).map(([k, v]) => `\\ '${k}': ${vimValue(v)},`).join('\n')}\n\\ })\nlet b:current_syntax = '${ft(l)}'\n`);
-  write(`vim/ftplugin/${ft(l)}.vim`, `" ${MADE}\nif exists('b:did_ftplugin') | finish | endif\nlet b:did_ftplugin = 1\ncall lyn#ftplugin('${l.ext}', ${vimValue(l.line)}, ${vimValue(l.block)})\n`);
+  write(`vim/ftplugin/${ft(l)}.vim`, `" ${MADE}\nif exists('b:did_ftplugin') | finish | endif\nlet b:did_ftplugin = 1\ncall lyn#ftplugin(${vimValue(exts(l))}, ${vimValue(l.line)}, ${vimValue(l.block)})\n`);
 }
 write('vim/autoload/lyn/servers.vim', `" ${MADE}\nlet lyn#servers#all = {\n${languages.map((l) => `\\ '${ft(l)}': {'id': '${l.id}', 'name': ${vimString(l.name)}, 'cli': '${l.cli}', 'project': ${vimValue(l.projectBins)}, 'markers': ${vimValue(l.markers)}},`).join('\n')}\n\\ }\n`);
 const lua = (v) => (Array.isArray(v) ? `{ ${v.map(lua).join(', ')} }` : `'${v}'`);
@@ -160,7 +165,7 @@ write('emacs/lyn-languages.el', `;;; lyn-languages.el --- The languages of lyn-m
 ;; ${MADE}
 ;;; Code:
 (defconst lyn-languages
-  '(${languages.map((l) => `(${l.id} :name ${quote(l.name)} :ext ${quote(l.ext)} :cli ${quote(l.cli)} :project ${el(l.projectBins)} :markers ${el(l.markers)}
+  '(${languages.map((l) => `(${l.id} :name ${quote(l.name)} :ext ${el(exts(l))} :cli ${quote(l.cli)} :project ${el(l.projectBins)} :markers ${el(l.markers)}
      :line ${el(l.line)} :block ${el(l.block[0] || [])} :strings ${el(l.strings)} :char ${l.char ? 't' : 'nil'} :raw ${l.rawStrings ? 't' : 'nil'} :var ${quote(l.var || '')}
      :define ${el(l.define)}
      :keyword ${el(l.words.keyword)}
@@ -178,7 +183,7 @@ write(`${bundle}/info.plist`, plistFile({ name: 'Lyn', uuid: uuid('bundle'), con
 for (const l of languages) {
   const g = JSON.parse(read(`data/syntaxes/${l.id}.tmLanguage.json`));
   delete g.$schema;
-  const grammar = plistFile({ ...g, name: l.name, fileTypes: [l.ext], uuid: uuid(`grammar ${l.id}`) });
+  const grammar = plistFile({ ...g, name: l.name, fileTypes: exts(l), uuid: uuid(`grammar ${l.id}`) });
   write(`sublime/Lyn/${l.name}.tmLanguage`, grammar);
   write(`${bundle}/Syntaxes/${l.name}.tmLanguage`, grammar);
   const comments = [];
@@ -199,7 +204,7 @@ for (const l of languages) {
 write('sublime/LSP.sublime-settings', JSON.stringify({ clients: Object.fromEntries(languages.map((l) => [`lyn-${l.id}`, { enabled: l.id !== 'lyn', command: command(l), selector: l.scope }])) }, null, 2));
 
 // ---- Visual Studio: it reads these grammars as they are
-for (const l of languages) write(`visual-studio/Lyn/Syntaxes/${l.id}.tmLanguage.json`, JSON.stringify({ ...JSON.parse(read(`data/syntaxes/${l.id}.tmLanguage.json`)), name: l.name, fileTypes: [l.ext] }, null, 2));
+for (const l of languages) write(`visual-studio/Lyn/Syntaxes/${l.id}.tmLanguage.json`, JSON.stringify({ ...JSON.parse(read(`data/syntaxes/${l.id}.tmLanguage.json`)), name: l.name, fileTypes: exts(l) }, null, 2));
 
 // ---- Kate, KWrite and KDevelop: markup and code take turns on a stack
 const katePart = (l) => {
@@ -213,7 +218,7 @@ ${l.rawStrings || q === '`' || (l.long || []).some(([a]) => a === q) ? '' : `   
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE language>
 <!-- ${MADE} -->
-<language name="${xml(l.name)}" section="Sources" version="1" kateversion="5.79" extensions="*.${l.ext}" license="MIT" author="Lyn">
+<language name="${xml(l.name)}" section="Sources" version="1" kateversion="5.79" extensions="${exts(l).map((e) => `*.${e}`).join(';')}" license="MIT" author="Lyn">
   <highlighting>
 ${lists.map(([k, w]) => `    <list name="${k}">\n${w.map(item).join('\n')}\n    </list>`).join('\n')}
     <contexts>
@@ -302,7 +307,7 @@ for (const l of languages) {
 filetype: ${l.id}
 
 detect:
-    filename: ${y(`\\.${l.ext}$`)}
+    filename: ${y(`\\.(${exts(l).join('|')})$`)}
 
 rules:
 ${lists.map(([g, w]) => `    - ${g}: ${y(`${l.ignoreCase ? '(?i)' : ''}\\b(${words(w)})\\b`)}\n`).join('')}${l.var ? `    - preproc: ${y(`[${l.var}]+[A-Za-z_][A-Za-z0-9_]*`)}\n` : ''}    - special: '@+[A-Za-z_][A-Za-z0-9_.]*'
@@ -319,7 +324,7 @@ ${l.char ? `    - constant.string: ${y("'([^'\\\\]|\\\\.[^']{0,8})'")}\n` : ''}$
   const chunks = (w) => { const out = []; for (let i = 0; i < w.length; i += 40) out.push(w.slice(i, i + 40)); return out; };
   const nano = (color, w) => chunks(w).map((c) => `${l.ignoreCase ? 'icolor' : 'color'} ${color} ${n(`\\<(${c.map(ere).join('|')})\\>`)}\n`).join('');
   write(`nano/${l.id}.nanorc`, `## ${MADE}
-syntax ${n(l.id)} ${n(`\\.${l.ext}$`)}
+syntax ${n(l.id)} ${n(`\\.(${exts(l).join('|')})$`)}
 ${l.line[0] ? `comment ${n(l.line[0])}` : `comment ${n(`${l.block[0][0]}|${l.block[0][1]}`)}`}
 
 color brightmagenta "\\<[0-9][0-9a-zA-Z_]*(\\.[0-9]+)?\\>"
@@ -345,7 +350,7 @@ ${languages.map((l) => {
     const all = [...new Set([...l.words.keyword, ...l.define.map((d) => d.replace('.', ''))])], r = `shared/${l.id}`;
     const strs = [...(l.long || []), ...l.strings.filter((q) => q !== "'").map((q) => [q, q])];
     const kq = (s) => `'${s.replace(/'/g, "''")}'`;
-    return `hook global BufCreate .*\\.${re(l.ext)} %{ set-option buffer filetype ${l.id} }
+    return `hook global BufCreate .*\\.(?:${exts(l).map(re).join('|')}) %{ set-option buffer filetype ${l.id} }
 hook global WinSetOption filetype=${l.id} %{
     require-module ${l.id}
     add-highlighter window/${l.id} ref ${l.id}
@@ -375,7 +380,7 @@ for (const l of languages) {
   write(`notepad++/${l.id}.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <!-- ${MADE} -->
 <NotepadPlus>
-    <UserLang name="${xml(l.name)}" ext="${l.ext}" udlVersion="2.1">
+    <UserLang name="${xml(l.name)}" ext="${exts(l).join(' ')}" udlVersion="2.1">
         <Settings>
             <Global caseIgnored="${l.ignoreCase ? 'yes' : 'no'}" allowFoldOfComments="no" foldCompact="no" forcePureLC="0" decimalSeparator="0"/>
             <Prefix Keywords1="no" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="no" Keywords6="no" Keywords7="no" Keywords8="no"/>
@@ -400,7 +405,7 @@ const small = (svg) => svg.replace('width="32" height="32"', 'width="16" height=
 // ---- JetBrains: the grammars and one line for each language
 for (const l of languages) {
   const res = 'jetbrains/src/main/resources';
-  write(`${res}/textmate/lyn/syntaxes/${l.id}.tmLanguage.json`, JSON.stringify({ ...JSON.parse(read(`data/syntaxes/${l.id}.tmLanguage.json`)), name: l.name, fileTypes: [l.ext] }, null, 2));
+  write(`${res}/textmate/lyn/syntaxes/${l.id}.tmLanguage.json`, JSON.stringify({ ...JSON.parse(read(`data/syntaxes/${l.id}.tmLanguage.json`)), name: l.name, fileTypes: exts(l) }, null, 2));
   write(`${res}/textmate/lyn/${l.id}.configuration.json`, JSON.stringify({
     comments: { ...(l.line.length ? { lineComment: l.line[0] } : {}), ...(l.block.length ? { blockComment: l.block[0] } : {}) },
     brackets: [['{', '}'], ['[', ']'], ['(', ')']],
@@ -413,15 +418,15 @@ for (const l of languages) {
 }
 write('jetbrains/src/main/resources/textmate/lyn/package.json', JSON.stringify({
   name: 'lyn', version, engines: { vscode: '*' }, contributes: {
-    languages: languages.map((l) => ({ id: l.id, aliases: [l.name], extensions: [`.${l.ext}`], configuration: `./${l.id}.configuration.json` })),
+    languages: languages.map((l) => ({ id: l.id, aliases: [l.name], extensions: exts(l).map((e) => `.${e}`), configuration: `./${l.id}.configuration.json` })),
     grammars: languages.map((l) => ({ language: l.id, scopeName: l.scope, path: `./syntaxes/${l.id}.tmLanguage.json` })),
     snippets: languages.map((l) => ({ language: l.id, path: `./snippets/${l.id}.json` })),
   },
 }, null, 2));
 const servers4ij = (l) => `        <server id="lyn.${l.id}" name="${xml(l.name)}" factoryClass="com.lynjsx.editor.LynServers$${pascal(l)}">
-            <description>${xml(`The ${l.cli} command's own server for .${l.ext} files.`)}</description>
+            <description>${xml(`The ${l.cli} command's own server for .${exts(l).join(' and .')} files.`)}</description>
         </server>
-        <fileNamePatternMapping patterns="*.${l.ext}" serverId="lyn.${l.id}" languageId="${l.id}"/>`;
+        <fileNamePatternMapping patterns="${exts(l).map((e) => `*.${e}`).join(';')}" serverId="lyn.${l.id}" languageId="${l.id}"/>`;
 write('jetbrains/src/main/java/com/lynjsx/editor/LynServers.java', `package com.lynjsx.editor;
 
 /** ${MADE}: one factory for each language, since LSP4IJ doesn't say which server it asks for. */
@@ -456,6 +461,6 @@ ${languages.map(servers4ij).join('\n')}
     </extensions>
 </idea-plugin>
 `);
-write('jetbrains/src/main/resources/lyn-languages.tsv', languages.map((l) => [l.id, l.name, l.ext, l.cli, l.projectBins.join(',')].join('\t')).join('\n'));
+write('jetbrains/src/main/resources/lyn-languages.tsv', languages.map((l) => [l.id, l.name, exts(l).join(','), l.cli, l.projectBins.join(',')].join('\t')).join('\n'));
 
 console.log(`${count} files for ${languages.length} languages`);

@@ -2,7 +2,7 @@
 filetype: lync
 
 detect:
-    filename: '\.lync$'
+    filename: '\.(lync|lc)$'
 
 rules:
     - statement: '\b(Admin|Auth|Endpoint|Init|Job|Layout|Middleware|NoLayout|NotFound|Params|Permission|RateLimit|Route|Rpc|Scheduled|Server|Service|_Alignas|_Alignof|_Atomic|_Generic|_Noreturn|_Static_assert|_Thread_local|admin|async|auth|auto|await|break|case|const|continue|default|define|do|elif|else|endif|endpoint|enum|error|for|goto|if|ifdef|ifndef|init|job|layout|let|line|middleware|nolayout|notfound|params|permission|pragma|rate_limit|ratelimit|register|restrict|return|route|rpc|scheduled|server|service|sizeof|struct|switch|typedef|undef|union|var|volatile|warning|while)\b'

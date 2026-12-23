@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Erlang"
 grammar = "lyne"
-path_suffixes = ["lyne"]
+path_suffixes = ["lyne", "lerl"]
 line_comments = ["% "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

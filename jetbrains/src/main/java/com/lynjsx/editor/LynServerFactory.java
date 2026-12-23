@@ -34,7 +34,7 @@ public abstract class LynServerFactory implements LanguageServerFactory {
     private Path root(Project project) {
         Path base = Path.of(project.getBasePath() == null ? "." : project.getBasePath());
         for (VirtualFile file : FileEditorManager.getInstance(project).getOpenFiles()) {
-            if (!language.extension().equals(file.getExtension()) || !file.isInLocalFileSystem()) continue;
+            if (file.getExtension() == null || !language.extensions().contains(file.getExtension()) || !file.isInLocalFileSystem()) continue;
             Path root = LynCommand.root(file.toNioPath().getParent(), base);
             if (root != null) return root;
         }

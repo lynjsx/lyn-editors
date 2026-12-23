@@ -2,7 +2,7 @@
 filetype: lynz
 
 detect:
-    filename: '\.lynz$'
+    filename: '\.(lynz|lzig)$'
 
 rules:
     - statement: '\b(admin|align|allowzero|and|asm|async|auth|await|break|callconv|catch|comptime|const|continue|defer|else|enum|errdefer|error|export|extern|fn|for|if|inline|linksection|middleware|noinline|nosuspend|opaque|or|orelse|packed|permission|pub|ratelimit|resume|return|route|service|struct|suspend|switch|test|threadlocal|try|union|unreachable|var|volatile|while)\b'

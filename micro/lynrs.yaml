@@ -2,7 +2,7 @@
 filetype: lynrs
 
 detect:
-    filename: '\.lynrs$'
+    filename: '\.(lynrs|lrs)$'
 
 rules:
     - statement: '\b(Self|admin|as|async|auth|await|box|break|const|continue|crate|dyn|else|enum|extern|fn|for|if|impl|in|let|loop|match|middleware|mod|move|mut|permission|pub|rate_limit|ratelimit|ref|return|route|scheduled|self|server|service|static|struct|super|trait|type|unsafe|use|where|while|yield)\b'

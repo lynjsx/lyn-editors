@@ -3,7 +3,8 @@
   "name": "Lyn Rust",
   "scopeName": "source.lynrs",
   "fileTypes": [
-    "lynrs"
+    "lynrs",
+    "lrs"
   ],
   "patterns": [
     {

@@ -5,7 +5,8 @@
       "scope": "source.lynt",
       "path": ".",
       "file-types": [
-        "lynt"
+        "lynt",
+        "ltcl"
       ],
       "highlights": "queries/highlights.scm"
     }

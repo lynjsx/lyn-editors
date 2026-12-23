@@ -5,7 +5,8 @@
       "scope": "source.lynpy",
       "path": ".",
       "file-types": [
-        "lynpy"
+        "lynpy",
+        "lpy"
       ],
       "highlights": "queries/highlights.scm"
     }

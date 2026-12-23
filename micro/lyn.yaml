@@ -2,7 +2,7 @@
 filetype: lyn
 
 detect:
-    filename: '\.lyn$'
+    filename: '\.(lyn|lphp)$'
 
 rules:
     - statement: '\b(abstract|and|as|async|await|break|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|enum|extends|final|finally|fn|for|foreach|function|if|implements|include|include_once|instanceof|interface|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|use|while|xor|yield)\b'

@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Elixir"
 grammar = "lynx"
-path_suffixes = ["lynx"]
+path_suffixes = ["lynx", "lex"]
 line_comments = ["# "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

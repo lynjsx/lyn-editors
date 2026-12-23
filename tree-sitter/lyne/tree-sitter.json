@@ -5,7 +5,8 @@
       "scope": "source.lyne",
       "path": ".",
       "file-types": [
-        "lyne"
+        "lyne",
+        "lerl"
       ],
       "highlights": "queries/highlights.scm"
     }

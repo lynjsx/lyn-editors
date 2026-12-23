@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynz</string>
+    <string>lzig</string>
   </array>
   <key>patterns</key>
   <array>

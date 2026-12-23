@@ -1,24 +1,47 @@
 " Made by scripts/build.mjs
 autocmd BufNewFile,BufRead *.lyn setfiletype lyn
+autocmd BufNewFile,BufRead *.lphp setfiletype lyn
 autocmd BufNewFile,BufRead *.lyng setfiletype lyng
+autocmd BufNewFile,BufRead *.lgo setfiletype lyng
 autocmd BufNewFile,BufRead *.lynr setfiletype lynr
+autocmd BufNewFile,BufRead *.lrb setfiletype lynr
 autocmd BufNewFile,BufRead *.lynp setfiletype lynp
+autocmd BufNewFile,BufRead *.lpl setfiletype lynp
 autocmd BufNewFile,BufRead *.lynpy setfiletype lynpy
+autocmd BufNewFile,BufRead *.lpy setfiletype lynpy
 autocmd BufNewFile,BufRead *.lynj setfiletype lynj
+autocmd BufNewFile,BufRead *.ljava setfiletype lynj
 autocmd BufNewFile,BufRead *.lyncs setfiletype lyncs
+autocmd BufNewFile,BufRead *.lcs setfiletype lyncs
 autocmd BufNewFile,BufRead *.lynl setfiletype lynl
+autocmd BufNewFile,BufRead *.llua setfiletype lynl
 autocmd BufNewFile,BufRead *.lynz setfiletype lynz
+autocmd BufNewFile,BufRead *.lzig setfiletype lynz
 autocmd BufNewFile,BufRead *.lynrs setfiletype lynrs
+autocmd BufNewFile,BufRead *.lrs setfiletype lynrs
 autocmd BufNewFile,BufRead *.lynd setfiletype lynd
+autocmd BufNewFile,BufRead *.ldart setfiletype lynd
 autocmd BufNewFile,BufRead *.lynx setfiletype lynelixir
+autocmd BufNewFile,BufRead *.lex if findfile('lyn.json', expand('<afile>:p:h') . ';') !=# '' | set filetype=lynelixir | endif
 autocmd BufNewFile,BufRead *.lyne setfiletype lyne
+autocmd BufNewFile,BufRead *.lerl setfiletype lyne
 autocmd BufNewFile,BufRead *.lyno setfiletype lyno
+autocmd BufNewFile,BufRead *.lml setfiletype lyno
 autocmd BufNewFile,BufRead *.lyncb setfiletype lyncb
+autocmd BufNewFile,BufRead *.lcob setfiletype lyncb
 autocmd BufNewFile,BufRead *.lyns setfiletype lyns
+autocmd BufNewFile,BufRead *.lswift setfiletype lyns
 autocmd BufNewFile,BufRead *.lynt setfiletype lynt
+autocmd BufNewFile,BufRead *.ltcl setfiletype lynt
 autocmd BufNewFile,BufRead *.lyngl setfiletype lyngl
+autocmd BufNewFile,BufRead *.lgleam setfiletype lyngl
 autocmd BufNewFile,BufRead *.lync setfiletype lync
+autocmd BufNewFile,BufRead *.lc if findfile('lyn.json', expand('<afile>:p:h') . ';') !=# '' | set filetype=lync | endif
 autocmd BufNewFile,BufRead *.lyncpp setfiletype lyncpp
+autocmd BufNewFile,BufRead *.lcpp setfiletype lyncpp
 autocmd BufNewFile,BufRead *.lynpa setfiletype lynpa
+autocmd BufNewFile,BufRead *.lpas setfiletype lynpa
 autocmd BufNewFile,BufRead *.lynroc setfiletype lynroc
+autocmd BufNewFile,BufRead *.lroc setfiletype lynroc
 autocmd BufNewFile,BufRead *.lynmojo setfiletype lynmojo
+autocmd BufNewFile,BufRead *.lmojo setfiletype lynmojo

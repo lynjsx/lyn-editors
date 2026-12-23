@@ -3,7 +3,8 @@
   "name": "Lyn Ruby",
   "scopeName": "source.lynr",
   "fileTypes": [
-    "lynr"
+    "lynr",
+    "lrb"
   ],
   "patterns": [
     {

@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Tcl"
 grammar = "lynt"
-path_suffixes = ["lynt"]
+path_suffixes = ["lynt", "ltcl"]
 line_comments = ["# "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

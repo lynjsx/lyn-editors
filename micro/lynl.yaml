@@ -2,7 +2,7 @@
 filetype: lynl
 
 detect:
-    filename: '\.lynl$'
+    filename: '\.(lynl|llua)$'
 
 rules:
     - statement: '\b(admin|and|auth|break|do|else|elseif|end|for|function|goto|if|in|local|middleware|not|or|param|permission|rate_limit|repeat|return|route|service|then|until|while)\b'

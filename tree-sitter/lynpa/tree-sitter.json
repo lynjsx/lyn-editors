@@ -5,7 +5,8 @@
       "scope": "source.lynpa",
       "path": ".",
       "file-types": [
-        "lynpa"
+        "lynpa",
+        "lpas"
       ],
       "highlights": "queries/highlights.scm"
     }

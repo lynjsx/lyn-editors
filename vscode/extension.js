@@ -737,7 +737,7 @@ function activate(context) {
     command('lyn.compilePreview', async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor || !isLynLanguage(editor.document.languageId)) {
-        const exts = Object.values(LANGUAGES).map((l) => l.ext).join(', ');
+        const exts = Object.values(LANGUAGES).map((l) => `${l.ext} or ${l.ext2}`).join(', ');
         vscode.window.showInformationMessage(`Open a Lyn (${exts}) file to compile and preview.`);
         return;
       }

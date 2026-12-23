@@ -256,7 +256,8 @@ when you trust the projects you open.  Lyn PHP needs it, or a line in `lyn-comma
     (eval `(define-derived-mode ,mode lyn-base-mode ,(plist-get (cdr l) :name)
              ,(format "Major mode for %s files." (plist-get (cdr l) :name)) (lyn--setup ',id)) t)
     (push (cons mode id) lyn-modes)
-    (add-to-list 'auto-mode-alist (cons (format "\\.%s\\'" (plist-get (cdr l) :ext)) mode))))
+    (dolist (ext (plist-get (cdr l) :ext))
+      (add-to-list 'auto-mode-alist (cons (format "\\.%s\\'" ext) mode)))))
 
 ;;; Servers
 (defun lyn-root (&optional file)

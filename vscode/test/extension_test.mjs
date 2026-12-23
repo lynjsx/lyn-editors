@@ -696,3 +696,15 @@ test('what a window said is forgotten once it runs another version', async () =>
   assert.deepEqual(said, [next]);
   assert.deepEqual(memory.get('newerVersion'), { running: manifest.version, said: next });
 });
+
+test('each language has two extensions, the same ones everywhere, and no two languages share one', () => {
+  const all = [];
+  for (const [id, l] of Object.entries(LANGUAGES)) {
+    const own = manifest.contributes.languages.find((x) => x.id === id).extensions;
+    assert.deepEqual(own, [l.ext, l.ext2], id);
+    assert.match(l.ext, /^\.lyn/); assert.match(l.ext2, /^\.l[a-z]+$/); assert.ok(!l.ext2.startsWith('.lyn'), id);
+    assert.deepEqual(require('../intel.js').SPECS[id].exts.slice(0, 2), own, id);
+    all.push(...own);
+  }
+  assert.equal(new Set(all).size, 46);
+});

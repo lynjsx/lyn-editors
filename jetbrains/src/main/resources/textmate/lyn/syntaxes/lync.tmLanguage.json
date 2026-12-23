@@ -3,7 +3,8 @@
   "name": "Lyn C",
   "scopeName": "source.lync",
   "fileTypes": [
-    "lync"
+    "lync",
+    "lc"
   ],
   "patterns": [
     {

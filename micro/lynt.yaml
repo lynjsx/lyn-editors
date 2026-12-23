@@ -2,7 +2,7 @@
 filetype: lynt
 
 detect:
-    filename: '\.lynt$'
+    filename: '\.(lynt|ltcl)$'
 
 rules:
     - statement: '\b(Admin|Auth|Middleware|NoLayout|Permission|Public|RateLimit|Route|Scheduled|Server|Service|apply|break|catch|const|continue|else|elseif|error|eval|expr|finally|fn|for|foreach|global|if|let|namespace|on|package|proc|provide|require|return|set|source|switch|then|throw|trap|try|unset|uplevel|upvar|var|variable|while|component)\b'

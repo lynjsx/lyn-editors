@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynx</string>
+    <string>lex</string>
   </array>
   <key>patterns</key>
   <array>

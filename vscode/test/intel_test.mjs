@@ -522,7 +522,8 @@ function project(langId, files = {}) {
   return { index: new ProjectIndex(langId, root), at: (name) => path.join(root, name) };
 }
 
-const page = (langId) => `page${SPECS[langId].exts[0]}`;
+// LYN_EXT=2 runs every test with the second extension: page.lpy instead of page.lynpy
+const page = (langId) => `page${SPECS[langId].exts[process.env.LYN_EXT === '2' ? 1 : 0]}`;
 const lineOf = (text, at) => text.slice(0, at).split('\n').length - 1;
 
 /** Resolves the name at `needle`'s last (or nth) place in the page. */

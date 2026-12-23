@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Swift"
 grammar = "lyns"
-path_suffixes = ["lyns"]
+path_suffixes = ["lyns", "lswift"]
 line_comments = ["// "]
 block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 0 }
 brackets = [

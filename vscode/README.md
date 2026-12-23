@@ -4,29 +4,29 @@ Unified language support for the entire **LynJSx ecosystem** across all **23 lan
 
 | Language | Extension | CLI / LSP | Directives / Attributes |
 | --- | --- | --- | --- |
-| **Lyn PHP** | `.lyn` | `lyn` (`lyn lsp` / `tool.php`) | `#[Route]`, `#[Admin]`, `#[Permission]`, `#[Auth]`, `#[Service]`, `#[RateLimit]` |
-| **Lyn Go** | `.lyng` | `lyn lsp` | `//lyn:route`, `//lyn:admin`, `//lyn:permission`, `//lyn:service`, `//lyn:auth` |
-| **Lyn Rails** | `.lynr` | `lynr lsp` | `route`, `admin`, `permission`, `auth`, `service`, `rate_limit` |
-| **Lyn Perl** | `.lynp` | `lynp lsp` | `route(...)`, `admin(...)`, `permission(...)`, `auth(...)`, `service(...)` |
-| **Lyn Python** | `.lynpy` | `lynpy lsp` | `@route`, `@admin`, `@permission`, `@auth`, `@service`, `@rate_limit` |
-| **Lyn Java** | `.lynj` | `lynj lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
-| **Lyn C#** | `.lyncs` | `lyncs lsp` | `[Route]`, `[Admin]`, `[Permission]`, `[Auth]`, `[Service]`, `[RateLimit]` |
-| **Lyn Lua** | `.lynl` | `lynlua lsp` | `-- @route`, `-- @admin`, `-- @permission`, `-- @auth`, `-- @service`, `-- @param` |
-| **Lyn Zig** | `.lynz` | `lynz lsp` | `//lyn:route`, `//lyn:admin`, `//lyn:permission`, `//lyn:service`, `//lyn:auth` |
-| **Lyn Rust** | `.lynrs` | `lynrs lsp` | `#[route]`, `#[admin]`, `#[permission]`, `#[auth]`, `#[service]`, `//lyn:` |
-| **Lyn Dart** | `.lynd` | `lynd lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
-| **Lyn Elixir** | `.lynx` | `lynx lsp` | `@route`, `@admin`, `@permission`, `@auth`, `@service`, `@rate_limit` |
-| **Lyn Erlang** | `.lyne` | `lyne lsp` | `-page`, `-component`, `-route`, `-admin`, `-permission`, `-auth`, `-service` |
-| **Lyn OCaml** | `.lyno` | `lyno lsp` | `[@@route]`, `[@@admin]`, `[@@permission]`, `[@@auth]`, `[@@service]`, `(* lyn: *)` |
-| **Lyn COBOL** | `.lyncb` | `lyncb lsp` | `*> @Route`, `*> @Endpoint`, `*> @Admin`, `*> @Permission`, `IS STATE/CONTEXT/LIVE` |
-| **Lyn Swift** | `.lyns` | `lyns lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
-| **Lyn Tcl** | `.lynt` | `lynt lsp` | `# @Route`, `# @Admin`, `# @Permission`, `# @Auth`, `# @Server`, `# @RateLimit` |
-| **Lyn Gleam** | `.lyngl` | `lyngl lsp` | `// @Route`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @RateLimit` |
-| **Lyn C** | `.lync` | `lync lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @Job` |
-| **Lyn C++** | `.lyncpp` | `lyncpp lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Public`, `// @Auth`, `// @Job`, `// @Init` |
-| **Lyn Pascal** | `.lynpa` | `lynpa lsp` | `// @Page`, `// @Route`, `// @Layout`, `// @Component`, `// @Rpc`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Schedule` |
-| **Lyn Roc** | `.lynroc` | `lynroc lsp` | `# @Page`, `# @Layout`, `# @NotFound`, `# @Rpc`, `# @Route`, `# @Admin`, `# @Permission`, `# @Auth`, `# @Schedule`, `# @Module` |
-| **Lyn Mojo** | `.lynmojo` | `lynmojo lsp` | `@page`, `@layout`, `@not_found`, `@component`, `@rpc`, `@public`, `@auth`, `@permission`, `@rate_limit`, `@admin`, `@route`, `@schedule`, `@service` |
+| **Lyn PHP** | `.lyn`, `.lphp` | `lyn` (`lyn lsp` / `tool.php`) | `#[Route]`, `#[Admin]`, `#[Permission]`, `#[Auth]`, `#[Service]`, `#[RateLimit]` |
+| **Lyn Go** | `.lyng`, `.lgo` | `lyn lsp` | `//lyn:route`, `//lyn:admin`, `//lyn:permission`, `//lyn:service`, `//lyn:auth` |
+| **Lyn Rails** | `.lynr`, `.lrb` | `lynr lsp` | `route`, `admin`, `permission`, `auth`, `service`, `rate_limit` |
+| **Lyn Perl** | `.lynp`, `.lpl` | `lynp lsp` | `route(...)`, `admin(...)`, `permission(...)`, `auth(...)`, `service(...)` |
+| **Lyn Python** | `.lynpy`, `.lpy` | `lynpy lsp` | `@route`, `@admin`, `@permission`, `@auth`, `@service`, `@rate_limit` |
+| **Lyn Java** | `.lynj`, `.ljava` | `lynj lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
+| **Lyn C#** | `.lyncs`, `.lcs` | `lyncs lsp` | `[Route]`, `[Admin]`, `[Permission]`, `[Auth]`, `[Service]`, `[RateLimit]` |
+| **Lyn Lua** | `.lynl`, `.llua` | `lynlua lsp` | `-- @route`, `-- @admin`, `-- @permission`, `-- @auth`, `-- @service`, `-- @param` |
+| **Lyn Zig** | `.lynz`, `.lzig` | `lynz lsp` | `//lyn:route`, `//lyn:admin`, `//lyn:permission`, `//lyn:service`, `//lyn:auth` |
+| **Lyn Rust** | `.lynrs`, `.lrs` | `lynrs lsp` | `#[route]`, `#[admin]`, `#[permission]`, `#[auth]`, `#[service]`, `//lyn:` |
+| **Lyn Dart** | `.lynd`, `.ldart` | `lynd lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
+| **Lyn Elixir** | `.lynx`, `.lex` | `lynx lsp` | `@route`, `@admin`, `@permission`, `@auth`, `@service`, `@rate_limit` |
+| **Lyn Erlang** | `.lyne`, `.lerl` | `lyne lsp` | `-page`, `-component`, `-route`, `-admin`, `-permission`, `-auth`, `-service` |
+| **Lyn OCaml** | `.lyno`, `.lml` | `lyno lsp` | `[@@route]`, `[@@admin]`, `[@@permission]`, `[@@auth]`, `[@@service]`, `(* lyn: *)` |
+| **Lyn COBOL** | `.lyncb`, `.lcob` | `lyncb lsp` | `*> @Route`, `*> @Endpoint`, `*> @Admin`, `*> @Permission`, `IS STATE/CONTEXT/LIVE` |
+| **Lyn Swift** | `.lyns`, `.lswift` | `lyns lsp` | `@Route`, `@Admin`, `@Permission`, `@Auth`, `@Service`, `@RateLimit` |
+| **Lyn Tcl** | `.lynt`, `.ltcl` | `lynt lsp` | `# @Route`, `# @Admin`, `# @Permission`, `# @Auth`, `# @Server`, `# @RateLimit` |
+| **Lyn Gleam** | `.lyngl`, `.lgleam` | `lyngl lsp` | `// @Route`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @RateLimit` |
+| **Lyn C** | `.lync`, `.lc` | `lync lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Server`, `// @Job` |
+| **Lyn C++** | `.lyncpp`, `.lcpp` | `lyncpp lsp` | `// @Route`, `// @Endpoint`, `// @Admin`, `// @Permission`, `// @Public`, `// @Auth`, `// @Job`, `// @Init` |
+| **Lyn Pascal** | `.lynpa`, `.lpas` | `lynpa lsp` | `// @Page`, `// @Route`, `// @Layout`, `// @Component`, `// @Rpc`, `// @Admin`, `// @Permission`, `// @Auth`, `// @Schedule` |
+| **Lyn Roc** | `.lynroc`, `.lroc` | `lynroc lsp` | `# @Page`, `# @Layout`, `# @NotFound`, `# @Rpc`, `# @Route`, `# @Admin`, `# @Permission`, `# @Auth`, `# @Schedule`, `# @Module` |
+| **Lyn Mojo** | `.lynmojo`, `.lmojo` | `lynmojo lsp` | `@page`, `@layout`, `@not_found`, `@component`, `@rpc`, `@public`, `@auth`, `@permission`, `@rate_limit`, `@admin`, `@route`, `@schedule`, `@service` |
 
 Lyn Mojo itself isn't published yet. Its language server checks the markup; mistakes in the Mojo code show with `Lyn: Check Project`.
 

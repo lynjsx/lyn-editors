@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Ruby"
 grammar = "lynr"
-path_suffixes = ["lynr"]
+path_suffixes = ["lynr", "lrb"]
 line_comments = ["# "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },
