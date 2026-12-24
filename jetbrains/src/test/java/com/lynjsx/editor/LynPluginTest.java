@@ -12,8 +12,8 @@ import java.util.List;
 public class LynPluginTest extends BasePlatformTestCase {
     public void testEveryLanguageIsHighlighted() {
         assertEquals(23, LynLanguage.ALL.size());
-        for (LynLanguage l : LynLanguage.ALL) {
-            var file = myFixture.configureByText("page." + l.extension(), "<section class=\"card\"><TicketCard title=\"Opera\" onClick={add} /></section>\n");
+        for (LynLanguage l : LynLanguage.ALL) for (String extension : l.extensions()) {
+            var file = myFixture.configureByText("page." + extension, "<section class=\"card\"><TicketCard title=\"Opera\" onClick={add} /></section>\n");
             assertEquals(l.name(), "textmate", file.getFileType().getName().toLowerCase());
             var scopes = new StringBuilder();
             HighlighterIterator it = myFixture.getEditor().getHighlighter().createIterator(0);
@@ -24,8 +24,8 @@ public class LynPluginTest extends BasePlatformTestCase {
     }
 
     public void testEveryLanguageHasAnIconAndAServer() {
-        for (LynLanguage l : LynLanguage.ALL) {
-            var file = myFixture.configureByText("page." + l.extension(), "").getVirtualFile();
+        for (LynLanguage l : LynLanguage.ALL) for (String extension : l.extensions()) {
+            var file = myFixture.configureByText("page." + extension, "").getVirtualFile();
             var icon = new LynIcons().getIcon(file, 0, getProject());
             assertNotNull(l.name(), icon);
             assertEquals(l.name(), 16, icon.getIconWidth());

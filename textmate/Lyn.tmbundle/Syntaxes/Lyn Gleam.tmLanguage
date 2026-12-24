@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lyngl</string>
+    <string>lgleam</string>
   </array>
   <key>patterns</key>
   <array>

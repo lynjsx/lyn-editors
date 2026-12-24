@@ -2,7 +2,7 @@
 filetype: lynj
 
 detect:
-    filename: '\.lynj$'
+    filename: '\.(lynj|ljava)$'
 
 rules:
     - statement: '\b(abstract|assert|break|case|catch|class|continue|default|do|else|enum|final|finally|for|if|implements|import|instanceof|interface|native|new|non-sealed|package|permits|private|protected|public|record|return|sealed|static|strictfp|switch|synchronized|this|throw|throws|transient|try|var|volatile|while|yield)\b'

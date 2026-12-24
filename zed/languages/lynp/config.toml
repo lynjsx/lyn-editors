@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Perl"
 grammar = "lynp"
-path_suffixes = ["lynp"]
+path_suffixes = ["lynp", "lpl"]
 line_comments = ["# "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

@@ -3,7 +3,8 @@
   "name": "Lyn PHP",
   "scopeName": "source.lyn",
   "fileTypes": [
-    "lyn"
+    "lyn",
+    "lphp"
   ],
   "patterns": [
     {

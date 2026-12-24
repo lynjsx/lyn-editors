@@ -3,7 +3,8 @@
   "name": "Lyn Lua",
   "scopeName": "source.lynl",
   "fileTypes": [
-    "lynl"
+    "lynl",
+    "llua"
   ],
   "patterns": [
     {

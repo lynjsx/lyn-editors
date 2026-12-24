@@ -6,7 +6,7 @@ try %{ declare-option -docstring 'characters to insert at the beginning of a com
 try %{ declare-option -docstring 'characters to insert before a commented block' str comment_block_begin }
 try %{ declare-option -docstring 'characters to insert after a commented block' str comment_block_end }
 
-hook global BufCreate .*\.lyn %{ set-option buffer filetype lyn }
+hook global BufCreate .*\.(?:lyn|lphp) %{ set-option buffer filetype lyn }
 hook global WinSetOption filetype=lyn %{
     require-module lyn
     add-highlighter window/lyn ref lyn
@@ -38,7 +38,7 @@ add-highlighter shared/lyn/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyn/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lyng %{ set-option buffer filetype lyng }
+hook global BufCreate .*\.(?:lyng|lgo) %{ set-option buffer filetype lyng }
 hook global WinSetOption filetype=lyng %{
     require-module lyng
     add-highlighter window/lyng ref lyng
@@ -69,7 +69,7 @@ add-highlighter shared/lyng/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyng/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lynr %{ set-option buffer filetype lynr }
+hook global BufCreate .*\.(?:lynr|lrb) %{ set-option buffer filetype lynr }
 hook global WinSetOption filetype=lynr %{
     require-module lynr
     add-highlighter window/lynr ref lynr
@@ -96,7 +96,7 @@ add-highlighter shared/lynr/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynr/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lynp %{ set-option buffer filetype lynp }
+hook global BufCreate .*\.(?:lynp|lpl) %{ set-option buffer filetype lynp }
 hook global WinSetOption filetype=lynp %{
     require-module lynp
     add-highlighter window/lynp ref lynp
@@ -123,7 +123,7 @@ add-highlighter shared/lynp/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynp/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lynpy %{ set-option buffer filetype lynpy }
+hook global BufCreate .*\.(?:lynpy|lpy) %{ set-option buffer filetype lynpy }
 hook global WinSetOption filetype=lynpy %{
     require-module lynpy
     add-highlighter window/lynpy ref lynpy
@@ -152,7 +152,7 @@ add-highlighter shared/lynpy/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynpy/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lynj %{ set-option buffer filetype lynj }
+hook global BufCreate .*\.(?:lynj|ljava) %{ set-option buffer filetype lynj }
 hook global WinSetOption filetype=lynj %{
     require-module lynj
     add-highlighter window/lynj ref lynj
@@ -183,7 +183,7 @@ add-highlighter shared/lynj/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynj/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lyncs %{ set-option buffer filetype lyncs }
+hook global BufCreate .*\.(?:lyncs|lcs) %{ set-option buffer filetype lyncs }
 hook global WinSetOption filetype=lyncs %{
     require-module lyncs
     add-highlighter window/lyncs ref lyncs
@@ -214,7 +214,7 @@ add-highlighter shared/lyncs/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyncs/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lynl %{ set-option buffer filetype lynl }
+hook global BufCreate .*\.(?:lynl|llua) %{ set-option buffer filetype lynl }
 hook global WinSetOption filetype=lynl %{
     require-module lynl
     add-highlighter window/lynl ref lynl
@@ -244,7 +244,7 @@ add-highlighter shared/lynl/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynl/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lynz %{ set-option buffer filetype lynz }
+hook global BufCreate .*\.(?:lynz|lzig) %{ set-option buffer filetype lynz }
 hook global WinSetOption filetype=lynz %{
     require-module lynz
     add-highlighter window/lynz ref lynz
@@ -271,7 +271,7 @@ add-highlighter shared/lynz/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynz/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lynrs %{ set-option buffer filetype lynrs }
+hook global BufCreate .*\.(?:lynrs|lrs) %{ set-option buffer filetype lynrs }
 hook global WinSetOption filetype=lynrs %{
     require-module lynrs
     add-highlighter window/lynrs ref lynrs
@@ -302,7 +302,7 @@ add-highlighter shared/lynrs/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynrs/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lynd %{ set-option buffer filetype lynd }
+hook global BufCreate .*\.(?:lynd|ldart) %{ set-option buffer filetype lynd }
 hook global WinSetOption filetype=lynd %{
     require-module lynd
     add-highlighter window/lynd ref lynd
@@ -334,7 +334,7 @@ add-highlighter shared/lynd/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynd/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lynx %{ set-option buffer filetype lynx }
+hook global BufCreate .*\.(?:lynx|lex) %{ set-option buffer filetype lynx }
 hook global WinSetOption filetype=lynx %{
     require-module lynx
     add-highlighter window/lynx ref lynx
@@ -361,7 +361,7 @@ add-highlighter shared/lynx/code/ regex '</?[a-z][\w-]*|/?>' 0:keyword
 add-highlighter shared/lynx/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 §
 
-hook global BufCreate .*\.lyne %{ set-option buffer filetype lyne }
+hook global BufCreate .*\.(?:lyne|lerl) %{ set-option buffer filetype lyne }
 hook global WinSetOption filetype=lyne %{
     require-module lyne
     add-highlighter window/lyne ref lyne
@@ -387,7 +387,7 @@ add-highlighter shared/lyne/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyne/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lyno %{ set-option buffer filetype lyno }
+hook global BufCreate .*\.(?:lyno|lml) %{ set-option buffer filetype lyno }
 hook global WinSetOption filetype=lyno %{
     require-module lyno
     add-highlighter window/lyno ref lyno
@@ -415,7 +415,7 @@ add-highlighter shared/lyno/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyno/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lyncb %{ set-option buffer filetype lyncb }
+hook global BufCreate .*\.(?:lyncb|lcob) %{ set-option buffer filetype lyncb }
 hook global WinSetOption filetype=lyncb %{
     require-module lyncb
     add-highlighter window/lyncb ref lyncb
@@ -441,7 +441,7 @@ add-highlighter shared/lyncb/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyncb/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lyns %{ set-option buffer filetype lyns }
+hook global BufCreate .*\.(?:lyns|lswift) %{ set-option buffer filetype lyns }
 hook global WinSetOption filetype=lyns %{
     require-module lyns
     add-highlighter window/lyns ref lyns
@@ -471,7 +471,7 @@ add-highlighter shared/lyns/code/ regex '</?[a-z][\w-]*|/?>' 0:keyword
 add-highlighter shared/lyns/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 §
 
-hook global BufCreate .*\.lynt %{ set-option buffer filetype lynt }
+hook global BufCreate .*\.(?:lynt|ltcl) %{ set-option buffer filetype lynt }
 hook global WinSetOption filetype=lynt %{
     require-module lynt
     add-highlighter window/lynt ref lynt
@@ -497,7 +497,7 @@ add-highlighter shared/lynt/code/ regex '</?[a-z][\w-]*|/?>' 0:keyword
 add-highlighter shared/lynt/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 §
 
-hook global BufCreate .*\.lyngl %{ set-option buffer filetype lyngl }
+hook global BufCreate .*\.(?:lyngl|lgleam) %{ set-option buffer filetype lyngl }
 hook global WinSetOption filetype=lyngl %{
     require-module lyngl
     add-highlighter window/lyngl ref lyngl
@@ -523,7 +523,7 @@ add-highlighter shared/lyngl/code/ regex '</?[a-z][\w-]*|/?>' 0:keyword
 add-highlighter shared/lyngl/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 §
 
-hook global BufCreate .*\.lync %{ set-option buffer filetype lync }
+hook global BufCreate .*\.(?:lync|lc) %{ set-option buffer filetype lync }
 hook global WinSetOption filetype=lync %{
     require-module lync
     add-highlighter window/lync ref lync
@@ -553,7 +553,7 @@ add-highlighter shared/lync/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lync/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lyncpp %{ set-option buffer filetype lyncpp }
+hook global BufCreate .*\.(?:lyncpp|lcpp) %{ set-option buffer filetype lyncpp }
 hook global WinSetOption filetype=lyncpp %{
     require-module lyncpp
     add-highlighter window/lyncpp ref lyncpp
@@ -584,7 +584,7 @@ add-highlighter shared/lyncpp/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lyncpp/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lynpa %{ set-option buffer filetype lynpa }
+hook global BufCreate .*\.(?:lynpa|lpas) %{ set-option buffer filetype lynpa }
 hook global WinSetOption filetype=lynpa %{
     require-module lynpa
     add-highlighter window/lynpa ref lynpa
@@ -613,7 +613,7 @@ add-highlighter shared/lynpa/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynpa/code/ regex '(?<![A-Za-z])''([^''\\\n]|\\.)*''' 0:string
 §
 
-hook global BufCreate .*\.lynroc %{ set-option buffer filetype lynroc }
+hook global BufCreate .*\.(?:lynroc|lroc) %{ set-option buffer filetype lynroc }
 hook global WinSetOption filetype=lynroc %{
     require-module lynroc
     add-highlighter window/lynroc ref lynroc
@@ -642,7 +642,7 @@ add-highlighter shared/lynroc/code/ regex '</?([A-Z][\w.:-]*)' 1:type
 add-highlighter shared/lynroc/code/ regex '''([^''\\]|\\[^'']{1,9})''' 0:string
 §
 
-hook global BufCreate .*\.lynmojo %{ set-option buffer filetype lynmojo }
+hook global BufCreate .*\.(?:lynmojo|lmojo) %{ set-option buffer filetype lynmojo }
 hook global WinSetOption filetype=lynmojo %{
     require-module lynmojo
     add-highlighter window/lynmojo ref lynmojo

@@ -34,13 +34,14 @@ async function test(name, fn) {
 console.log('=== Lyn Unified 23-Language VS Code Extension Verification ===');
 
 // 1. package.json manifest & all referenced files
-await test('package.json v0.9.10 registers all 23 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
+await test('package.json v0.10.0 registers all 23 Lyn languages + host tcl, grammars, snippets, icons, breakpoints, menus, settings', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(extDir, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.9.10');
+  assert.equal(pkg.version, '0.10.0');
 
   const lynLangs = pkg.contributes.languages.filter((l) => EXPECTED_LANGS.includes(l.id));
   assert.deepEqual(lynLangs.map((l) => l.id), EXPECTED_LANGS);
-  assert.deepEqual(lynLangs.flatMap((l) => l.extensions), EXPECTED_EXTS);
+  assert.deepEqual(lynLangs.map((l) => l.extensions[0]), EXPECTED_EXTS);
+  assert.ok(lynLangs.every((l) => l.extensions.length === 2), 'Each language has a second extension');
 
   const tclLang = pkg.contributes.languages.find((l) => l.id === 'tcl');
   assert.ok(tclLang && tclLang.extensions.includes('.tcl'), 'Missing host tcl language registration');

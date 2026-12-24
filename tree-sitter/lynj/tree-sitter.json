@@ -5,7 +5,8 @@
       "scope": "source.lynj",
       "path": ".",
       "file-types": [
-        "lynj"
+        "lynj",
+        "ljava"
       ],
       "highlights": "queries/highlights.scm"
     }

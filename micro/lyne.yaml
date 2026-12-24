@@ -2,7 +2,7 @@
 filetype: lyne
 
 detect:
-    filename: '\.lyne$'
+    filename: '\.(lyne|lerl)$'
 
 rules:
     - statement: '\b(admin|after|and|andalso|auth|band|begin|bnot|bor|bsl|bsr|bxor|case|catch|component|define|div|end|export|fun|if|import|include|layout|middleware|module|not|not_found|of|or|orelse|page|permission|rate_limit|receive|record|rem|route|rpc|scheduled|server|service|try|when|xor)\b'

@@ -1,5 +1,5 @@
 " What every Lyn file type sets
-function! lyn#ftplugin(ext, line, block) abort
+function! lyn#ftplugin(exts, line, block) abort
   let l:start = empty(a:line) ? a:block[0][0] : a:line[0]
   let &l:commentstring = empty(a:line) ? a:block[0][0] . ' %s ' . a:block[0][1] : l:start . ' %s'
   let l:parts = map(copy(a:line), '":" . v:val')
@@ -7,7 +7,7 @@ function! lyn#ftplugin(ext, line, block) abort
     let l:parts += ['s1:' . l:a, 'mb:*', 'ex:' . l:b]
   endfor
   let &l:comments = join(l:parts, ',')
-  let &l:suffixesadd = '.' . a:ext
+  let &l:suffixesadd = '.' . join(a:exts, ',.')
   setlocal formatoptions-=t formatoptions+=croql autoindent
   setlocal matchpairs+=<:>
   " % goes from a tag to its end, with matchit

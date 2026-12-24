@@ -3,7 +3,8 @@
   "name": "Lyn C#",
   "scopeName": "source.lyncs",
   "fileTypes": [
-    "lyncs"
+    "lyncs",
+    "lcs"
   ],
   "patterns": [
     {

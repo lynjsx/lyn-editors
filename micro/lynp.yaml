@@ -2,7 +2,7 @@
 filetype: lynp
 
 detect:
-    filename: '\.lynp$'
+    filename: '\.(lynp|lpl)$'
 
 rules:
     - statement: '\b(admin|and|auth|bless|catch|cmp|default|defined|delete|die|do|each|else|elsif|eq|eval|exists|finally|for|foreach|ge|given|grep|gt|if|join|keys|last|le|length|local|lt|map|middleware|my|ne|next|no|not|or|our|package|permission|pop|push|rate_limit|redo|ref|require|return|route|scalar|service|shift|sort|splice|split|state|sub|substr|try|unless|unshift|until|use|values|warn|when|while|xor)\b'

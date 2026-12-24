@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE language>
 <!-- Made by scripts/build.mjs -->
-<language name="Lyn Mojo" section="Sources" version="1" kateversion="5.79" extensions="*.lynmojo" license="MIT" author="Lyn">
+<language name="Lyn Mojo" section="Sources" version="1" kateversion="5.79" extensions="*.lynmojo;*.lmojo" license="MIT" author="Lyn">
   <highlighting>
     <list name="keyword">
         <item>and</item>

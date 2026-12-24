@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE language>
 <!-- Made by scripts/build.mjs -->
-<language name="Lyn Python" section="Sources" version="1" kateversion="5.79" extensions="*.lynpy" license="MIT" author="Lyn">
+<language name="Lyn Python" section="Sources" version="1" kateversion="5.79" extensions="*.lynpy;*.lpy" license="MIT" author="Lyn">
   <highlighting>
     <list name="keyword">
         <item>and</item>

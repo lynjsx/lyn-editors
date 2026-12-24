@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Mojo"
 grammar = "lynmojo"
-path_suffixes = ["lynmojo"]
+path_suffixes = ["lynmojo", "lmojo"]
 line_comments = ["# "]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },

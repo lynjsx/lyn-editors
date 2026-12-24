@@ -3,7 +3,8 @@
   "name": "Lyn Pascal",
   "scopeName": "source.lynpa",
   "fileTypes": [
-    "lynpa"
+    "lynpa",
+    "lpas"
   ],
   "patterns": [
     {

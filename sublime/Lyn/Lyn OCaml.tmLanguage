@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lyno</string>
+    <string>lml</string>
   </array>
   <key>patterns</key>
   <array>

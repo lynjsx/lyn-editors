@@ -2,7 +2,7 @@
 filetype: lynmojo
 
 detect:
-    filename: '\.lynmojo$'
+    filename: '\.(lynmojo|lmojo)$'
 
 rules:
     - statement: '\b(and|as|assert|async|await|break|case|class|comptime|continue|def|deinit|del|elif|else|enum|except|finally|for|from|global|if|imm|import|in|is|lambda|match|mut|nonlocal|not|or|out|pass|raise|raises|ref|return|struct|trait|try|var|where|while|with|yield)\b'

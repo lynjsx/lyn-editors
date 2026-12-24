@@ -3,7 +3,8 @@
   "name": "Lyn Java",
   "scopeName": "source.lynj",
   "fileTypes": [
-    "lynj"
+    "lynj",
+    "ljava"
   ],
   "patterns": [
     {

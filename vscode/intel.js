@@ -29,7 +29,7 @@ const C_MODS = String.raw`(?:(?:public|private|protected|internal|static|final|s
  */
 const SPECS = {
   lyn: {
-    exts: ['.lyn', '.php'], line: ['//', '#'], block: ['/*', '*/'], body: 'brace', sigil: true, params: 'php', longStrings: true,
+    exts: ['.lyn', '.lphp', '.php'], line: ['//', '#'], block: ['/*', '*/'], body: 'brace', sigil: true, params: 'php', longStrings: true,
     functions: [/\bfunction\s+&?(?<name>\w+)\s*\(/g],
     classes: [/\b(?:class|interface|trait|enum)\s+(?<name>[A-Z]\w*)/g],
     fields: [/\b(?:public|private|protected)\s+(?:static\s+)?(?:readonly\s+)?(?<type>\??[\w\\|]+\s+)?(?<name>\$\w+)/g, /\bconst\s+(?:\w+\s+)?(?<name>[A-Z_]\w*)\s*=/g],
@@ -41,7 +41,7 @@ const SPECS = {
     inner: [/\b(?:fn|function)\s*\((?<names>[^()]*)\)/g, /(?<=[{(=,]\s*)\((?<names>\$?\w+(?:\s*,\s*\$?\w+)*)\)\s*=>/g, /\bcatch\s*\([\w\\| ]+(?<names>\$\w+)\)/g],
   },
   lyng: {
-    exts: ['.lyng', '.go'], line: ['//'], block: ['/*', '*/'], rawQuote: '`', body: 'brace', params: 'go',
+    exts: ['.lyng', '.lgo', '.go'], line: ['//'], block: ['/*', '*/'], rawQuote: '`', body: 'brace', params: 'go',
     functions: [/^func\s+(?:\(\s*(?:(?<self>\w+)\s+)?\*?\s*(?<owner>\w+)(?:\[[^\]]*\])?\s*\)\s*)?(?<name>\w+)(?:\[(?:[^[\]]|\[[^[\]]*\])*\])?\s*\(/gm],
     classes: [/^type\s+(?<name>\w+)(?:\[(?:[^[\]]|\[[^[\]]*\])*\])?\s+(?=\S)/gm, { find: (code) => goBlocks(code, 'type') }],
     consts: [{ find: (code) => eachName(code, /(?<=^(?:var|const)[ \t]+)[A-Za-z_]\w*(?:[ \t]*,[ \t]*[A-Za-z_]\w*)*/gm) }, { find: (code) => goBlocks(code, 'var|const') }],
@@ -50,7 +50,7 @@ const SPECS = {
     inner: [/\bfunc\s*\((?<names>[^()]*)\)/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*=>/g],
   },
   lynr: {
-    exts: ['.lynr', '.rb'], line: ['#'], longStrings: true, body: 'indent', params: 'plain', interpolate: '#{',
+    exts: ['.lynr', '.lrb', '.rb'], line: ['#'], longStrings: true, body: 'indent', params: 'plain', interpolate: '#{',
     functions: [/^[ \t]*def\s+(?:self\.)?(?<name>[A-Za-z_]\w*[?!]?)/gm],
     classes: [/^[ \t]*(?:class|module)\s+(?<name>[A-Z][\w:]*)/gm],
     consts: [/^[ \t]*(?<name>[A-Z][A-Z0-9_]*)\s*=(?!=)/gm],
@@ -58,14 +58,14 @@ const SPECS = {
     inner: [/(?:\{|\bdo)\s*\|(?<names>[^|\n]*)\|/g, /->\s*\((?<names>[^()]*)\)/g],
   },
   lynp: {
-    exts: ['.lynp', '.pm', '.pl'], line: ['#'], longStrings: true, body: 'brace', sigil: true, params: 'plain',
+    exts: ['.lynp', '.lpl', '.pm', '.pl'], line: ['#'], longStrings: true, body: 'brace', sigil: true, params: 'plain',
     functions: [/\bsub\s+(?<name>\w+)/g],
     classes: [/^[ \t]*package\s+(?<name>[\w:]+)/gm],
     vars: [{ re: /\b(?:my|our|state)\s+(?<names>[$@%]\w+|\([^()]*\))/g }],
     inner: [/\bsub\s*\((?<names>[^()]*)\)/g],
   },
   lynpy: {
-    exts: ['.lynpy', '.py'], line: ['#'], triple: ['"""', "'''"], body: 'indent', params: 'plain', fstring: true,
+    exts: ['.lynpy', '.lpy', '.py'], line: ['#'], triple: ['"""', "'''"], body: 'indent', params: 'plain', fstring: true,
     functions: [/^[ \t]*(?:async\s+)?def\s+(?<name>\w+)\s*(?:\[[^\n]*?\]\s*)?\(/gm],
     classes: [/^[ \t]*class\s+(?<name>\w+)/gm],
     consts: [/^(?<name>[A-Za-z_]\w*)\s*(?::[^=\n]+)?=(?!=)/gm, { find: (code) => eachName(code, /^(?:[A-Za-z_]\w*[ \t]*[,=][ \t]*)*[A-Za-z_]\w*[ \t]*(?==(?!=))/gm) }],
@@ -76,7 +76,7 @@ const SPECS = {
     inner: [/\blambda\s+(?<names>[\w\s,*=]+?)\s*:/g],
   },
   lynj: {
-    exts: ['.lynj', '.java'], line: ['//'], block: ['/*', '*/'], triple: ['"""'], body: 'brace', params: 'typed',
+    exts: ['.lynj', '.ljava', '.java'], line: ['//'], block: ['/*', '*/'], triple: ['"""'], body: 'brace', params: 'typed',
     functions: [new RegExp(String.raw`^[ \t]*${C_MODS}+(?:<[^>()]*>\s*)?(?<type>[\w.]+(?:<[^;=(){}]*>)?(?:\[\])*)\s+(?<name>\w+)\s*\(`, 'gm')],
     classes: [/\b(?:class|interface|enum|record)\s+(?<name>[A-Z]\w*)/g],
     fields: [new RegExp(String.raw`^[ \t]*${C_MODS}+(?<type>[\w.]+(?:<[^;=(){}]*>)?(?:\[\])*)\s+(?<name>\w+)\s*(?=[=;])`, 'gm')],
@@ -84,7 +84,7 @@ const SPECS = {
     inner: [/(?<names>\b\w+)\s*->/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*->/g, /\bcatch\s*\(\s*(?:final\s+)?[\w.| ]+\s(?<names>\w+)\)/g],
   },
   lyncs: {
-    exts: ['.lyncs', '.cs'], line: ['//'], block: ['/*', '*/'], triple: ['"""'], body: 'brace', params: 'typed', dollar: true,
+    exts: ['.lyncs', '.lcs', '.cs'], line: ['//'], block: ['/*', '*/'], triple: ['"""'], body: 'brace', params: 'typed', dollar: true,
     functions: [new RegExp(String.raw`^[ \t]*${C_MODS}+(?<type>[\w.]+(?:<[^;=(){}]*>)?(?:\[\]|\?)*)\s+(?<name>\w+)(?:<[^>()]*>)?\s*\(`, 'gm')],
     classes: [/\b(?:class|interface|enum|record|struct)\s+(?<name>[A-Z]\w*)/g],
     fields: [new RegExp(String.raw`^[ \t]*${C_MODS}+(?<type>[\w.]+(?:<[^;=(){}]*>)?(?:\[\]|\?)*)\s+(?<name>\w+)\s*(?=[=;{])`, 'gm')],
@@ -97,14 +97,14 @@ const SPECS = {
     inner: [/(?<names>\b\w+)\s*=>/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*=>/g, /\bcatch\s*\(\s*[\w.]+\s+(?<names>\w+)\s*\)/g],
   },
   lynl: {
-    exts: ['.lynl', '.lua'], line: ['--'], block: ['--[[', ']]'], body: 'indent', params: 'plain',
+    exts: ['.lynl', '.llua', '.lua'], line: ['--'], block: ['--[[', ']]'], body: 'indent', params: 'plain',
     functions: [/^[ \t]*(?:local\s+)?function\s+(?:(?<owner>\w+)[.:])?(?<name>\w+)\s*\(/gm],
     consts: [/^local\s+(?<name>[A-Za-z_]\w*)\s*=/gm],
     vars: [{ re: /^[ \t]+local\s+(?!function\b)(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)/gm }, { re: /\bfor\s+(?<names>\w+(?:\s*,\s*\w+)*)\s*(?:=|in\b)/g }],
     inner: [/\bfunction\s*\((?<names>[^()]*)\)/g],
   },
   lynz: {
-    exts: ['.lynz', '.zig'], line: ['//'], lineString: '\\\\', body: 'brace', params: 'plain',
+    exts: ['.lynz', '.lzig', '.zig'], line: ['//'], lineString: '\\\\', body: 'brace', params: 'plain',
     functions: [/\bfn\s+(?<name>\w+)\s*\(/g],
     classes: [/\bconst\s+(?<name>[A-Z]\w*)\s*=\s*(?:packed\s+|extern\s+)?(?:struct|enum|union)\b/g],
     consts: [/^(?:pub\s+)?(?:const|var)\s+(?<name>\w+)\s*(?::[^=]+)?=/gm],
@@ -112,7 +112,7 @@ const SPECS = {
     inner: [/(?:\)|\bcatch|\belse)\s*\|(?<names>[^|\n]*)\|/g, /\((?<names>\w+(?:\s*,\s*\w+)*)\)\s*=>/g],
   },
   lynrs: {
-    exts: ['.lynrs', '.rs'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'plain',
+    exts: ['.lynrs', '.lrs', '.rs'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'plain',
     functions: [{ find: rustFunctions }],
     classes: [/\b(?:pub(?:\([^)]*\))?\s+)?(?:struct|enum|trait|union)\s+(?<name>[A-Za-z_]\w*)/g, /(?:^|\bpub(?:\([^)]*\))?[ \t]+)type\s+(?<name>[A-Za-z_]\w*)/gm],
     consts: [/^[ \t]*(?:pub(?:\([^)]*\))?\s+)?(?:const|static)\s+(?<name>\w+)\s*(?::[^=]+)?=/gm],
@@ -126,7 +126,7 @@ const SPECS = {
     inner: [/(?<!\|)\|(?!\|)\s*(?<names>[A-Za-z_]\w*(?:\s*:\s*[^,|;{}\n]+)?(?:\s*,\s*[A-Za-z_]\w*(?:\s*:\s*[^,|;{}\n]+)?)*)\s*\|(?!\|)/g],
   },
   lynd: {
-    exts: ['.lynd', '.dart'], line: ['//'], block: ['/*', '*/'], triple: ['"""', "'''"], body: 'brace', params: 'typed', interpolate: '${',
+    exts: ['.lynd', '.ldart', '.dart'], line: ['//'], block: ['/*', '*/'], triple: ['"""', "'''"], body: 'brace', params: 'typed', interpolate: '${',
     functions: [new RegExp(String.raw`^[ \t]*(?:(?:static|external|abstract|async)\s+)*(?<type>(?:void|${C_TYPE})(?:\s+Function\([^()\n]*\)\??)?)\s+(?<name>(?!Function\b)[A-Za-z_]\w*)(?:<[^>()]*>)?\s*\(`, 'gm')],
     classes: [/\b(?:abstract\s+|sealed\s+|base\s+|final\s+|mixin\s+)?(?:class|mixin|enum|extension)\s+(?<name>[A-Z]\w*)/g],
     consts: [/^(?:final|const|var|late)\s+(?:[A-Z][\w<>?,\s]*?\s+)?(?<name>[A-Za-z_]\w*)\s*=/gm],
@@ -138,7 +138,7 @@ const SPECS = {
     inner: [/(?<names>\b[A-Za-z_]\w*)\s*=>/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /\(\s*(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*\)\s*\{/g],
   },
   lynx: {
-    exts: ['.lynx', '.ex', '.exs'], line: ['#'], triple: ['"""'], charMark: '?', longStrings: true, body: 'indent', params: 'plain', interpolate: '#{',
+    exts: ['.lynx', '.lex', '.ex', '.exs'], line: ['#'], triple: ['"""'], charMark: '?', longStrings: true, body: 'indent', params: 'plain', interpolate: '#{',
     functions: [/^[ \t]*(?:defcomponent|defp?)\s+(?<name>[A-Za-z_]\w*[?!]?)/gm],
     classes: [/^[ \t]*defmodule\s+(?<name>[A-Z][\w.]*)/gm],
     vars: [
@@ -151,7 +151,7 @@ const SPECS = {
       { find: (code) => beforeArrows('lynx', code), style: 'pattern' }],
   },
   lyne: {
-    exts: ['.lyne', '.erl'], line: ['%'], triple: ['"""'], charMark: '$', longStrings: true, body: 'dot', params: 'plain',
+    exts: ['.lyne', '.lerl', '.erl'], line: ['%'], triple: ['"""'], charMark: '$', longStrings: true, body: 'dot', params: 'plain',
     functions: [{ find: erlangHeads }],
     classes: [/^-module\(\s*(?<name>[a-z_]\w*)\s*\)/gm],
     vars: [{ re: /(?:^|[;,(\[]|->|\bof\b)[ \t]*(?<names>[A-Z][A-Za-z0-9_]*)\s*=(?![=>/:<])/gm, first: true },
@@ -162,7 +162,7 @@ const SPECS = {
       { find: (code) => beforeArrows('lyne', code), style: 'pattern' }],
   },
   lyno: {
-    exts: ['.lyno', '.ml'], line: [], block: ['(*', '*)'], charQuote: true, longStrings: true, body: 'ocaml', params: 'ocaml',
+    exts: ['.lyno', '.lml', '.ml'], line: [], block: ['(*', '*)'], charQuote: true, longStrings: true, body: 'ocaml', params: 'ocaml',
     functions: [{ find: (code) => ocamlLets(code, false) }],
     classes: [{ find: ocamlTypes }],
     consts: [{ find: (code) => ocamlLets(code, true) }],
@@ -175,13 +175,13 @@ const SPECS = {
       { find: (code) => beforeArrows('lyno', code), style: 'pattern' }],
   },
   lyncb: {
-    exts: ['.lyncb', '.cob', '.cbl'], line: ['*>'], body: 'cobol', params: 'plain',
+    exts: ['.lyncb', '.lcob', '.cob', '.cbl'], line: ['*>'], body: 'cobol', params: 'plain',
     functions: [/\bPROGRAM-ID\.\s+(?<name>[A-Za-z][A-Za-z0-9_-]*)\b/gi],
     vars: [{ re: /^[ \t]*\d{2}\s+(?<names>[A-Z][A-Z0-9-]*)\b/gm }],
     inner: [/\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lyns: {
-    exts: ['.lyns', '.swift'], line: ['//'], block: ['/*', '*/'], triple: ['"""'], body: 'brace', params: 'swift', swiftInterp: true,
+    exts: ['.lyns', '.lswift', '.swift'], line: ['//'], block: ['/*', '*/'], triple: ['"""'], body: 'brace', params: 'swift', swiftInterp: true,
     functions: [/\b(?:(?:public|private|internal|fileprivate|open|static|override)\s+)*func\s+(?<name>\w+)(?:<[^>()]*>)?\s*\(/g],
     classes: [/\b(?:(?:public|private|internal|fileprivate|open|final)\s+)?(?:struct|class|enum|protocol|actor)\s+(?<name>[A-Z]\w*)/g],
     consts: [/^(?:public\s+|private\s+|internal\s+)?(?:let|var)\s+(?<name>\w+)\s*(?::[^=\n]+)?=/gm],
@@ -195,7 +195,7 @@ const SPECS = {
     inner: [/\{\s*(?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s+in\b/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lynt: {
-    exts: ['.lynt', '.tcl'], line: ['#'], body: 'brace', params: 'tcl', tclSigil: true,
+    exts: ['.lynt', '.ltcl', '.tcl'], line: ['#'], body: 'brace', params: 'tcl', tclSigil: true,
     functions: [{ find: tclProcs }],
     vars: [
       { re: /\bset\s+(?<names>[A-Za-z_]\w*)\b/g, first: true },
@@ -209,7 +209,7 @@ const SPECS = {
     inner: [/\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lyngl: {
-    exts: ['.lyngl', '.gleam'], line: ['//'], longStrings: true, body: 'brace', params: 'plain',
+    exts: ['.lyngl', '.lgleam', '.gleam'], line: ['//'], longStrings: true, body: 'brace', params: 'plain',
     functions: [/\b(?:pub\s+)?fn\s+(?<name>[A-Za-z_]\w*)\s*\(/g],
     classes: [/\b(?:pub\s+)?(?:opaque\s+)?type\s+(?<name>[A-Z]\w*)(?!\w|\s*(?:,|\}|as\b))/g], // not `import lyn/json.{type JVal, JArr}`
     consts: [/^(?:pub\s+)?const\s+(?<name>\w+)\s*(?::[^=\n]+)?=/gm],
@@ -220,7 +220,7 @@ const SPECS = {
     inner: [{ find: (code) => beforeArrows('lyngl', code), style: 'pattern' }, /\bfn\s*\((?<names>[^()]*)\)/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lync: {
-    exts: ['.lync', '.c', '.h'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'typed',
+    exts: ['.lync', '.lc', '.c', '.h'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'typed',
     functions: [/^[ \t]*(?:(?:static|inline|extern)\s+)*(?:const\s+)?(?:struct\s+)?(?<type>[A-Za-z_]\w*(?:\s*\*+)?)(?:\s+|\s*\*\s*)(?<name>[A-Za-z_]\w*)\s*\(/gm],
     classes: [/\b(?:typedef\s+)?(?:struct|enum|union)\s+(?<name>[A-Z]\w*)/g],
     consts: [/^[ \t]*#define\s+(?<name>[A-Z_][A-Z0-9_]*)\b/gm],
@@ -232,7 +232,7 @@ const SPECS = {
     inner: [/\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lyncpp: {
-    exts: ['.lyncpp', '.cpp', '.hpp', '.h'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'typed',
+    exts: ['.lyncpp', '.lcpp', '.cpp', '.hpp', '.h'], line: ['//'], block: ['/*', '*/'], charQuote: true, body: 'brace', params: 'typed',
     functions: [/^[ \t]*(?:(?:static|inline|constexpr)\s+)*(?:const\s+)?(?<type>[A-Za-z_][\w:]*(?:<[^()]*>)?(?:\s*[&*]+)?)(?:\s+|\s*[&*]+\s*)(?<name>[A-Za-z_]\w*)\s*\(/gm],
     classes: [/\b(?:struct|class|enum(?:\s+class)?)\s+(?:__attribute__\s*\(\([^\n;{}]*?\)\)\s*)?(?:[A-Z][A-Z\d_]*\s+(?=[A-Z]\w*\s*(?:final\b|:(?!:)|\{)))?(?<name>[A-Z]\w*)\b(?!\s*[,>=)])/g], // also `class LYN_API Store {`, but not the T of `template <class T>`
     consts: [/^[ \t]*(?:static\s+)?(?:constexpr|const)\s+[A-Za-z_][\w:<>]*\s*[&*]?\s*(?<name>[A-Za-z_]\w*)\s*=/gm],
@@ -244,7 +244,7 @@ const SPECS = {
     inner: [/\[[^\]\n]*\]\s*\((?<names>[^()\n]*)\)/g, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g],
   },
   lynpa: {
-    exts: ['.lynpa', '.pas', '.pp', '.lpr'], line: ['//'], block: ['(*', '*)'], body: 'pascal', params: 'pascal',
+    exts: ['.lynpa', '.lpas', '.pas', '.pp', '.lpr'], line: ['//'], block: ['(*', '*)'], body: 'pascal', params: 'pascal',
     functions: [/^[ \t]*(?:class\s+)?(?:function|procedure|constructor|destructor)\s+(?:(?<owner>[A-Za-z_]\w*)\.)?(?<name>[A-Za-z_]\w*)\s*(?:\(|:|;)/gim],
     classes: [/^[ \t]*(?<name>[A-Z]\w*)\s*=\s*(?:packed\s+)?(?:record|class|interface|object)\b/gm],
     consts: [{ find: pascalNames }],
@@ -255,7 +255,7 @@ const SPECS = {
     inner: [/\bprocedure\s*\((?<names>[^()]*)\)/gi, /\((?<names>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\)\s*=>/g, /(?<names>\b[A-Za-z_]\w*)\s*=>/g],
   },
   lynroc: {
-    exts: ['.lynroc', '.roc'], line: ['#'], triple: ['"""'], charQuote: true, interpolate: '${', body: 'roc', params: 'plain',
+    exts: ['.lynroc', '.lroc', '.roc'], line: ['#'], triple: ['"""'], charQuote: true, interpolate: '${', body: 'roc', params: 'plain',
     functions: [/^[ \t]*(?<name>[A-Za-z_]\w*!?)(?:\s*:[^\n]+\n[ \t]*\k<name>)?\s*=\s*\|(?<rawparams>[^|\n]*)\|/gm],
     classes: [/^[ \t]*(?<name>[A-Z]\w*)\s*:=\s*[^\n{]*(?=\{)/gm],
     fields: [/^[ \t]+(?<name>[a-z_]\w*)\s*=(?!\s*\||[=>])/gm],
@@ -271,7 +271,7 @@ const SPECS = {
     ],
   },
   lynmojo: { // the names inside functions: mojo.js
-    exts: ['.lynmojo', '.mojo'], line: ['#'], triple: ['"""', "'''"], body: 'indent', params: 'plain', tstring: true,
+    exts: ['.lynmojo', '.lmojo', '.mojo'], line: ['#'], triple: ['"""', "'''"], body: 'indent', params: 'plain', tstring: true,
     functions: [/^[ \t]*def\s+(?<name>[A-Za-z_]\w*)(?<comptime>\[(?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*\])?\s*\(/gmd],
     classes: [/^[ \t]*(?:struct|trait|enum)\s+(?<name>[A-Za-z_]\w*)/gmd],
     fields: [
@@ -282,6 +282,9 @@ const SPECS = {
     vars: [], inner: [],
   },
 };
+
+/** Whether a file holds Lyn's markup: one of the language's two Lyn extensions, not the language's own. */
+const isPage = (langId, file) => SPECS[langId].exts.slice(0, 2).includes(path.extname(file));
 
 /**
  * The framework's own helpers, read from the checkout the language's CLI runs from (first file: unqualified names).
@@ -1226,7 +1229,7 @@ function* rustFunctions(code) {
 function indexText(langId, text, file = '', { home = { root: '', before: [] }, light = false } = {}) {
   const spec = SPECS[langId];
   const KEYWORDS = keywordsOf(langId);
-  const page = path.extname(file || `x${spec.exts[0]}`) === spec.exts[0];
+  const page = !file || isPage(langId, file);
   const scanned = scan(langId, text, false, page || !MODULES[langId]); // a .rs or .gleam file has no markup
   const { code } = scanned;
   const lines = text.split('\n');
@@ -1324,7 +1327,7 @@ function indexText(langId, text, file = '', { home = { root: '', before: [] }, l
       functions.push(fn);
       if (langId === 'lynmojo') {
         const above = mojo.decorators(lines, lineAt(decl));
-        const page = above.some((d) => /^(?:component|page|layout|not_found)$/.test(d)) && path.extname(file || '.lynmojo') === '.lynmojo';
+        const page = above.some((d) => /^(?:component|page|layout|not_found)$/.test(d)) && (!file || isPage('lynmojo', file));
         Object.assign(fn, { kind: page ? 'component' : 'function', tag: page ? mojo.tagName(fn.name) : '', reusable: above.includes('component') });
         fn.signature = fn.signature.replace(/([(\[]) /g, '$1').replace(/,? ([)\]])/g, '$1');
         fn.doc = mojo.docstring(text, sigEnd) || fn.doc;
@@ -1746,7 +1749,7 @@ const READ_MODULES = {
     const named = /^[ \t]*#[ \t]*@Module\(\s*"?([A-Za-z_]\w*)"?\s*\)/m.exec(doc.text);
     const name = named ? named[1] : base;
     // Without a name of its own a page can also be imported by its folders: ui/Pages/Index.lynroc is LrUiPagesIndex
-    const also = named || path.extname(doc.file) !== '.lynroc' ? [] : [`Lr${place.slice(-3).map((p) => capital(p.replace(/\W/g, ''))).join('')}`];
+    const also = named || !isPage('lynroc', doc.file) ? [] : [`Lr${place.slice(-3).map((p) => capital(p.replace(/\W/g, ''))).join('')}`];
     const itself = path.extname(doc.file) === '.roc' && top.find((s) => s.kind === 'class' && s.name === name); // `Lyn := [].{`
     module([name], named ? named.index + named[0].indexOf(name, named[0].indexOf('(')) : itself ? itself.start : 0, `module ${name}`, { whole: true });
     for (const other of also) module([other], 0, `module ${other}`, { whole: true, quiet: true });
@@ -1771,7 +1774,7 @@ const READ_MODULES = {
     const name = named ? named[1] : base;
     module([name], named ? named.index + named[0].indexOf(name, 8) : 0, `-module(${name}).`, { whole: true });
     // The compiler exports every function of a .lyne file; an .erl file says which
-    if (path.extname(doc.file) === '.lyne' || /^-compile\([^.]*\bexport_all\b/m.test(code)) return;
+    if (isPage('lyne', doc.file) || /^-compile\([^.]*\bexport_all\b/m.test(code)) return;
     const exported = new Set();
     for (const list of code.matchAll(/^-export\(\s*\[([^\]]*)\]/gm)) for (const f of list[1].matchAll(/([a-z_]\w*)\s*\/\s*(\d+)/g)) exported.add(`${f[1]}/${f[2]}`);
     for (const s of top) {
@@ -1900,7 +1903,7 @@ const READ_MODULES = {
   },
 
   lynpa(doc, code, { place, module, link, ref, top }) {
-    const page = path.extname(doc.file) === '.lynpa';
+    const page = isPage('lynpa', doc.file);
     const named = page ? /^[ \t]*\/\/[ \t]*@Unit\(\s*'([\w.]+)'\s*\)/m.exec(doc.text) : /^[ \t]*(?:unit|program|library)\s+([\w.]+)\s*;/im.exec(code);
     // A page without a name of its own: ui/App/Index.lynpa is lp_ui_app_index
     const name = named ? named[1] : page ? `lp_${place.join('_').replace(/\W+/g, '_').toLowerCase()}` : place[place.length - 1];
@@ -1949,7 +1952,7 @@ const READ_MODULES = {
     if (/^(?:mod|lib|main)$/.test(own[own.length - 1])) own = own.slice(0, -1);
     const file = [...crate, ...own];
     // The compiler gives a page a module name of its own and brings the names of all pages into it: nobody writes ui::pages::
-    const quiet = path.extname(doc.file) === '.lynrs';
+    const quiet = isPage('lynrs', doc.file);
     module(file.length ? file : ['crate'], 0, file.length ? `mod ${file[file.length - 1]}` : 'crate', { whole: true, quiet });
     const inline = [];
     for (const m of code.matchAll(/^[ \t]*(?<pub>pub(?:\([^)]*\))?\s+)?mod\s+(?<name>\w+)\s*(?<end>[{;])/gm)) {
@@ -2053,7 +2056,7 @@ const READ_MODULES = {
     const known = new Map(doc.symbols.filter((s) => s.from === undefined).map((s) => [s.start, s]));
     const found = [...top];
     const bodies = []; // of functions and classes, and first values
-    const page = path.extname(doc.file) === '.lyncpp';
+    const page = isPage('lyncpp', doc.file);
     const source = !/\.h(?:pp)?$/.test(doc.file);
     const parts = (text) => text.split('::').map((w) => w.trim()).filter(Boolean);
     const refs = (text, at, scopes) => {
@@ -2687,7 +2690,7 @@ class View {
     }
     const root = this.langId === 'lynrs' && keyOf(full) === 'crate'; // the crate of an app: its modules, without Lyn's
     out.push(...this.within(root ? [] : full).filter((m) => !root || m.name !== 'lyn'));
-    if (this.langId === 'lyncpp' && full.length === 1 && full[0] === 'lyn' && path.extname(this.doc.file) === '.lyncpp') out.push(...this.cppState());
+    if (this.langId === 'lyncpp' && full.length === 1 && full[0] === 'lyn' && isPage('lyncpp', this.doc.file)) out.push(...this.cppState());
     for (const l of this.table.given.get(keyOf(full)) || []) {
       if (/^lyn(?:rs|py)$/.test(this.langId) && !l.shown) continue;
       const to = this.find(l.path, l.scopes);
@@ -2751,7 +2754,7 @@ class View {
     if ((MODULES[langId].bound || langId === 'lynpa') && !importing) return out;
     if (langId === 'lynrs') { // the types that `use lyn::rt::prelude::*` brings in; the compiler writes that line into a page
       const opened = doc.links.filter((l) => l.kind === 'open').map((l) => this.follow(l));
-      if (path.extname(doc.file) === '.lynrs') opened.push(this.exact(RUST_PRELUDE));
+      if (isPage('lynrs', doc.file)) opened.push(this.exact(RUST_PRELUDE));
       for (const full of opened) if (full) out.push(...this.inModule(full).filter((s) => s.kind === 'class' || s.kind === 'module'));
     }
     for (const scope of this.scopesAt(at)) {
@@ -3186,7 +3189,7 @@ function completeAt(project, file, text, at, others = new Map()) {
   const bare = (s) => !s.member && (!scopes || !s.module || s.module.whole || scopes.has(keyOf(s.module.path)) || (langId === 'lyncpp' && !/^[A-Z]/.test(s.module.name)));
   const around = IN_FILES.has(langId) ? view.around(at).filter((m) => !m.whole) : [];
   const far = (s) => (around.includes(s.module) ? around.indexOf(s.module) : around.length); // the nearest `namespace x { ... }` first
-  const top = doc.symbols.filter((s) => s.from === undefined && bare(s) && (!s.owner || path.extname(file) !== SPECS[langId].exts[0])).sort((a, b) => far(a) - far(b));
+  const top = doc.symbols.filter((s) => s.from === undefined && bare(s) && (!s.owner || !isPage(langId, file))).sort((a, b) => far(a) - far(b));
   const elsewhere = view.own.filter((f) => f !== doc).flatMap((f) => f.symbols.filter((s) => s.from === undefined && bare(s)
     && (s.kind === 'class' || (!s.owner && s.kind !== 'field' && (langId !== 'lyng' || path.dirname(f.file) === path.dirname(file))))));
   const helpers = view.framework.filter((f) => HELPER_FILE.test(path.basename(f.file)))

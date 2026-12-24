@@ -2,7 +2,7 @@
 filetype: lyngl
 
 detect:
-    filename: '\.lyngl$'
+    filename: '\.(lyngl|lgleam)$'
 
 rules:
     - statement: '\b(Admin|Middleware|NoLayout|Permission|Public|RateLimit|Route|Scheduled|Server|Service|as|assert|async|await|case|catch|const|echo|else|external|fn|if|import|let|opaque|panic|pub|return|todo|try|type|use|var)\b'

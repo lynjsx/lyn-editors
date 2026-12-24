@@ -2,7 +2,7 @@
 filetype: lyng
 
 detect:
-    filename: '\.lyng$'
+    filename: '\.(lyng|lgo)$'
 
 rules:
     - statement: '\b(admin|async|auth|await|break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go|goto|if|import|interface|map|middleware|package|permission|range|ratelimit|return|route|select|service|struct|switch|type|var)\b'

@@ -2,7 +2,7 @@
 filetype: lynd
 
 detect:
-    filename: '\.lynd$'
+    filename: '\.(lynd|ldart)$'
 
 rules:
     - statement: '\b(Admin|AdminField|Middleware|Permission|RateLimit|Route|Scheduled|Server|Service|abstract|as|async|await|base|break|case|catch|class|const|continue|default|do|else|enum|export|extends|extension|factory|final|finally|for|get|if|implements|import|in|interface|is|late|mixin|new|on|override|part|required|rethrow|return|sealed|set|static|super|switch|this|throw|try|typedef|var|while|with|yield)\b'

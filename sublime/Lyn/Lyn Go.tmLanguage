@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lyng</string>
+    <string>lgo</string>
   </array>
   <key>patterns</key>
   <array>

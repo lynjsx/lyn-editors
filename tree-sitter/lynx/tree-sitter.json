@@ -5,7 +5,8 @@
       "scope": "source.lynx",
       "path": ".",
       "file-types": [
-        "lynx"
+        "lynx",
+        "lex"
       ],
       "highlights": "queries/highlights.scm"
     }

@@ -1,6 +1,6 @@
 {
   "name": "lyn",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "engines": {
     "vscode": "*"
   },
@@ -12,7 +12,8 @@
           "Lyn PHP"
         ],
         "extensions": [
-          ".lyn"
+          ".lyn",
+          ".lphp"
         ],
         "configuration": "./lyn.configuration.json"
       },
@@ -22,7 +23,8 @@
           "Lyn Go"
         ],
         "extensions": [
-          ".lyng"
+          ".lyng",
+          ".lgo"
         ],
         "configuration": "./lyng.configuration.json"
       },
@@ -32,7 +34,8 @@
           "Lyn Ruby"
         ],
         "extensions": [
-          ".lynr"
+          ".lynr",
+          ".lrb"
         ],
         "configuration": "./lynr.configuration.json"
       },
@@ -42,7 +45,8 @@
           "Lyn Perl"
         ],
         "extensions": [
-          ".lynp"
+          ".lynp",
+          ".lpl"
         ],
         "configuration": "./lynp.configuration.json"
       },
@@ -52,7 +56,8 @@
           "Lyn Python"
         ],
         "extensions": [
-          ".lynpy"
+          ".lynpy",
+          ".lpy"
         ],
         "configuration": "./lynpy.configuration.json"
       },
@@ -62,7 +67,8 @@
           "Lyn Java"
         ],
         "extensions": [
-          ".lynj"
+          ".lynj",
+          ".ljava"
         ],
         "configuration": "./lynj.configuration.json"
       },
@@ -72,7 +78,8 @@
           "Lyn C#"
         ],
         "extensions": [
-          ".lyncs"
+          ".lyncs",
+          ".lcs"
         ],
         "configuration": "./lyncs.configuration.json"
       },
@@ -82,7 +89,8 @@
           "Lyn Lua"
         ],
         "extensions": [
-          ".lynl"
+          ".lynl",
+          ".llua"
         ],
         "configuration": "./lynl.configuration.json"
       },
@@ -92,7 +100,8 @@
           "Lyn Zig"
         ],
         "extensions": [
-          ".lynz"
+          ".lynz",
+          ".lzig"
         ],
         "configuration": "./lynz.configuration.json"
       },
@@ -102,7 +111,8 @@
           "Lyn Rust"
         ],
         "extensions": [
-          ".lynrs"
+          ".lynrs",
+          ".lrs"
         ],
         "configuration": "./lynrs.configuration.json"
       },
@@ -112,7 +122,8 @@
           "Lyn Dart"
         ],
         "extensions": [
-          ".lynd"
+          ".lynd",
+          ".ldart"
         ],
         "configuration": "./lynd.configuration.json"
       },
@@ -122,7 +133,8 @@
           "Lyn Elixir"
         ],
         "extensions": [
-          ".lynx"
+          ".lynx",
+          ".lex"
         ],
         "configuration": "./lynx.configuration.json"
       },
@@ -132,7 +144,8 @@
           "Lyn Erlang"
         ],
         "extensions": [
-          ".lyne"
+          ".lyne",
+          ".lerl"
         ],
         "configuration": "./lyne.configuration.json"
       },
@@ -142,7 +155,8 @@
           "Lyn OCaml"
         ],
         "extensions": [
-          ".lyno"
+          ".lyno",
+          ".lml"
         ],
         "configuration": "./lyno.configuration.json"
       },
@@ -152,7 +166,8 @@
           "Lyn COBOL"
         ],
         "extensions": [
-          ".lyncb"
+          ".lyncb",
+          ".lcob"
         ],
         "configuration": "./lyncb.configuration.json"
       },
@@ -162,7 +177,8 @@
           "Lyn Swift"
         ],
         "extensions": [
-          ".lyns"
+          ".lyns",
+          ".lswift"
         ],
         "configuration": "./lyns.configuration.json"
       },
@@ -172,7 +188,8 @@
           "Lyn Tcl"
         ],
         "extensions": [
-          ".lynt"
+          ".lynt",
+          ".ltcl"
         ],
         "configuration": "./lynt.configuration.json"
       },
@@ -182,7 +199,8 @@
           "Lyn Gleam"
         ],
         "extensions": [
-          ".lyngl"
+          ".lyngl",
+          ".lgleam"
         ],
         "configuration": "./lyngl.configuration.json"
       },
@@ -192,7 +210,8 @@
           "Lyn C"
         ],
         "extensions": [
-          ".lync"
+          ".lync",
+          ".lc"
         ],
         "configuration": "./lync.configuration.json"
       },
@@ -202,7 +221,8 @@
           "Lyn C++"
         ],
         "extensions": [
-          ".lyncpp"
+          ".lyncpp",
+          ".lcpp"
         ],
         "configuration": "./lyncpp.configuration.json"
       },
@@ -212,7 +232,8 @@
           "Lyn Pascal"
         ],
         "extensions": [
-          ".lynpa"
+          ".lynpa",
+          ".lpas"
         ],
         "configuration": "./lynpa.configuration.json"
       },
@@ -222,7 +243,8 @@
           "Lyn Roc"
         ],
         "extensions": [
-          ".lynroc"
+          ".lynroc",
+          ".lroc"
         ],
         "configuration": "./lynroc.configuration.json"
       },
@@ -232,7 +254,8 @@
           "Lyn Mojo"
         ],
         "extensions": [
-          ".lynmojo"
+          ".lynmojo",
+          ".lmojo"
         ],
         "configuration": "./lynmojo.configuration.json"
       }

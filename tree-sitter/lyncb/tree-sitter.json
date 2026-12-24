@@ -5,7 +5,8 @@
       "scope": "source.lyncb",
       "path": ".",
       "file-types": [
-        "lyncb"
+        "lyncb",
+        "lcob"
       ],
       "highlights": "queries/highlights.scm"
     }

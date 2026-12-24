@@ -3,7 +3,8 @@
   "name": "Lyn Gleam",
   "scopeName": "source.lyngl",
   "fileTypes": [
-    "lyngl"
+    "lyngl",
+    "lgleam"
   ],
   "patterns": [
     {

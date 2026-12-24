@@ -26,7 +26,7 @@ public final class LynConfigurable implements Configurable {
             var field = new JBTextField(40);
             field.getEmptyText().setText(l.projectCommands().get(0));
             fields.put(l.id(), field);
-            form.addLabeledComponent(l.name() + " (." + l.extension() + "):", field);
+            form.addLabeledComponent(l.name() + " (." + String.join(", .", l.extensions()) + "):", field);
         }
         return form.addComponentFillVertically(new javax.swing.JPanel(), 0).getPanel();
     }

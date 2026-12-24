@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lyncs</string>
+    <string>lcs</string>
   </array>
   <key>patterns</key>
   <array>

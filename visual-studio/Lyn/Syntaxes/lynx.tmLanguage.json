@@ -3,7 +3,8 @@
   "name": "Lyn Elixir",
   "scopeName": "source.lynx",
   "fileTypes": [
-    "lynx"
+    "lynx",
+    "lex"
   ],
   "patterns": [
     {

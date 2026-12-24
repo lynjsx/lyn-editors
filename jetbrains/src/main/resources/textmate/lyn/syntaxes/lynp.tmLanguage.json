@@ -3,7 +3,8 @@
   "name": "Lyn Perl",
   "scopeName": "source.lynp",
   "fileTypes": [
-    "lynp"
+    "lynp",
+    "lpl"
   ],
   "patterns": [
     {

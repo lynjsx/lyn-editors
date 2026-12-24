@@ -3,7 +3,8 @@
   "name": "Lyn Python",
   "scopeName": "source.lynpy",
   "fileTypes": [
-    "lynpy"
+    "lynpy",
+    "lpy"
   ],
   "patterns": [
     {

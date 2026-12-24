@@ -2,7 +2,7 @@
 filetype: lynroc
 
 detect:
-    filename: '\.lynroc$'
+    filename: '\.(lynroc|lroc)$'
 
 rules:
     - statement: '\b(Admin|Auth|Component|Layout|Middleware|Module|NotFound|Page|Permission|Public|RateLimit|Route|Rpc|Schedule|Service|and|app|as|break|continue|crash|dbg|else|expect|expects|exposing|for|if|import|in|is|match|module|or|package|packages|platform|provides|return|then|try|var|when|while)\b'

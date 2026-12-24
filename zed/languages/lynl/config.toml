@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Lua"
 grammar = "lynl"
-path_suffixes = ["lynl"]
+path_suffixes = ["lynl", "llua"]
 line_comments = ["-- "]
 block_comment = { start = "--[[", prefix = "", end = "]]", tab_size = 0 }
 brackets = [

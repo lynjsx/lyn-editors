@@ -2,7 +2,7 @@
 filetype: lyncs
 
 detect:
-    filename: '\.lyncs$'
+    filename: '\.(lyncs|lcs)$'
 
 rules:
     - statement: '\b(abstract|as|async|await|base|break|case|catch|checked|class|const|continue|default|delegate|do|else|enum|event|explicit|extern|finally|for|foreach|from|get|goto|group|if|implicit|in|init|interface|internal|is|join|let|lock|nameof|namespace|new|operator|orderby|out|override|params|partial|private|protected|public|readonly|record|ref|return|sealed|select|set|sizeof|static|struct|switch|this|throw|try|typeof|unchecked|unsafe|using|value|var|virtual|volatile|when|where|while|yield)\b'

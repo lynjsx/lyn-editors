@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Go"
 grammar = "lyng"
-path_suffixes = ["lyng"]
+path_suffixes = ["lyng", "lgo"]
 line_comments = ["// "]
 block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 0 }
 brackets = [

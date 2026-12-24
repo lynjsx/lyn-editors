@@ -5,7 +5,8 @@
       "scope": "source.lynmojo",
       "path": ".",
       "file-types": [
-        "lynmojo"
+        "lynmojo",
+        "lmojo"
       ],
       "highlights": "queries/highlights.scm"
     }

@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 name = "Lyn Java"
 grammar = "lynj"
-path_suffixes = ["lynj"]
+path_suffixes = ["lynj", "ljava"]
 line_comments = ["// "]
 block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 0 }
 brackets = [

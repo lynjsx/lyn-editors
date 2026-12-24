@@ -3,7 +3,8 @@
   "name": "Lyn Swift",
   "scopeName": "source.lyns",
   "fileTypes": [
-    "lyns"
+    "lyns",
+    "lswift"
   ],
   "patterns": [
     {

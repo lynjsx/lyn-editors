@@ -274,7 +274,7 @@ function importsOf(doc) {
 /** Everything a question about one place in a file needs. Files with pages come before the modules next to them. */
 function context(project, doc, open) {
   const files = project.all(open);
-  const pages = files.filter((f) => f.file.endsWith('.lynmojo'));
+  const pages = files.filter((f) => /\.(?:lyn|l)mojo$/.test(f.file));
   return { doc, files: [...pages, ...files.filter((f) => !pages.includes(f))], framework: project.frameworkFiles() };
 }
 

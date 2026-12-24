@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE language>
 <!-- Made by scripts/build.mjs -->
-<language name="Lyn PHP" section="Sources" version="1" kateversion="5.79" extensions="*.lyn" license="MIT" author="Lyn">
+<language name="Lyn PHP" section="Sources" version="1" kateversion="5.79" extensions="*.lyn;*.lphp" license="MIT" author="Lyn">
   <highlighting>
     <list name="keyword">
         <item>abstract</item>

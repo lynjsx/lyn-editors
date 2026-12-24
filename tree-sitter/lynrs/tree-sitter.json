@@ -5,7 +5,8 @@
       "scope": "source.lynrs",
       "path": ".",
       "file-types": [
-        "lynrs"
+        "lynrs",
+        "lrs"
       ],
       "highlights": "queries/highlights.scm"
     }

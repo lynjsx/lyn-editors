@@ -26,6 +26,10 @@ jobs:
           node-version: '22'
       - name: Run language intelligence tests (all 23 languages)
         run: node test/intel_test.mjs
+      - name: The same with each language's second extension (.lpy beside .lynpy)
+        env:
+          LYN_EXT: '2'
+        run: node test/intel_test.mjs
       - name: Run extension tests (Restricted Mode in all 23 languages, the notice about a newer version)
         run: node test/extension_test.mjs
       - name: Run tests of the guard over the language servers

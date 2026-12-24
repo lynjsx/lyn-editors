@@ -1,7 +1,7 @@
 # Made by scripts/build.mjs
 id = "lyn"
 name = "Lyn"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Lyn <https://lynjsx.com>"]
 description = "Lyn's JSX in 23 backend languages: highlighting, outline, snippets and the languages' own servers."

@@ -5,7 +5,8 @@
       "scope": "source.lyns",
       "path": ".",
       "file-types": [
-        "lyns"
+        "lyns",
+        "lswift"
       ],
       "highlights": "queries/highlights.scm"
     }

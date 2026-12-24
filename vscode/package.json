@@ -1,8 +1,8 @@
 {
   "name": "lyn-vscode",
   "displayName": "Lyn (Multi-Language JSX)",
-  "description": "Unified language support for the Lyn ecosystem across all 23 languages — Lyn PHP (.lyn), Lyn Go (.lyng), Lyn Rails (.lynr), Lyn Perl (.lynp), Lyn Python (.lynpy), Lyn Java (.lynj), Lyn C# (.lyncs), Lyn Lua (.lynl), Lyn Zig (.lynz), Lyn Rust (.lynrs), Lyn Dart (.lynd), Lyn Elixir (.lynx), Lyn Erlang (.lyne), Lyn OCaml (.lyno), Lyn COBOL (.lyncb), Lyn Swift (.lyns), Lyn Tcl (.lynt), Lyn Gleam (.lyngl), Lyn C (.lync), Lyn C++ (.lyncpp), Lyn Pascal (.lynpa), Lyn Roc (.lynroc), and Lyn Mojo (.lynmojo): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
-  "version": "0.9.10",
+  "description": "Unified language support for the Lyn ecosystem across all 23 languages — Lyn PHP (.lyn, .lphp), Lyn Go (.lyng, .lgo), Lyn Rails (.lynr, .lrb), Lyn Perl (.lynp, .lpl), Lyn Python (.lynpy, .lpy), Lyn Java (.lynj, .ljava), Lyn C# (.lyncs, .lcs), Lyn Lua (.lynl, .llua), Lyn Zig (.lynz, .lzig), Lyn Rust (.lynrs, .lrs), Lyn Dart (.lynd, .ldart), Lyn Elixir (.lynx, .lex), Lyn Erlang (.lyne, .lerl), Lyn OCaml (.lyno, .lml), Lyn COBOL (.lyncb, .lcob), Lyn Swift (.lyns, .lswift), Lyn Tcl (.lynt, .ltcl), Lyn Gleam (.lyngl, .lgleam), Lyn C (.lync, .lc), Lyn C++ (.lyncpp, .lcpp), Lyn Pascal (.lynpa, .lpas), Lyn Roc (.lynroc, .lroc), and Lyn Mojo (.lynmojo, .lmojo): syntax highlighting, built-in LSP 3.17 intelligence, project-wide code intelligence, diagnostics, snippets, SVG file icons, auto-closing JSX tags, Studio/Admin launchers, and dev server commands.",
+  "version": "0.10.0",
   "publisher": "lyn-framework",
   "license": "MIT",
   "icon": "icon.png",
@@ -158,7 +158,7 @@
       {
         "id": "lyn",
         "aliases": ["Lyn PHP", "Lyn", "lyn"],
-        "extensions": [".lyn"],
+        "extensions": [".lyn", ".lphp"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lyn-light.svg",
@@ -168,7 +168,7 @@
       {
         "id": "lyng",
         "aliases": ["Lyn Go", "Lyn-Go", "lyng"],
-        "extensions": [".lyng"],
+        "extensions": [".lyng", ".lgo"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lyng-light.svg",
@@ -178,7 +178,7 @@
       {
         "id": "lynr",
         "aliases": ["Lyn Rails", "Lyn-Rails", "lynr"],
-        "extensions": [".lynr"],
+        "extensions": [".lynr", ".lrb"],
         "configuration": "./language-configurations/hash-comment.json",
         "icon": {
           "light": "./icons/lynr-light.svg",
@@ -188,7 +188,7 @@
       {
         "id": "lynp",
         "aliases": ["Lyn Perl", "Lyn-Perl", "lynp"],
-        "extensions": [".lynp"],
+        "extensions": [".lynp", ".lpl"],
         "configuration": "./language-configurations/hash-comment.json",
         "icon": {
           "light": "./icons/lynp-light.svg",
@@ -198,7 +198,7 @@
       {
         "id": "lynpy",
         "aliases": ["Lyn Python", "Lyn-Python", "lynpy"],
-        "extensions": [".lynpy"],
+        "extensions": [".lynpy", ".lpy"],
         "configuration": "./language-configurations/hash-comment.json",
         "icon": {
           "light": "./icons/lynpy-light.svg",
@@ -208,7 +208,7 @@
       {
         "id": "lynj",
         "aliases": ["Lyn Java", "Lyn-Java", "lynj"],
-        "extensions": [".lynj"],
+        "extensions": [".lynj", ".ljava"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lynj-light.svg",
@@ -218,7 +218,7 @@
       {
         "id": "lyncs",
         "aliases": ["Lyn C#", "Lyn-CS", "lyncs"],
-        "extensions": [".lyncs"],
+        "extensions": [".lyncs", ".lcs"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lyncs-light.svg",
@@ -228,7 +228,7 @@
       {
         "id": "lynl",
         "aliases": ["Lyn Lua", "Lyn-Lua", "lynl"],
-        "extensions": [".lynl"],
+        "extensions": [".lynl", ".llua"],
         "configuration": "./language-configurations/lua-comment.json",
         "icon": {
           "light": "./icons/lynl-light.svg",
@@ -238,7 +238,7 @@
       {
         "id": "lynz",
         "aliases": ["Lyn Zig", "Lyn-Zig", "lynz"],
-        "extensions": [".lynz"],
+        "extensions": [".lynz", ".lzig"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lynz-light.svg",
@@ -248,7 +248,7 @@
       {
         "id": "lynrs",
         "aliases": ["Lyn Rust", "Lyn-Rust", "lynrs"],
-        "extensions": [".lynrs"],
+        "extensions": [".lynrs", ".lrs"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lynrs-light.svg",
@@ -258,7 +258,7 @@
       {
         "id": "lynd",
         "aliases": ["Lyn Dart", "Lyn-Dart", "lynd"],
-        "extensions": [".lynd"],
+        "extensions": [".lynd", ".ldart"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lynd-light.svg",
@@ -268,7 +268,7 @@
       {
         "id": "lynx",
         "aliases": ["Lyn Elixir", "Lyn-Elixir", "lynx"],
-        "extensions": [".lynx"],
+        "extensions": [".lynx", ".lex"],
         "configuration": "./language-configurations/hash-comment.json",
         "icon": {
           "light": "./icons/lynx-light.svg",
@@ -278,7 +278,7 @@
       {
         "id": "lyne",
         "aliases": ["Lyn Erlang", "Lyn-Erlang", "lyne"],
-        "extensions": [".lyne"],
+        "extensions": [".lyne", ".lerl"],
         "configuration": "./language-configurations/erlang-comment.json",
         "icon": {
           "light": "./icons/lyne-light.svg",
@@ -288,7 +288,7 @@
       {
         "id": "lyno",
         "aliases": ["Lyn OCaml", "Lyn-OCaml", "lyno"],
-        "extensions": [".lyno"],
+        "extensions": [".lyno", ".lml"],
         "configuration": "./language-configurations/ocaml-comment.json",
         "icon": {
           "light": "./icons/lyno-light.svg",
@@ -298,7 +298,7 @@
       {
         "id": "lyncb",
         "aliases": ["Lyn COBOL", "Lyn-COBOL", "lyncb"],
-        "extensions": [".lyncb"],
+        "extensions": [".lyncb", ".lcob"],
         "configuration": "./language-configurations/cobol-comment.json",
         "icon": {
           "light": "./icons/lyncb-light.svg",
@@ -308,7 +308,7 @@
       {
         "id": "lyns",
         "aliases": ["Lyn Swift", "Lyn-Swift", "lyns"],
-        "extensions": [".lyns"],
+        "extensions": [".lyns", ".lswift"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lyns-light.svg",
@@ -318,7 +318,7 @@
       {
         "id": "lynt",
         "aliases": ["Lyn Tcl", "Lyn-Tcl", "lynt"],
-        "extensions": [".lynt"],
+        "extensions": [".lynt", ".ltcl"],
         "configuration": "./language-configurations/hash-comment.json",
         "icon": {
           "light": "./icons/lynt-light.svg",
@@ -328,7 +328,7 @@
       {
         "id": "lyngl",
         "aliases": ["Lyn Gleam", "Lyn-Gleam", "lyngl"],
-        "extensions": [".lyngl"],
+        "extensions": [".lyngl", ".lgleam"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lyngl-light.svg",
@@ -338,7 +338,7 @@
       {
         "id": "lync",
         "aliases": ["Lyn C", "Lyn-C", "lync"],
-        "extensions": [".lync"],
+        "extensions": [".lync", ".lc"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lync-light.svg",
@@ -348,7 +348,7 @@
       {
         "id": "lyncpp",
         "aliases": ["Lyn C++", "Lyn-C++", "lyncpp"],
-        "extensions": [".lyncpp"],
+        "extensions": [".lyncpp", ".lcpp"],
         "configuration": "./language-configurations/c-style.json",
         "icon": {
           "light": "./icons/lyncpp-light.svg",
@@ -358,7 +358,7 @@
       {
         "id": "lynpa",
         "aliases": ["Lyn Pascal", "Lyn-Pascal", "lynpa"],
-        "extensions": [".lynpa"],
+        "extensions": [".lynpa", ".lpas"],
         "configuration": "./language-configurations/pascal-style.json",
         "icon": {
           "light": "./icons/lynpa-light.svg",
@@ -368,7 +368,7 @@
       {
         "id": "lynroc",
         "aliases": ["Lyn Roc", "Lyn-Roc", "lynroc"],
-        "extensions": [".lynroc"],
+        "extensions": [".lynroc", ".lroc"],
         "configuration": "./language-configurations/lynroc.json",
         "icon": {
           "light": "./icons/lynroc-light.svg",
@@ -378,7 +378,7 @@
       {
         "id": "lynmojo",
         "aliases": ["Lyn Mojo", "Lyn-Mojo", "lynmojo"],
-        "extensions": [".lynmojo"],
+        "extensions": [".lynmojo", ".lmojo"],
         "configuration": "./language-configurations/lynmojo.json",
         "icon": {
           "light": "./icons/lynmojo-light.svg",
@@ -553,7 +553,7 @@
         "lyn.phpPath": {
           "type": "string",
           "default": "php",
-          "description": "Path to the PHP executable used for Lyn PHP (.lyn) diagnostics and CLI commands."
+          "description": "Path to the PHP executable used for Lyn PHP (.lyn, .lphp) diagnostics and CLI commands."
         },
         "lyn.lsp.enable": {
           "type": "boolean",
@@ -563,7 +563,7 @@
         "lyn.php.useLsp": {
           "type": "boolean",
           "default": false,
-          "description": "Use `lyn lsp` instead of `tool.php` for PHP .lyn files."
+          "description": "Use `lyn lsp` instead of `tool.php` for PHP .lyn and .lphp files."
         },
         "lyn.autoCloseTags": {
           "type": "boolean",

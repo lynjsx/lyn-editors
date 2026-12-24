@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynl</string>
+    <string>llua</string>
   </array>
   <key>patterns</key>
   <array>

@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynpy</string>
+    <string>lpy</string>
   </array>
   <key>patterns</key>
   <array>

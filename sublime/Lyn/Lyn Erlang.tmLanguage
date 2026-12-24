@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lyne</string>
+    <string>lerl</string>
   </array>
   <key>patterns</key>
   <array>

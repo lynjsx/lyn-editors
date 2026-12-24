@@ -2,7 +2,7 @@
 filetype: lyno
 
 detect:
-    filename: '\.lyno$'
+    filename: '\.(lyno|lml)$'
 
 rules:
     - statement: '\b(admin|and|as|asr|auth|begin|do|done|downto|else|end|exception|for|fun|function|if|in|include|land|let|lor|lsl|lsr|lxor|match|middleware|mod|module|not|of|open|permission|raise|rate_limit|ratelimit|rec|ref|route|scheduled|server|service|sig|struct|then|to|try|type|val|when|while|with)\b'

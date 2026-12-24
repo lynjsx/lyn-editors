@@ -9,6 +9,7 @@
   <key>fileTypes</key>
   <array>
     <string>lynpa</string>
+    <string>lpas</string>
   </array>
   <key>patterns</key>
   <array>

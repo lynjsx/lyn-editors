@@ -2,7 +2,7 @@
 filetype: lynx
 
 detect:
-    filename: '\.lynx$'
+    filename: '\.(lynx|lex)$'
 
 rules:
     - statement: '\b(admin|after|alias|and|auth|case|catch|component|cond|def|defcomponent|defimpl|defmodule|defp|defprotocol|defstruct|do|else|end|fn|for|if|import|in|middleware|not|or|permission|raise|rate_limit|receive|require|rescue|route|scheduled|server|service|throw|try|unless|use|when|with)\b'

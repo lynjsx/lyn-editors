@@ -5,7 +5,8 @@
       "scope": "source.lyno",
       "path": ".",
       "file-types": [
-        "lyno"
+        "lyno",
+        "lml"
       ],
       "highlights": "queries/highlights.scm"
     }

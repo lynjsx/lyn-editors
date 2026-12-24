@@ -1,5 +1,5 @@
 ## Made by scripts/build.mjs
-syntax "lynz" "\.lynz$"
+syntax "lynz" "\.(lynz|lzig)$"
 comment "//"
 
 color brightmagenta "\<[0-9][0-9a-zA-Z_]*(\.[0-9]+)?\>"
