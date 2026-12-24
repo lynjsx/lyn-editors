@@ -50,7 +50,7 @@ Lyn Mojo itself isn't published yet. Its language server checks the markup; mist
 ## Installation
 
 ```bash
-code --install-extension lyn-vscode-0.9.10.vsix --force
+code --install-extension lyn-vscode-0.10.0.vsix --force
 ```
 
 Override any CLI binary path in settings (`lyn.<lang>.binPath` or `lyn.phpPath`) if it is not in your project directory, sibling repo, or on `PATH`.

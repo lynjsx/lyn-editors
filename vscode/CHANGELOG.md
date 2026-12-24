@@ -1,7 +1,7 @@
 # Changelog
 
-## Unreleased
-- **A second file extension for every language**: `l` and the language's own. `.lphp`, `.lgo`, `.lrb`, `.lpy`, `.lrs` and the others (the list is in the README) are the same as `.lyn`, `.lyng`, `.lynr`, `.lynpy`, `.lynrs`: colors, icons, snippets, suggestions, errors and debugging work in both, also from one to the other. The Lyn of your project has to know them too: this comes with each language's next release.
+## 0.10.0
+- **A second file extension for every language**: `l` and the language's own. `.lphp`, `.lgo`, `.lrb`, `.lpy`, `.lrs` and the others (the list is in the README) are the same as `.lyn`, `.lyng`, `.lynr`, `.lynpy`, `.lynrs`: colors, icons, snippets, suggestions, errors and debugging work in both, also from one to the other. The Lyn of your project has to know them too: this comes with the releases of 24 December 2026: Lyn PHP 0.14.0, Lyn Go 0.11.0, Lyn Ruby 0.12.0, Lyn Python 0.8.0, Lyn Rust 0.5.0 and the others of that day. Lyn Pascal, Lyn Roc and Lyn Mojo know them from their first release on.
 
 ## 0.9.10
 - **Lyn Mojo** (`.lynmojo`) is the 23rd language.
